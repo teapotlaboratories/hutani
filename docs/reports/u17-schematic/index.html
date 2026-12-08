@@ -91,13 +91,13 @@ html{scroll-padding-top:68px}
 </div></nav>
 <section class="band top" id="summary"><div class="wrap grid">
 <div>
-<p class="meta">Hutani leaf node · U17 · version 6, 2026-12-08 · Power and MCU tables turned into diagrams, same netlist · not installed yet</p>
-<h1>Power and MCU now show their tables as diagrams; approve the style and I redraw the other six sheets</h1>
+<p class="meta">Hutani leaf node · U17 · version 7, 2026-12-08 · all eight sheets in the approved style, same netlist · not installed yet</p>
+<h1>All eight sheets are in the approved style; approve sheets 2-9 and I install them</h1>
 <ul>
 <li><b>Checks:</b> 143 parts, all 126 nets as intended and unchanged, ERC 0 errors, no text clearance or wire-through-symbol hits.</li>
-<li><b>Diagrams instead of tables:</b> on MCU, the 19-row GPIO map is now a block diagram: the S3 in the middle, with one box per function listing its pins. On Power, the rails table is now a rail-state chart showing which rail is on at start, in sleep, during radio, photo and particle readings. Test points moved into the power-tree boxes.</li>
-<li><b>Less text:</b> each frame keeps two or three short note lines, and values sit as labels beside the parts that set them. The netlist is unchanged.</li>
-<li><b>Ask:</b> reply "approve U17 style" and I will redraw sheets 2 and 5-9 the same way. After that comes "approve U17 sheets 2-9" and the install.</li>
+<li><b>Six more sheets redrawn:</b> Harvester, Expander, HaLow, Mic, RTC and Sensors now look like Power and MCU: frames fill the page, two short notes per frame, values beside the parts, and the long notes became diagrams.</li>
+<li><b>New diagrams:</b> LIC voltage over a day with the STATUS outputs, the energy path, expander output and I2C bus maps, the expander start-up writes, radio states and power, the acoustic wake flow, RTC current by clock source, alarm-wake timing, the I2C isolator in both rail states, and the sensor reading schedule.</li>
+<li><b>Ask:</b> reply "approve U17 sheets 2-9". I back up <code>hardware/kicad/</code>, install the project, re-run every check and commit it, then start the camera sheet.</li>
 </ul>
 </div>
 <div>
@@ -127,7 +127,7 @@ html{scroll-padding-top:68px}
 </div></section>
 
 <section class="band" id="style"><div class="wrap">
-<h2>Drawing style: Power and MCU as pilots</h2>
+<h2>Drawing style: approved, now on all eight sheets</h2>
 <p>This follows LinkNode's final sheets (T121), with less text. Only the drawing changed: the KiCad netlist is identical to version 3 (126 nets, 143 parts, <code>netcmp.py</code> MATCH).</p>
 <ul>
 <li><b>Page filled:</b> titled frames tile the page from the top border down to the title block. The empty top and bottom bands are gone.</li>
@@ -137,8 +137,8 @@ html{scroll-padding-top:68px}
 <li><b>Self-contained text:</b> the sheets now cite only datasheets and vendor guides. Requirement IDs, project docs and LinkNode no longer appear on any sheet; each note states its own reason. This changes the text on all eight sheets.</li>
 <li><b>Diagrams in the spare space:</b> Power has a power tree, with enables and test points in the boxes, and a rail-state chart. MCU has a GPIO block diagram, whose pins are checked in code against the wiring, and a strapping-pin table from <code>Espressif_ESP32-S3_DS_v2.2.pdf</code> p.32-35.</li>
 </ul>
-<div class="ba"><figure><img src="img/s3_style_v5.png" alt="Power sheet in version 5: rails table at the bottom right"><figcaption>Power: version 5</figcaption></figure><figure><img src="img/s3_power.png" alt="Power sheet now: power tree with test points, rail-state chart"><figcaption>Power: now</figcaption></figure></div>
-<div class="ba"><figure><img src="img/s4_style_v5.png" alt="MCU sheet in version 5: two GPIO tables"><figcaption>MCU: version 5</figcaption></figure><figure><img src="img/s4_mcu.png" alt="MCU sheet now: GPIO block diagram and strapping-pin table"><figcaption>MCU: now</figcaption></figure></div>
+<div class="ba"><figure><img src="img/s2_style_v6.png" alt="Harvester sheet in version 6: long notes under the frames, empty bottom half"><figcaption>Harvester: version 6</figcaption></figure><figure><img src="img/s2_harvester.png" alt="Harvester sheet now: short notes, labels beside parts, LIC voltage chart and energy path"><figcaption>Harvester: now</figcaption></figure></div>
+<div class="ba"><figure><img src="img/s9_style_v6.png" alt="Sensors sheet in version 6: long notes under the frames"><figcaption>Sensors: version 6</figcaption></figure><figure><img src="img/s9_sensors.png" alt="Sensors sheet now: isolator diagram in both rail states and the reading schedule"><figcaption>Sensors: now</figcaption></figure></div>
 <div class="refs"><figure><img src="img/ref_linknode_radio_power.png" alt="LinkNode Radio Power sheet: frames, notes, table and enable chain"><figcaption>LinkNode final, Radio Power sheet: the style being followed</figcaption></figure></div>
 </div></section>
 
@@ -201,7 +201,7 @@ html{scroll-padding-top:68px}
 
 <div class="box" id="approve">
 <h3 style="margin-top:0">Approval</h3>
-<p><b>Now:</b> reply "approve U17 style" and I will redraw sheets 2 and 5-9 in the same style and send version 7. <b>Then:</b> reply "approve U17 sheets 2-9". I will back up <code>hardware/kicad/</code> to <code>backup/u17_install_pre/</code>, install the project and library, re-run every check and start the camera sheet. Nothing gets committed.</p>
+<p><b>Now:</b> reply "approve U17 sheets 2-9". I will back up <code>hardware/kicad/</code> to <code>backup/u17_install_pre/</code>, install the project and library, re-run every check, commit the install, and start the camera sheet. Nothing is pushed.</p>
 </div>
 <p class="src">The sheets come from a Python generator in <code>scratch/u17-schematic/gen/</code>. Details and every citation are in <code>docs/worklog/2026-12-08-u17-schematic.md</code>; earlier versions of this page are in <code>docs/reports/u17-schematic/archive/</code>.</p>
 </div></section>
@@ -215,38 +215,46 @@ html{scroll-padding-top:68px}
 {
 const S=[
  {n:2,id:'harvester',t:'Harvester: AEM10941 charges the LIC between 2.65 and 3.70 V',p:26,erc:'clean',
-  b:['R201-R204 set the LIC thresholds: 3.70 V full, 3.0 V ready, 2.65 V cut-off (H-18, EVK UG p.6). L201 is the inductor from the e-peas BOM.',
+  b:['Diagrams: LIC voltage over a day with STATUS[0] and STATUS[1]; energy path.',
+     'R201-R204 set the LIC thresholds: 3.70 V full, 3.0 V ready, 2.65 V cut-off (H-18, EVK UG p.6). L201 is the inductor from the e-peas BOM.',
      'The 1.8 V output feeds VCC1V8. STATUS0 turns on the 3.3 V rail. 0R links R205 and R207 let you measure current.'],
   refs:[]},
  {n:3,id:'power',t:'Power: 3.3 V, 5 V and two load switches',p:27,erc:'clean',
-  b:['U301 TPS63900 makes 3.3 V with no input current limit (TI p.14-16). R301 0R lets you measure it.',
+  b:['Diagrams: power tree with dashed off-in-sleep rails; rail states.',
+     'U301 TPS63900 makes 3.3 V with no input current limit (TI p.14-16). R301 0R lets you measure it.',
      'U302 TPS61023 makes 4.95 V for the HaLow amplifier. L302 is rated 4.7 A; the radio needs 2.5 A (Murata p.1).',
      'U303 and U304 TPS22917 switch the camera and BMV080 rails, ramping at 1.9 mV/µs (TI p.18).'],
   refs:[]},
  {n:4,id:'mcu',t:'MCU: ESP32-S3 module',p:20,erc:'12 camera labels (expected)',
-  b:['WROOM-1-N8R2 with decoupling, the CHIP_PU RC and series resistors as in the Espressif guidelines (p.8, 11, 17, 22). RESET and BOOT buttons, test pads TP401-TP408.',
+  b:['Diagrams: GPIO block diagram; strapping-pin table.',
+     'WROOM-1-N8R2 with decoupling, the CHIP_PU RC and series resistors as in the Espressif guidelines (p.8, 11, 17, 22). RESET and BOOT buttons, test pads TP401-TP408.',
      'Strapping pins GPIO45 and GPIO46 stay unconnected. Camera VSYNC and HREF are on GPIO47 and GPIO48 (DS p.34).',
      'Wake inputs use RTC GPIOs IO2-IO5. HaLow uses the FSPI pins IO10-IO13. U402 and R405 are not fitted (H-23).'],
   refs:[]},
  {n:5,id:'expander',t:'Expander: TCA9534 holds the slow enables',p:10,erc:'clean',
-  b:['Address 0x20, 0.9 µA standby (TI p.7, p.19). It drives the FEM, BMV080 and camera enables and the HaLow reset. P3, P4, P6 and P7 are spare, each held low by 1M.',
+  b:['Diagrams: output map; I2C bus map with addresses; start-up writes.',
+     'Address 0x20, 0.9 µA standby (TI p.7, p.19). It drives the FEM, BMV080 and camera enables and the HaLow reset. P3, P4, P6 and P7 are spare, each held low by 1M.',
      'Firmware: the output register powers up as 0xFF, so write 0x00 to it before setting any pin as an output (p.19-20).'],
   refs:[]},
  {n:6,id:'halow',t:'HaLow: same module and antenna filter as LinkNode',p:29,erc:'clean',
-  b:['HT-HC01 V2 runs SPI over its SDIO pads (Heltec p.8). R601 22R sits in SCK.',
+  b:['Diagrams: radio states; radio power with datasheet currents.',
+     'HT-HC01 V2 runs SPI over its SDIO pads (Heltec p.8). R601 22R sits in SCK.',
      'Pull-ups are 100k (Heltec allows 10k-100k, p.9), so a line held low costs 33 µA instead of 330 µA. The antenna filter is copied from LinkNode, which uses the same 902-928 MHz band.'],
   refs:[['ref_htc01_notes.png','Heltec p.9: pull-up and pull-down notes']]},
  {n:7,id:'mic',t:'Microphone: T5848 always on at 1.8 V, five one-way shifters',p:17,erc:'1 footprint (expected)',
-  b:['T5848 runs from VCC1V8 (H-11), with the parts TDK lists on p.10.',
+  b:['Diagrams: acoustic wake flow; sleep current.',
+     'T5848 runs from VCC1V8 (H-11), with the parts TDK lists on p.10.',
      'Five SN74LV1T34: WS, SCK and THSEL go down to 1.8 V, SD and WAKE come up to 3.3 V. 1M pull-downs keep the mic inputs low while the S3 sleeps (TDK p.29).',
      'Measure on board 1: the SD and WAKE high level into the 3.3 V shifters (VIH up to 1.39 V, TI p.6).'],
   refs:[['ref_t5848_pins.png','TDK T5848 p.10: pins and the 100 nF / 100k notes']]},
  {n:8,id:'rtc',t:'RTC: AB1805 on 3.3 V, alarm to IO2',p:6,erc:'clean',
-  b:['The ABS07 crystal sits beside the RTC. There is no backup cell (H-16). Unused inputs are tied, as Abracon requires (p.14).',
+  b:['Diagrams: RTC current by clock source; alarm-wake timing; unused pins.',
+     'The ABS07 crystal sits beside the RTC. There is no backup cell (H-16). Unused inputs are tied, as Abracon requires (p.14).',
      'The alarm goes to IO2 with a 100k pull-up. Firmware ignores any wake that has no alarm flag. Address 0x69 (p.38).'],
   refs:[['ref_ab1805_app.png','Abracon AB18X5 p.4: typical application']]},
  {n:9,id:'sensors',t:'Sensors: BME690 always on, BMV080 on its own switched rail',p:8,erc:'1 footprint (expected)',
-  b:['BME690 on I2C at 0x76 (p.46-47).',
+  b:['Diagrams: I2C isolator with the rail off and on; reading schedule.',
+     'BME690 on I2C at 0x76 (p.46-47).',
      'The BMV080 sits behind a BSS138DW isolator, so the live bus cannot back-power it when its rail is off (H-8, H-20). J901 pad order is still to check (Fig. 11).'],
   refs:[['ref_bmv080_fig11.png','Bosch BMV080 p.17: sensor vs connector numbering'],['ref_bss138dw_pins.png','BSS138DW p.1: internal schematic']]},
 ];
