@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hutani leaf schematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a schematic review for the owner, read on a phone; every fact carries its datasheet page
+   IDEA a design-review sheet: board map, checks, questions, then one block per KiCad sheet
+   PICTURE the board map: each sheet as a tile in its column (energy, control, senses and radio), status on each
+   COLOUR forest green top band (same family as the U11/U12 pages), white body, leaf green, coral for open items
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding, TL;DR and map first; questions; checks table; sheet blocks with zoomable renders; approval box */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1713);--ink:light-dark(#10201a,#e6efe9);--mut:light-dark(#4d5f57,#a5b6ad);--rule:light-dark(#d6e0db,#26372f);--for:#0f3d2e;--leaf:light-dark(#2f8a4c,#8fd16a);--coral:light-dark(#c4472a,#ff8a65);--card:light-dark(#f3f7f4,#13211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px);text-wrap:balance;max-width:24ch}
+h2{font-size:clamp(22px,3vw,30px);text-wrap:balance}
+h3{font-size:18px;margin-top:1.2em}
+a{color:var(--leaf)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--for);color:#eaf4ee}.top a{color:#b9eea0}
+.top p,.top li{color:#cfe2d6;max-width:70ch}.top b{color:#fff}
+.meta{font-size:14px;color:#a9c7b6}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#0b3125;border:1px solid #2c5e49;border-radius:6px;padding:12px}
+.col .ch{margin:0 0 6px;font:600 13px Inter,sans-serif;color:#a9c7b6}
+.t{display:block;background:#124636;border-radius:4px;padding:10px 12px;margin-bottom:8px;color:#eaf4ee;text-decoration:none;font-size:14px;line-height:1.3}
+.t b{display:block;font-size:15px}.t span{color:#b9eea0;font-size:13px}
+.t.w{background:transparent;border:1px dashed #ffb39b}.t.w span{color:#ffb39b}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.c3{grid-column:1/-1}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:16px}
+.figs div{background:#124636;border-radius:4px;padding:12px 14px}
+.figs b{display:block;font:700 clamp(24px,4vw,32px) "Inter Tight",sans-serif;color:#fff}
+.figs span{font-size:13px;color:#cfe2d6}
+.q{border-top:1px solid var(--rule);padding-top:20px;margin-top:26px}
+.q .ask{font-weight:600;font-size:17px}
+.q ul{padding-left:1.2em}.q li{margin:.35em 0}
+.pick{background:var(--card);border-left:4px solid var(--leaf);padding:10px 14px;margin:12px 0}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--leaf);font-weight:600}.warn{color:var(--coral);font-weight:600}
+.sheet{border-top:2px solid var(--rule);margin-top:40px;padding-top:24px}
+.sheet .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:start}
+@media(max-width:860px){.sheet .two{grid-template-columns:minmax(0,1fr)}}
+.sheet ul{padding-left:1.2em;margin:.4em 0}.sheet li{margin:.3em 0}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#f5f4ef;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--mut);margin-top:5px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:600px){.ba{grid-template-columns:minmax(0,1fr)}}
+.dec{border-top:1px solid var(--rule);padding-top:20px;margin-top:26px}
+.dec .ask{font-weight:600;font-size:17px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.open{color:var(--coral)}
+.box{border:2px dashed var(--leaf);border-radius:6px;padding:14px 16px;margin-top:18px}
+.src{font-size:14px;color:var(--mut)}.src li{margin:.3em 0;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;font-size:.92em}
+html{scroll-padding-top:68px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--for);border-bottom:1px solid #2c5e49}
+.tabs .in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px;color:#cfe2d6;text-decoration:none;font:600 14px Inter,sans-serif;white-space:nowrap}
+.tabs a:hover{background:#124636;color:#fff}
+.tabs a:focus-visible{outline:3px solid #b9eea0;outline-offset:-3px}
+.tabs a.on{background:#124636;color:#fff;box-shadow:inset 0 -3px 0 #b9eea0}
+@media(min-width:900px){.tabs .in{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:2px}.tabs a{padding:0 9px}}
+.tabs a.ap{color:#ffb39b}.tabs a.ap.on{color:#fff;box-shadow:inset 0 -3px 0 #ffb39b}
+#zv{position:fixed;inset:0;background:rgba(6,14,10,.94);display:none;flex-direction:column;z-index:9}
+#zv.on{display:flex}
+#zv .bar{display:flex;gap:8px;padding:8px 12px;align-items:center;color:#eaf4ee;font-size:14px}
+#zv .bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zv button{min-height:44px;min-width:44px;padding:0 14px;border-radius:6px;border:1px solid #2c5e49;background:#124636;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+#zv button:focus-visible{outline:3px solid #b9eea0}
+#zv .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#zv .sc img{display:block;width:100%;max-width:none;background:#f5f4ef}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Sections"><div class="in" id="tabs">
+<a href="#summary">Summary</a><a href="#decisions">Decisions</a><a href="#check">Checks</a><a href="#s2">2 Harvester</a><a href="#s3">3 Power</a><a href="#s4">4 MCU</a><a href="#s5">5 Expander</a><a href="#s6">6 HaLow</a><a href="#s7">7 Mic</a><a href="#s8">8 RTC</a><a href="#s9">9 Sensors</a><a href="#s1">1 Root</a><a href="#layout">Before layout</a><a class="ap" href="#approve">Approval</a>
+</div></nav>
+<section class="band top" id="summary"><div class="wrap grid">
+<div>
+<p class="meta">Hutani leaf node · TODO U17 · version 2, 2026-12-08 · built in <code>scratch/u17-schematic/</code>, not installed</p>
+<h1>Sheets 2-9 are drawn and checked with your three answers applied; the camera sheet is next</h1>
+<ul>
+<li><b>Applied:</b> a fifth SN74LV1T34 on THSEL replaces the SN74AXC1T45 (Q-22 → H-21). An unfitted TLV803E supervisor and a 1k resistor sit on the MCU reset line (Q-24 → H-23). The camera will be drawn from a published reference schematic, then checked with a meter (Q-23 → H-22).</li>
+<li><b>Checks:</b> 143 parts and 126 nets, matching the intended netlist net for net. ERC has 0 errors and 26 expected warnings. No text sits closer than 0.6 mm to anything. Against version 1, the netlist changes only where intended.</li>
+<li><b>Found and fixed:</b> six parts had no footprint (U301, U401 and four LV1T34 shifters). The generator wrote an empty field over the symbol's default. Every part has a footprint now.</li>
+<li><b>Ask:</b> "approve U17 sheets 2-9". I then install the project into <code>hardware/kicad/</code> and start the camera sheet.</li>
+</ul>
+</div>
+<div>
+<div class="map" aria-label="Board map: sheets by column">
+<div class="col"><p class="ch">Energy</p>
+<a class="t" href="#s2"><b>2 Harvester</b>AEM10941, LIC<br><span>26 parts · checked</span></a>
+<a class="t" href="#s3"><b>3 Power</b>3.3 V, 5 V, 2 switches<br><span>27 parts · checked</span></a>
+</div>
+<div class="col"><p class="ch">Control</p>
+<a class="t" href="#s4"><b>4 MCU</b>ESP32-S3 module<br><span>20 parts · checked</span></a>
+<a class="t" href="#s5"><b>5 Expander</b>TCA9534, I2C pull-ups<br><span>10 parts · checked</span></a>
+<a class="t" href="#s8"><b>8 RTC</b>AB1805 + crystal<br><span>6 parts · checked</span></a>
+</div>
+<div class="col c3"><p class="ch">Senses and radio</p>
+<a class="t" href="#s6"><b>6 HaLow</b>HT-HC01 V2, antenna<br><span>29 parts · checked</span></a>
+<a class="t" href="#s7"><b>7 Microphone</b>T5848, 5 shifters<br><span>17 parts · checked</span></a>
+<a class="t" href="#s9"><b>9 Sensors</b>BME690, BMV080<br><span>8 parts · checked</span></a>
+<a class="t w" href="#d2"><b>10 Camera</b>OV2640 FPC<br><span>next (H-22)</span></a>
+</div>
+</div>
+<div class="figs">
+<div><b>126 / 126</b><span>nets match the intended netlist</span></div>
+<div><b>0</b><span>ERC errors (26 expected warnings)</span></div>
+<div><b>0</b><span>text clearance hits under 0.6 mm</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+<h2>Your three answers, applied</h2>
+<p>Recorded in <code>docs/requirements.md</code> as Q-22 to Q-24 (H-21 to H-23). Red outlines show what left each sheet; green outlines show what replaced it.</p>
+
+<div class="dec" id="d1">
+<p class="ask">Q-22 → H-21: THSEL goes through a fifth SN74LV1T34 at 1.8 V</p>
+<ul>
+<li><b>Microphone sheet:</b> U704 is now an SN74LV1T34 wired like WS and SCK, with C704 100 nF and R703 1M on the S3 side. R704, R705, R706 and C707 are gone, and so are the MIC_LS_PWR and MIC_THSEL_DIR sheet pins. The T5848 one-wire is write-only (<code>TDK_T5848_DS-000479_v1.0.pdf</code> p.17), so the line never turns around.</li>
+<li><b>Expander sheet:</b> P3 and P4 are spare, each held low by a 1M resistor (R503, R504) drawn along its pin line. The firmware rule to set DIR before driving THSEL is gone. MIC_THSEL is now an output on the MCU sheet.</li>
+<li><b>Leakage:</b> about the same either way. LV1T34 ICC: 1 µA max at 25 °C, 10 µA over −40 to 125 °C (<code>TI_SN74LV1T34.pdf</code> p.6). AXC1T45 with VCCA off: 2 µA (−40 to 85 °C), 8 µA (to 125 °C) (<code>TI_SN74AXC1T45.pdf</code> p.6).</li>
+</ul>
+<div class="ba"><figure><img src="img-v2/s7_before_crop.png" alt="Microphone sheet before: AXC1T45 and its parts outlined"><figcaption>Microphone, version 1: AXC1T45 plus five parts (red)</figcaption></figure><figure><img src="img-v2/s7_after_crop.png" alt="Microphone sheet after: fifth LV1T34 outlined"><figcaption>Microphone, version 2: fifth LV1T34 (green)</figcaption></figure></div>
+<div class="ba"><figure><img src="img-v2/s5_before_crop.png" alt="Expander sheet before: P3 and P4 drive the shifter"><figcaption>Expander, version 1: P3/P4 power the shifter and set its direction</figcaption></figure><figure><img src="img-v2/s5_after_crop.png" alt="Expander sheet after: P3 and P4 spare with 1M to GND"><figcaption>Expander, version 2: P3/P4 spare, 1M to GND</figcaption></figure></div>
+<div class="refs"><figure><img src="img-v2/ref_t5848_onewire.png" alt="TDK T5848 p.17 THSEL write sequence"><figcaption>TDK_T5848 p.17: R/W bit constant 0 (write)</figcaption></figure></div>
+</div>
+
+<div class="dec" id="d3">
+<p class="ask">Q-24 → H-23: an unfitted supervisor on CHIP_PU</p>
+<ul>
+<li><b>Part:</b> U402 TLV803EA29DBZR, LCSC C1852114 (2,690 in stock, read 2026-12-08). It is open-drain and active-low, trips at 2.93 V, holds reset for 200 ms, and draws 0.25 µA typical and 1 µA max at 3.3 V (TLV803E datasheet SLVSES2J p.1, p.8, p.26). Its SOT-23 pinout, with pin 1 = GND (p.4 Fig. 6-1), is the common MAX803 one, so other open-drain parts also fit. TI uses this exact part for a 3.3 V rail (p.21).</li>
+<li><b>R405 1k in series:</b> pulling CHIP_PU low also discharges C403 (1 µF). Without R405 the first spike would exceed the 5 mA recommended RESET-pin current (p.6 §7.3). With 1k it is 3.3 mA.</li>
+<li><b>Why open-drain:</b> it sits in parallel with the RC and the RESET button without fighting them. Both U402 and R405 are marked DNP. Espressif: "reserve a power monitor chip … threshold … around 3.0 V" for photovoltaic supplies (<code>Espressif_ESP32-S3_HW_Design_Guidelines_2026-12-04.pdf</code> p.11-12).</li>
+</ul>
+<div class="ba"><figure><img src="img-v2/s4_before_crop.png" alt="MCU sheet before: RC only on CHIP_PU"><figcaption>MCU, version 1: RC, button and pad only</figcaption></figure><figure><img src="img-v2/s4_after_crop.png" alt="MCU sheet after: U402 and R405 added, not fitted"><figcaption>MCU, version 2: U402 + R405 added, not fitted (KiCad crosses out DNP parts)</figcaption></figure></div>
+<div class="refs"><figure><img src="img-v2/ref_esp_reset.png" alt="Espressif guidelines p.11-12 on CHIP_PU and power monitor chips"><figcaption>Espressif HW guidelines p.11-12: RC, then a ~3.0 V power monitor for unstable supplies</figcaption></figure><figure><img src="img-v2/ref_tlv803e_pins.png" alt="TLV803E DBZ pin configuration, pin 1 GND"><figcaption>TLV803E p.4 Fig. 6-1: DBZ, pin 1 = GND</figcaption></figure></div>
+</div>
+
+<div class="dec" id="d2">
+<p class="ask">Q-23 → H-22: the camera comes from a published reference schematic, then a meter check</p>
+<ul>
+<li><b>Next step after this approval:</b> find and file a published schematic for the 24-pin OV2640 flex module and cite it on the camera sheet. The sheet will show pin order, DVP lines, SCCB through an isolator and the supplies. If the reference shows no regulators on the flex, it gets 2.8 V and 1.3 V LDOs after the camera load switch.</li>
+<li><b>Before ordering board 1:</b> check one real module with a meter: which end is pin 1, and whether 2.8 V and 1.3 V appear on the flex when 3.3 V is applied. That closes H-9's "To verify" points.</li>
+<li><b>Already reserved:</b> 12 camera lines on the MCU sheet, VCC3V3_CAM behind U303, and address 0x30 on the I2C map.</li>
+</ul>
+</div>
+</div></section>
+
+
+<section class="band" id="check" style="padding-top:0"><div class="wrap">
+<h2>Every sheet checks clean</h2>
+<p>Checks run on the built project with kicad-cli 10.0.8: ERC, netlist export against the generator's intended nets, a "shorted part" test (a 2-pin part with both pins on one net), text clearance on KiCad's SVG plot (<code>clear.py</code>), and a test for wires that pass through a symbol body.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Sheet</th><th class="r">Parts</th><th>Nets vs intended</th><th>Shorted parts</th><th class="r">Clearance hits</th><th>ERC on this sheet</th></tr></thead>
+<tbody id="checks"></tbody>
+</table></div>
+<p class="src">The 26 ERC warnings: 24 camera labels with no partner until the camera sheet exists (12 on the MCU sheet, 12 on the root sheet); and 2 footprints still to draw (T5848, BMV080 ZIF). The power-flag warning on MIC_LS_PWR left with that net (H-21). Netlist diff against version 1 (<code>netcmp.py</code>): only the THSEL shifter, the expander P3/P4, the supervisor nets and the six footprint fields change.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" id="sheets"></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="layout">Before layout</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th>Why</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>T5848 footprint</td><td>LGA-8 3.5 × 2.65 mm with a sound hole of 0.5 to 1 mm; no KiCad stock part</td><td><code>TDK_T5848_DS-000479_v1.0.pdf</code> p.37 Fig. 33, p.39 Fig. 35</td></tr>
+<tr><td>BMV080 ZIF footprint and pad order</td><td>Connector numbering can differ from the sensor's; the KYOCERA drawing is not filed yet</td><td><code>Bosch_BMV080_DS000_v1.4.pdf</code> p.16-17 Fig. 11</td></tr>
+<tr><td>47 pF C0G 0402 LCSC code</td><td>C802 on the RTC AF pin is the only BOM line without a code</td><td><code>Abracon_AB18X5_UserGuide.pdf</code> p.14</td></tr>
+<tr><td>Inductor land patterns</td><td>L301 2.2 µH (DFE252010F) and L302 1 µH (DFE252012F) sit on the generic 1008 pattern for now</td><td><code>Murata_DFE252012F-1R0M.pdf</code> p.1</td></tr>
+<tr><td>TPS63900 pads</td><td>U301 now uses KiCad's WSON-10 EP 1.2 × 2 mm without vias in the pad. Compare pad sizes with TI's DSK0010A land pattern at layout</td><td><code>TI_TPS63900.pdf</code> p.38</td></tr>
+<tr><td>Camera sheet</td><td>From a published reference schematic (H-22)</td><td>H-9, H-22</td></tr>
+</tbody></table></div>
+<p class="src">Not stocked by LCSC, each with its reason in the part's Sourcing field (M-2): AEM10941 (U201), LIC (C206), HT-HC01 V2 (U601, consigned as on LinkNode), T5848 (U701, DigiKey).</p>
+
+<div class="box" id="approve">
+<h3 style="margin-top:0">Approval</h3>
+<p>Reply "approve U17 sheets 2-9" to approve version 2 (with H-21 and H-23 applied). I will then back up <code>hardware/kicad/</code> to <code>hardware/kicad/backup/u17_install_pre/</code>, install the project and library, re-run every check on the installed copy, and start the camera sheet as H-22 says. Nothing is committed. Version 1 of this page is archived in <code>docs/reports/u17-schematic/archive/</code>.</p>
+</div>
+<h3>How it was built</h3>
+<ul class="src">
+<li>Sheets are written by a Python generator (<code>scratch/u17-schematic/gen/</code>). Every coordinate comes from computed pin positions. It builds the KiCad 10 project, the <code>hutani</code> library (new symbols: AEM10941, TPS61023, TCA9534PW, T5848, AB1805, BME690, TLV803E; TPS22917 copied from KiCad with QOD set to passive; HT-HC01 V2 from LinkNode) and the intended netlist.</li>
+<li>kicad-cli does ERC, netlist, PDF and SVG. <code>clear.py</code> (the LinkNode text-clearance checker) runs on the SVG. The KiCad scripting servers were not used.</li>
+<li>Details, dead ends and every citation: <code>docs/worklog/2026-12-08-u17-schematic.md</code>.</li>
+</ul>
+</div></section>
+
+<div id="zv" role="dialog" aria-modal="true" aria-label="Image viewer">
+<div class="bar"><span id="zt"></span><button id="zf" type="button">Fit</button><button id="z2" type="button">2×</button><button id="z4" type="button">4×</button><button id="zc" type="button" aria-label="Close">✕</button></div>
+<div class="sc" id="zs"></div>
+</div>
+
+<script>
+{
+const S=[
+ {n:2,id:'harvester',t:'Harvester: AEM10941 charges the LIC between 2.65 and 3.70 V',p:26,erc:'clean',
+  b:['Custom mode for the lithium-ion capacitor (H-18): R201-R204 = 13M / 3.0M / 2.2M / 30M set VOVCH 3.70 V, VCHRDY 3.0 V, VOVDIS 2.65 V (EVK UG p.6). R204 30M is now a stocked 0603 (C2767173).',
+     'L201 22 µH Coilcraft LPS4018-223MRC, the e-peas BOM part; the TDK VLS3015ET is not for new designs. L202 10 µH MLZ1608 for the 1.8 V buck.',
+     'LVOUT 1.8 V → VCC1V8 through R205 (0R link to measure the mic rail). STATUS[0] enables the 3.3 V; STATUS[1] reaches the S3 through R206 10k: it is only asserted in shutdown with PRIM tied low (DS p.6, p.24, p.41).',
+     'LIC C206 behind R207 (0R link); VLIC_SENSE divider R208/R209 to ADC1_CH0.'],
+  refs:[]},
+ {n:3,id:'power',t:'Power: 3.3 V buck-boost, 5 V boost for the radio amplifier, two load switches',p:27,erc:'clean',
+  b:['U301 TPS63900 (WSON-10, TI DSK0010A p.38): SEL low, CFG3 16.2k → 3.3 V; CFG1 36.5k + CFG2 0R → also 3.3 V, no input current limit (TI p.14-16). EN from AEM_STATUS0 with R303 10M pull-down. R301 0R link to measure the 3.3 V rail.',
+     'U302 TPS61023: 0.595 V × (1 + 732k/100k) = 4.95 V for VDD_FEM (TI p.13). L302 is now Murata DFE252012F-1R0M: Isat 4.7 A against the 2.5 A needed at 27 dBm (Murata p.1). R306 1M EN pull-down (no internal one).',
+     'U303/U304 TPS22917 for the camera and BMV080 rails (H-8): CT 1 nF → 1.9 mV/µs, 19 mA into 10 µF (TI p.18). QOD tied to VOUT discharges the off rail.'],
+  refs:[]},
+ {n:4,id:'mcu',t:'MCU: ESP32-S3 module with pads, two buttons and a spare supervisor footprint',p:20,erc:'12 camera-label warnings (expected)',
+  b:['WROOM-1-N8R2. 10 µF + 0.1 µF at 3V3 (guidelines p.8), CHIP_PU RC 10k / 1 µF (p.11), 499R on U0TXD (p.17), 22R on USB D−/D+ (p.22). RESET and BOOT buttons; spring-pin pads TP401-TP408 (H-19).',
+     'GPIO45 and GPIO46 are strapping pins and stay unconnected. The camera VSYNC/HREF moved to GPIO47/48, so a powered camera cannot pull GPIO45 high during an MCU reset (that would switch VDD_SPI to 1.8 V, DS p.34 T3-4).',
+     'Wake inputs on RTC GPIOs: RTC_IRQ IO2, AEM_STATUS1 IO3, MIC_WAKE IO4, HALOW_IRQ IO5. HaLow SPI on the FSPI IO_MUX pins IO10-13 (mm-iot-esp32 defaults).',
+     'U402 TLV803EA29DBZR + R405 1k on CHIP_PU, not fitted (H-23): open-drain, 2.93 V, 1 µA max (TI p.8). Fit them if brown-outs lock up the S3.'],
+  refs:[['ref_esp_reset.png','Espressif HW guidelines p.11-12: CHIP_PU RC and power monitor advice'],['ref_tlv803e_pins.png','TLV803E p.4 Fig. 6-1: pinout']]},
+ {n:5,id:'expander',t:'Expander: TCA9534 holds the slow enables; firmware must clear its output register first',p:10,erc:'clean',
+  b:['U501 TCA9534PWR at 0x20 (TI p.19 T2), 0.9 µA typ standby (p.7). P0 FEM_EN, P1 PM_EN, P2 CAM_EN, P5 HALOW_RESET_N. P3, P4, P6 and P7 are spare, held low by 1M (P3/P4 freed by H-21).',
+     'Main I2C pull-ups R501/R502 10k with TP501/TP502.',
+     'Firmware trap: the Output Port register powers up as 0xFF (p.19 T3, p.20 T5). Write 0x00 to register 0x01 before setting any pin as an output, or every enable pulses high. Each enable also has its own pull-down on its sheet.'],
+  refs:[]},
+ {n:6,id:'halow',t:'HaLow: same module and 915 MHz antenna filter as LinkNode, weaker pull-ups',p:29,erc:'clean',
+  b:['HT-HC01 V2 on SPI over its SDIO pads: SCK 18, MOSI 21, MISO 17, CS 22, IRQ 16 (Heltec p.8). R601 22R in SCK, placed at the S3.',
+     '100k pull-ups on CMD/D0-D3 (the SDIO range is 10k-100k, p.9): a line the S3 leaves low costs 33 µA, not 330 µA. JTAG and unused GPIO 10k to GND as Heltec asks (p.9). RESET_N, WAKE and BUSY held by 1M (p.18).',
+     'VBAT and VDD_IO both on VCC3V3, so VDDIO never exceeds VBAT (p.18). Decoupling and the antenna chain (100 pF block, 5-pole low-pass, 47 nH shunt, U.FL) are copied unchanged from the LinkNode netlist: same 902-928 MHz band (R-1).'],
+  refs:[['ref_htc01_notes.png','Heltec_HT-HC01_V2.pdf p.9: pull-down and pull-up notes']]},
+ {n:7,id:'mic',t:'Microphone: T5848 always on at 1.8 V, five one-way shifters, inputs held low while the S3 sleeps',p:17,erc:'1 expected warning (footprint)',
+  b:['T5848 on VCC1V8 (H-11) with 100 nF X7R at pin 7, LR to GND, 100k on SD (TDK p.10). The datasheet\'s p.35 says "pin 5 (VDD)"; the pin table on p.10 (VDD = 7) is used.',
+     'SN74LV1T34 at 1.8 V shift WS, SCK and THSEL down (VIH 1.0 V, 5 V-tolerant inputs); 1M pull-downs on the S3 side keep the clocks and THSEL low in sleep, as TDK asks (p.29). Two more at 3.3 V shift SD/WAKE up.',
+     'Margin to measure: LV1T34 VIH is 1.39 V max at 3.3 V (TI p.6); the mic guarantees VOH 0.7 × VDD only at a 0.5 mA load (TDK p.7). Into a CMOS input it should sit near 1.8 V.',
+     'THSEL on U704, a fifth LV1T34 (H-21): the one-wire is write-only (TDK p.17), so one direction is enough. The shifter is always powered, so its output holds THSEL low.'],
+  refs:[['ref_t5848_pins.png','TDK_T5848 p.10: pins and the 100 nF / 100k notes'],['ref_t5848_onewire.png','TDK_T5848 p.17: THSEL write, R/W constant 0']]},
+ {n:8,id:'rtc',t:'RTC: AB1805 on the 3.3 V rail, every input tied, alarm to IO2',p:6,erc:'clean',
+  b:['AB1805-T3 with the ABS07 crystal right beside it (XI/XO under 1 pF, p.21); load capacitors are internal. AF 47 pF (p.14). VBAT to VSS: no backup cell (H-16).',
+     'EXTI and WDI to VSS, nEXTR to VCC: Abracon says none may float (p.14). The open-drain outputs we do not use are left open (p.15).',
+     'FOUT/nIRQ → RTC_IRQ with a 100k pull-up: current flows only while the alarm is low. It is also low during the RTC\'s own power-up reset, so firmware ignores a wake with no alarm flag. Address 0x69 (p.38).'],
+  refs:[['ref_ab1805_app.png','Abracon_AB18X5 p.4: typical application, ABS07 crystal']]},
+ {n:9,id:'sensors',t:'Sensors: BME690 always on; BMV080 on its own rail behind an I2C isolator',p:8,erc:'1 expected warning (footprint)',
+  b:['BME690: CSB to VDDIO selects I2C (p.46), SDO to GND sets 0x76 (p.47), 100 nF on VDD and VDDIO (p.53).',
+     'BMV080 on VCC3V3_PM, all four rails from one 3.3 V supply (Bosch Fig. 26, p.28), PS high = I2C, CSB = MISO = 0 → 0x54 (p.32). C903 10 µF at the connector; the flex carries the rest (p.27).',
+     'Q901 BSS138DW: gate on VCC3V3_PM. With the rail off the FETs are off and their body diodes reverse-biased, so the live bus cannot back-power the sensor (H-8, H-20). The drawing prints no pin numbers, but both pin-1 readings give the same FET pairs, which match KiCad\'s FDG1024NZ symbol.',
+     'J901 carries the BMV080\'s own pin numbers; its pad order against the KYOCERA part is still to check (Fig. 11).'],
+  refs:[['ref_bme690_conn.png','Bosch_BME690 p.53: I2C connection, 100 nF on C1/C2'],['ref_bmv080_fig11.png','Bosch_BMV080 p.17 Fig. 11: sensor vs connector numbering'],['ref_bss138dw_pins.png','Diodes BSS138DW DS30203 p.1: internal schematic']]},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('checks').innerHTML=S.map(s=>`<tr><td><a href="#s${s.n}">${s.n} ${esc(s.id[0].toUpperCase()+s.id.slice(1))}</a></td><td class="r">${s.p}</td><td class="ok">match</td><td class="ok">none</td><td class="r">0</td><td>${esc(s.erc)}</td></tr>`).join('')+`<tr><td><b>Project</b></td><td class="r"><b>143</b></td><td class="ok">126 / 126</td><td class="ok">none</td><td class="r"><b>0</b></td><td>0 errors, 26 warnings</td></tr>`;
+document.getElementById('sheets').innerHTML='<h2>The sheets</h2><p>Tap any image for the full-resolution render.</p>'+S.map(s=>`<div class="sheet" id="s${s.n}"><h3>${s.n}. ${esc(s.t)}</h3><div class="two"><div><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><figure><img src="img-v2/s${s.n}_${s.id}.png" alt="KiCad sheet ${s.n}, ${esc(s.id)}" loading="lazy"><figcaption>Sheet ${s.n}, KiCad plot</figcaption></figure></div>${s.refs.length?`<div class="refs">${s.refs.map(r=>`<figure><img src="img-v2/${r[0]}" alt="${esc(r[1])}" loading="lazy"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('')+`<div class="sheet" id="s1"><h3>1. Root sheet: sheets joined by labels on their sheet pins</h3><figure><img src="img-v2/s1_root.png" alt="KiCad root sheet" loading="lazy"><figcaption>Root sheet, KiCad plot</figcaption></figure></div>`;
+const zv=document.getElementById('zv'),zt=document.getElementById('zt'),zs=document.getElementById('zs'),zi=document.createElement('img');zs.appendChild(zi);
+const scale=k=>{zi.style.width=(k*100)+'%'};
+document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(!im)return;zi.src=im.src;zi.alt=im.alt;zt.textContent=im.alt;scale(1);zv.classList.add('on');zs.scrollTo(0,0);document.getElementById('zc').focus()});
+document.getElementById('zf').onclick=()=>scale(1);
+document.getElementById('z2').onclick=()=>scale(2);
+document.getElementById('z4').onclick=()=>scale(4);
+document.getElementById('zc').onclick=()=>zv.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zv.classList.remove('on')});
+const tabs=document.getElementById('tabs'),links=[...tabs.querySelectorAll('a')];
+const targets=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+let cur=null;
+const mark=()=>{const y=90;let k=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<=y)k=i});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=links.length-1;
+ if(k===cur)return;cur=k;links.forEach((a,i)=>a.classList.toggle('on',i===k));
+ const a=links[k],l=a.offsetLeft-tabs.clientWidth/2+a.offsetWidth/2;tabs.scrollTo({left:l,behavior:'smooth'})};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+}
+</script>
+</body>
+</html>
