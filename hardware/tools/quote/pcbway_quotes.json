@@ -1,0 +1,203 @@
+{
+ "date": "2026-12-03",
+ "queried_at": "2026-12-03T18:17:02+00:00",
+ "currency": "USD",
+ "shipping_default": "United States (selShipCountry=231), DHL (selShip=1): form default, shipping not priced",
+ "urls": {
+  "pcb_calculator": "https://www.pcbway.com/orderonline.aspx",
+  "smt_calculator": "https://www.pcbway.com/quotesmt.aspx",
+  "backend": "https://www.pcbway.com/Quote/GetDeliveryDays/"
+ },
+ "pcb_spec_sent": {
+  "FR4Type": "FR-4",
+  "hidFR4TG": "TG150",
+  "hidLayers": 4,
+  "size_mm": "80 x 74 (hidLength=80, hidWidth=74)",
+  "radBoardThickness": "1.6",
+  "radCopperThickness": "1 oz Cu (outer)",
+  "radInsideThickness": "1 (oz; 0.5 oz not offered, form minimum and default is 1 oz)",
+  "radLineWeight": "4/4mil",
+  "radVias": "0.2 (mm min hole)",
+  "radSolderCover": "Tenting vias",
+  "radSolderColor": "Green",
+  "radFontColor": "White",
+  "radBoardType": "Single PCB",
+  "impedance control": "off",
+  "via-in-pad / resin fill (hidViaPadOrViaResin)": "off",
+  "build time": "standard (first row of each reply)",
+  "radRemoveProNo": "No (form default: PCBWay product number stays on the board; removing it is +$1.5)"
+ },
+ "pcb": {
+  "HASL lead free": {
+   "5": {
+    "price": 32.2,
+    "build_time": "4-5 days",
+    "express_options": {
+     "express 24hours": 364.59,
+     "express 48hours": 130.39,
+     "express 72hours": 82.37
+    }
+   },
+   "10": {
+    "price": 56.95,
+    "build_time": "4-5 days",
+    "express_options": {
+     "express 24hours": 387.03,
+     "express 48hours": 151.9,
+     "express 72hours": 105.51
+    }
+   },
+   "100": {
+    "price": 180.27,
+    "build_time": "6-7 days",
+    "express_options": {}
+   }
+  },
+  "ENIG (Immersion gold, 1u\")": {
+   "5": {
+    "price": 62.04,
+    "build_time": "4-5 days",
+    "express_options": {
+     "express 48hours": 173.07,
+     "express 72hours": 122.93
+    }
+   },
+   "10": {
+    "price": 87.47,
+    "build_time": "4-5 days",
+    "express_options": {
+     "express 48hours": 196.33,
+     "express 72hours": 144.59
+    }
+   },
+   "20": {
+    "price": 122.67,
+    "build_time": "4-5 days",
+    "express_options": {
+     "express 48hours": 230.98,
+     "express 72hours": 172.83
+    }
+   },
+   "50": {
+    "price": 165.54,
+    "build_time": "4-5 days",
+    "express_options": {
+     "express 48hours": 264.91,
+     "express 72hours": 216.32
+    }
+   },
+   "100": {
+    "price": 219.35,
+    "build_time": "6-7 days",
+    "express_options": {}
+   }
+  }
+ },
+ "pcb_probes_qty10_HASL": {
+  "baseline (4 layers, 4/4 mil, 0.2 mm)": 56.95,
+  "2 layers": 19.22,
+  "3/3 mil": 307.04,
+  "0.15 mm min hole": 367.89,
+  "impedance control on": 105.51,
+  "build_times": {
+   "2 layers": "24hours",
+   "3/3 mil": "8-9 days",
+   "0.15 mm": "8-9 days",
+   "impedance": "4-5 days"
+  }
+ },
+ "smt_spec_sent": {
+  "partVias": "1 = Turnkey / 2 = Kitted or Consigned",
+  "boardType": "1 (single pieces)",
+  "hidAssemblySide": "5 (both sides)",
+  "txtICType (unique parts)": 90,
+  "txtPadsNum (SMD parts)": 295,
+  "txtBGA (BGA/QFP parts)": 9,
+  "txtHolesNum (THT parts)": 3,
+  "chkPCB": "unchecked (assembly only)"
+ },
+ "assembly_turnkey": {
+  "5": {
+   "price": 277.41,
+   "build_time": "5-6 days"
+  },
+  "extra_tiers_from_reply": {
+   "20": 843.14,
+   "50": 982.86,
+   "200": 1294.75,
+   "500": 1474.29,
+   "1000": 2485.04
+  },
+  "10": {
+   "price": 504.11,
+   "build_time": "5-6 days"
+  },
+  "100": {
+   "price": 1052.34,
+   "build_time": "5-6 days"
+  }
+ },
+ "assembly_kitted": {
+  "5": {
+   "price": 369.88,
+   "build_time": "5-6 days"
+  },
+  "extra_tiers_from_reply": {
+   "20": 1124.18,
+   "50": 1310.48,
+   "200": 1726.34,
+   "500": 1965.71,
+   "1000": 3313.38
+  },
+  "10": {
+   "price": 672.14,
+   "build_time": "5-6 days"
+  },
+  "100": {
+   "price": 1403.12,
+   "build_time": "5-6 days"
+  }
+ },
+ "stencil": {
+  "smt_reply_has_stencil_line": false,
+  "price_if_ordered_with_pcb": 15.0,
+  "price_separate_top_bottom": 15.0,
+  "lead_time": "1-2days",
+  "note": "From the PCB page with chkSMDStencil=on (framework 370x470 mm, 0.12 mm, qty 1, form defaults). \"Top Side\" and \"Separate Top Bottom\" both return $15.00; the backend does not seem to price the second stencil from the side choice alone (iptStencilNum stayed 1)."
+ },
+ "previous_2026_11_23_for_comparison": {
+  "board": "78 x 62 mm; 89 unique / 298 SMD / 7 BGA-QFP / 3 THT",
+  "pcb_HASL": {
+   "5": 32.2,
+   "10": 56.95,
+   "100": 166.27
+  },
+  "pcb_ENIG": {
+   "5": 62.04,
+   "10": 87.47,
+   "100": 197.95
+  },
+  "assembly_turnkey": {
+   "5": 279.69,
+   "10": 508.67,
+   "100": 1034.84
+  },
+  "assembly_kitted": {
+   "5": 372.92,
+   "10": 678.23,
+   "100": 1379.79
+  },
+  "probes_qty10": {
+   "2 layers": 19.22,
+   "3/3 mil": 300.95,
+   "0.15 mm": 361.8
+  }
+ },
+ "calculator_notes": [
+  "Every reply had Discount 0 and no error (OrderType 0) rows.",
+  "PCB replies at qty 100 offer no express option; qty 5-50 list express 24/48/72 h rows (HASL) or 48/72 h (ENIG), kept under express_options.",
+  "The 2-layer probe returns 24 hours build time; 3/3 mil and 0.15 mm both move the build to 8-9 days.",
+  "Quotes are instant estimates; PCBWay states \"Final price is subject to our review\" (page text, JsFinalPriceTip1).",
+  "Assembly price excludes PCB and components (quotesmt.aspx)."
+ ]
+}

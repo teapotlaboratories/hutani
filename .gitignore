@@ -1,0 +1,14 @@
+.tools/
+__pycache__/
+*.pyc
+# Third-party reference material, kept local
+resources/
+# KiCad per-user and generated files
+*.kicad_prl
+*.lck
+fp-info-cache
+*-backups/
+~*.kicad_*
+# Vendor datasheets, kept local (the index stays)
+hardware/datasheets/*
+!hardware/datasheets/README.md

@@ -1,0 +1,13562 @@
+{
+ "date": "2026-12-03T18:17:02+00:00",
+ "endpoint": "https://www.pcbway.com/Quote/GetDeliveryDays/",
+ "method": "POST application/x-www-form-urlencoded (jQuery $(\"#orderForm\").serialize() of the calculator page, defaults taken from a fresh GET of the page; txtMail field omitted)",
+ "pages": {
+  "pcb": "https://www.pcbway.com/orderonline.aspx",
+  "smt": "https://www.pcbway.com/quotesmt.aspx"
+ },
+ "requests": [
+  {
+   "label": "pcb HASL lead free qty5",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "5"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "5"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "32.20",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 24hours",
+     "Price": "364.59",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "24",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "130.39",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "82.37",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb HASL lead free qty10",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "56.95",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 24hours",
+     "Price": "387.03",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "24",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "151.90",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "105.51",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb HASL lead free qty100",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "100"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "100"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "6-7 days",
+     "Price": "180.27",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "144",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "144",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb ENIG qty5",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "Immersion gold",
+    "hidNum": "5"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "5"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "62.04",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "173.07",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "122.93",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb ENIG qty10",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "Immersion gold",
+    "hidNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "87.47",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "196.33",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "144.59",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb ENIG qty20",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "Immersion gold",
+    "hidNum": "20"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "20"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "122.67",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "230.98",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "172.83",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb ENIG qty50",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "Immersion gold",
+    "hidNum": "50"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "50"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "165.54",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "264.91",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "216.32",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb ENIG qty100",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "Immersion gold",
+    "hidNum": "100"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "100"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "6-7 days",
+     "Price": "219.35",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "144",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "144",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb HASL lead free qty10 probe 2 layers",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "2",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "24hours",
+     "Price": "19.22",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "24",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 12hours",
+     "Price": "105.51",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "12",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "12",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb HASL lead free qty10 probe 3/3mil",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "3/3mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "3/3mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "8-9 days",
+     "Price": "307.04",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "192",
+     "EndDeliveryDays": null,
+     "FactoryId": 2,
+     "DeliveryDaysClient": "192",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb HASL lead free qty10 probe 0.15 mm hole",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.15",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.15"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "8-9 days",
+     "Price": "367.89",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "192",
+     "EndDeliveryDays": null,
+     "FactoryId": 2,
+     "DeliveryDaysClient": "192",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "pcb HASL lead free qty10 probe impedance control",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10",
+    "hidImpedanceControl": "Yes"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ],
+    [
+     "hidImpedanceControl",
+     "Yes"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "105.51",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 24hours",
+     "Price": "421.52",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "24",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "191.67",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "151.90",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "stencil Top Side (with PCB HASL qty10)",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10",
+    "chkSMDStencil": "on",
+    "radStencilSide": "Top Side"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Top Side"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ],
+    [
+     "chkSMDStencil",
+     "on"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 2,
+     "Data": "1-2days",
+     "Price": "15.00",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "56.95",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 24hours",
+     "Price": "387.03",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "24",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "151.90",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "105.51",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "stencil Separate Top Bottom (with PCB HASL qty10)",
+   "page": "https://www.pcbway.com/orderonline.aspx",
+   "changed_from_page_defaults": {
+    "hidLayers": "4",
+    "hidLength": "80",
+    "hidWidth": "74",
+    "FR4Type": "FR-4",
+    "hidFR4TG": "TG150",
+    "radBoardThickness": "1.6",
+    "radCopperThickness": "1 oz Cu",
+    "radInsideThickness": "1",
+    "radLineWeight": "4/4mil",
+    "radVias": "0.2",
+    "radSolderColor": "Green",
+    "radFontColor": "White",
+    "radSolderCover": "Tenting vias",
+    "radBoardType": "Single PCB",
+    "radGoldThickness": "1",
+    "radPlatingType": "HASL lead free",
+    "hidNum": "10",
+    "chkSMDStencil": "on",
+    "radStencilSide": "Separate Top Bottom"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "tmpdaysfor",
+     "0"
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "gerberFileNm",
+     ""
+    ],
+    [
+     "gerberFileUrl",
+     ""
+    ],
+    [
+     "gerberImg",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "hidRouteProcess",
+     "--"
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     "80"
+    ],
+    [
+     "hidWidth",
+     "74"
+    ],
+    [
+     "hidNum",
+     "10"
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "4"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "4/4mil"
+    ],
+    [
+     "radVias",
+     "0.2"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "No"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "HASL lead free"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "radStencilType",
+     "Framework"
+    ],
+    [
+     "radStepStencil",
+     "No"
+    ],
+    [
+     "radStencilId",
+     "370×470mm"
+    ],
+    [
+     "hidStencilId",
+     "7"
+    ],
+    [
+     "radStencilSide",
+     "Separate Top Bottom"
+    ],
+    [
+     "iptStencilNum",
+     "1"
+    ],
+    [
+     "radStencilThickness",
+     "0.12"
+    ],
+    [
+     "radExistingfiducials",
+     "none"
+    ],
+    [
+     "radElectropolishing",
+     "No"
+    ],
+    [
+     "StencilPONumber",
+     ""
+    ],
+    [
+     "txtStencilNote",
+     ""
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "3"
+    ],
+    [
+     "txtBoardNum",
+     ""
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     ""
+    ],
+    [
+     "txtPadsNum",
+     ""
+    ],
+    [
+     "txtBGA",
+     ""
+    ],
+    [
+     "txtHolesNum",
+     ""
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "1"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "orderline"
+    ],
+    [
+     "pcbfrom",
+     ""
+    ],
+    [
+     "CentroidFileName",
+     ""
+    ],
+    [
+     "CentroidFilePath",
+     ""
+    ],
+    [
+     "BomFileName",
+     ""
+    ],
+    [
+     "BomFilePath",
+     ""
+    ],
+    [
+     "SupplyFileName",
+     ""
+    ],
+    [
+     "SupplyFilePath",
+     ""
+    ],
+    [
+     "smtProjectid",
+     ""
+    ],
+    [
+     "chkSMDStencil",
+     "on"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 2,
+     "Data": "1-2days",
+     "Price": "15.00",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "4-5 days",
+     "Price": "56.95",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "96",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "96",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 24hours",
+     "Price": "387.03",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "24",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "24",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 48hours",
+     "Price": "151.90",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "48",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "48",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    },
+    {
+     "OrderType": 1,
+     "Data": "express 72hours",
+     "Price": "105.51",
+     "UnitPrice": null,
+     "Price1": null,
+     "Price2": null,
+     "Price3": null,
+     "PriceOriginal": null,
+     "PriceOriginal1": null,
+     "PriceOriginal2": null,
+     "PriceOriginal3": null,
+     "ListQty": null,
+     "Discount": 0,
+     "DeliveryDays": "72",
+     "EndDeliveryDays": null,
+     "FactoryId": 1,
+     "DeliveryDaysClient": "72",
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "smt turnkey qty5",
+   "page": "https://www.pcbway.com/quotesmt.aspx",
+   "changed_from_page_defaults": {
+    "boardType": "1",
+    "hidAssemblySide": "5",
+    "txtICType": "90",
+    "txtPadsNum": "295",
+    "txtBGA": "9",
+    "txtHolesNum": "3",
+    "partVias": "1",
+    "txtBoardNum": "5"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "5"
+    ],
+    [
+     "txtBoardNum",
+     "5"
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "txtPCBNos",
+     ""
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     "90"
+    ],
+    [
+     "txtPadsNum",
+     "295"
+    ],
+    [
+     "txtBGA",
+     "9"
+    ],
+    [
+     "txtHolesNum",
+     "3"
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     ""
+    ],
+    [
+     "hidWidth",
+     ""
+    ],
+    [
+     "hidNum",
+     ""
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "6/6mil"
+    ],
+    [
+     "radVias",
+     "0.3"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "Yes (30°)"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "3"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "quotesmt"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 3,
+     "Data": "5-6 days",
+     "Price": "277.41",
+     "UnitPrice": null,
+     "Price1": "843.14",
+     "Price2": "982.86",
+     "Price3": "1294.75",
+     "PriceOriginal": "277.41",
+     "PriceOriginal1": "843.14",
+     "PriceOriginal2": "982.86",
+     "PriceOriginal3": "1294.75",
+     "ListQty": [
+      5,
+      20,
+      50,
+      200
+     ],
+     "Discount": 0,
+     "DeliveryDays": "120",
+     "EndDeliveryDays": null,
+     "FactoryId": 0,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "smt turnkey qty10",
+   "page": "https://www.pcbway.com/quotesmt.aspx",
+   "changed_from_page_defaults": {
+    "boardType": "1",
+    "hidAssemblySide": "5",
+    "txtICType": "90",
+    "txtPadsNum": "295",
+    "txtBGA": "9",
+    "txtHolesNum": "3",
+    "partVias": "1",
+    "txtBoardNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "5"
+    ],
+    [
+     "txtBoardNum",
+     "10"
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "txtPCBNos",
+     ""
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     "90"
+    ],
+    [
+     "txtPadsNum",
+     "295"
+    ],
+    [
+     "txtBGA",
+     "9"
+    ],
+    [
+     "txtHolesNum",
+     "3"
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     ""
+    ],
+    [
+     "hidWidth",
+     ""
+    ],
+    [
+     "hidNum",
+     ""
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "6/6mil"
+    ],
+    [
+     "radVias",
+     "0.3"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "Yes (30°)"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "3"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "quotesmt"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 3,
+     "Data": "5-6 days",
+     "Price": "504.11",
+     "UnitPrice": null,
+     "Price1": "843.14",
+     "Price2": "982.86",
+     "Price3": "1294.75",
+     "PriceOriginal": "504.11",
+     "PriceOriginal1": "843.14",
+     "PriceOriginal2": "982.86",
+     "PriceOriginal3": "1294.75",
+     "ListQty": [
+      10,
+      20,
+      50,
+      200
+     ],
+     "Discount": 0,
+     "DeliveryDays": "120",
+     "EndDeliveryDays": null,
+     "FactoryId": 0,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "smt turnkey qty100",
+   "page": "https://www.pcbway.com/quotesmt.aspx",
+   "changed_from_page_defaults": {
+    "boardType": "1",
+    "hidAssemblySide": "5",
+    "txtICType": "90",
+    "txtPadsNum": "295",
+    "txtBGA": "9",
+    "txtHolesNum": "3",
+    "partVias": "1",
+    "txtBoardNum": "100"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "partVias",
+     "1"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "5"
+    ],
+    [
+     "txtBoardNum",
+     "100"
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "txtPCBNos",
+     ""
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     "90"
+    ],
+    [
+     "txtPadsNum",
+     "295"
+    ],
+    [
+     "txtBGA",
+     "9"
+    ],
+    [
+     "txtHolesNum",
+     "3"
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     ""
+    ],
+    [
+     "hidWidth",
+     ""
+    ],
+    [
+     "hidNum",
+     ""
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "6/6mil"
+    ],
+    [
+     "radVias",
+     "0.3"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "Yes (30°)"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "3"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "quotesmt"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 3,
+     "Data": "5-6 days",
+     "Price": "1052.34",
+     "UnitPrice": null,
+     "Price1": "1294.75",
+     "Price2": "1474.29",
+     "Price3": "2485.04",
+     "PriceOriginal": "1052.34",
+     "PriceOriginal1": "1294.75",
+     "PriceOriginal2": "1474.29",
+     "PriceOriginal3": "2485.04",
+     "ListQty": [
+      100,
+      200,
+      500,
+      1000
+     ],
+     "Discount": 0,
+     "DeliveryDays": "120",
+     "EndDeliveryDays": null,
+     "FactoryId": 0,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "smt kitted qty5",
+   "page": "https://www.pcbway.com/quotesmt.aspx",
+   "changed_from_page_defaults": {
+    "boardType": "1",
+    "hidAssemblySide": "5",
+    "txtICType": "90",
+    "txtPadsNum": "295",
+    "txtBGA": "9",
+    "txtHolesNum": "3",
+    "partVias": "2",
+    "txtBoardNum": "5"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "partVias",
+     "2"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "5"
+    ],
+    [
+     "txtBoardNum",
+     "5"
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "txtPCBNos",
+     ""
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     "90"
+    ],
+    [
+     "txtPadsNum",
+     "295"
+    ],
+    [
+     "txtBGA",
+     "9"
+    ],
+    [
+     "txtHolesNum",
+     "3"
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     ""
+    ],
+    [
+     "hidWidth",
+     ""
+    ],
+    [
+     "hidNum",
+     ""
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "6/6mil"
+    ],
+    [
+     "radVias",
+     "0.3"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "Yes (30°)"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "3"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "quotesmt"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 3,
+     "Data": "5-6 days",
+     "Price": "369.88",
+     "UnitPrice": null,
+     "Price1": "1124.18",
+     "Price2": "1310.48",
+     "Price3": "1726.34",
+     "PriceOriginal": "369.88",
+     "PriceOriginal1": "1124.18",
+     "PriceOriginal2": "1310.48",
+     "PriceOriginal3": "1726.34",
+     "ListQty": [
+      5,
+      20,
+      50,
+      200
+     ],
+     "Discount": 0,
+     "DeliveryDays": "120",
+     "EndDeliveryDays": null,
+     "FactoryId": 0,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "smt kitted qty10",
+   "page": "https://www.pcbway.com/quotesmt.aspx",
+   "changed_from_page_defaults": {
+    "boardType": "1",
+    "hidAssemblySide": "5",
+    "txtICType": "90",
+    "txtPadsNum": "295",
+    "txtBGA": "9",
+    "txtHolesNum": "3",
+    "partVias": "2",
+    "txtBoardNum": "10"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "partVias",
+     "2"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "5"
+    ],
+    [
+     "txtBoardNum",
+     "10"
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "txtPCBNos",
+     ""
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     "90"
+    ],
+    [
+     "txtPadsNum",
+     "295"
+    ],
+    [
+     "txtBGA",
+     "9"
+    ],
+    [
+     "txtHolesNum",
+     "3"
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     ""
+    ],
+    [
+     "hidWidth",
+     ""
+    ],
+    [
+     "hidNum",
+     ""
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "6/6mil"
+    ],
+    [
+     "radVias",
+     "0.3"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "Yes (30°)"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "3"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "quotesmt"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 3,
+     "Data": "5-6 days",
+     "Price": "672.14",
+     "UnitPrice": null,
+     "Price1": "1124.18",
+     "Price2": "1310.48",
+     "Price3": "1726.34",
+     "PriceOriginal": "672.14",
+     "PriceOriginal1": "1124.18",
+     "PriceOriginal2": "1310.48",
+     "PriceOriginal3": "1726.34",
+     "ListQty": [
+      10,
+      20,
+      50,
+      200
+     ],
+     "Discount": 0,
+     "DeliveryDays": "120",
+     "EndDeliveryDays": null,
+     "FactoryId": 0,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  },
+  {
+   "label": "smt kitted qty100",
+   "page": "https://www.pcbway.com/quotesmt.aspx",
+   "changed_from_page_defaults": {
+    "boardType": "1",
+    "hidAssemblySide": "5",
+    "txtICType": "90",
+    "txtPadsNum": "295",
+    "txtBGA": "9",
+    "txtHolesNum": "3",
+    "partVias": "2",
+    "txtBoardNum": "100"
+   },
+   "payload": [
+    [
+     "cxipt",
+     ""
+    ],
+    [
+     "cxiptselectiveGold",
+     ""
+    ],
+    [
+     "cxiptselectiveHold",
+     ""
+    ],
+    [
+     "cxiptselectiveGoldHold",
+     ""
+    ],
+    [
+     "txtFactoryId",
+     "0"
+    ],
+    [
+     "txtUserid",
+     "0"
+    ],
+    [
+     "partVias",
+     "2"
+    ],
+    [
+     "boardType",
+     "1"
+    ],
+    [
+     "hidAssemblySide",
+     "5"
+    ],
+    [
+     "txtBoardNum",
+     "100"
+    ],
+    [
+     "hidICSensitive",
+     "No"
+    ],
+    [
+     "txtICSensitiveNote",
+     ""
+    ],
+    [
+     "hidICLocalIC",
+     "No"
+    ],
+    [
+     "FunctionTest",
+     "No"
+    ],
+    [
+     "FirmwareLoading",
+     "No"
+    ],
+    [
+     "txtPCBNos",
+     ""
+    ],
+    [
+     "SmtPONumber",
+     ""
+    ],
+    [
+     "txtICType",
+     "90"
+    ],
+    [
+     "txtPadsNum",
+     "295"
+    ],
+    [
+     "txtBGA",
+     "9"
+    ],
+    [
+     "txtHolesNum",
+     "3"
+    ],
+    [
+     "DepanelBoards",
+     "No"
+    ],
+    [
+     "ConformalCoating",
+     "No"
+    ],
+    [
+     "PressfitParts",
+     "No"
+    ],
+    [
+     "BoxBuildAssembly",
+     "No"
+    ],
+    [
+     "CableWireHarnessAssembly",
+     "No"
+    ],
+    [
+     "SMTCustompackaging",
+     "Neutral"
+    ],
+    [
+     "FlyingProbeAssembly",
+     "No"
+    ],
+    [
+     "XrayTest",
+     ""
+    ],
+    [
+     "txtSmtNote",
+     ""
+    ],
+    [
+     "radBoardType",
+     "Single PCB"
+    ],
+    [
+     "hidEdgeRails",
+     "Yes"
+    ],
+    [
+     "txtRailsContent",
+     ""
+    ],
+    [
+     "txtPinBanNum",
+     "1"
+    ],
+    [
+     "intselPinBanNum",
+     ""
+    ],
+    [
+     "hidLength",
+     ""
+    ],
+    [
+     "hidWidth",
+     ""
+    ],
+    [
+     "hidNum",
+     ""
+    ],
+    [
+     "txtSelNum",
+     ""
+    ],
+    [
+     "hidLayers",
+     "2"
+    ],
+    [
+     "hidCopperlayer",
+     "--"
+    ],
+    [
+     "hidSoldermask",
+     "--"
+    ],
+    [
+     "hidSilkscreenLegend",
+     "--"
+    ],
+    [
+     "FR4Type",
+     "FR-4"
+    ],
+    [
+     "hidRogers",
+     "Rogers4003C"
+    ],
+    [
+     "hidTCE",
+     "1.0"
+    ],
+    [
+     "hidStructure",
+     "middle"
+    ],
+    [
+     "hidFR4TG",
+     "TG150"
+    ],
+    [
+     "iptOtherBoardThickness",
+     ""
+    ],
+    [
+     "radBoardThickness",
+     "1.6"
+    ],
+    [
+     "radBoardThicknessRogersC",
+     ""
+    ],
+    [
+     "radBoardThicknessRogersB",
+     ""
+    ],
+    [
+     "radLineWeight",
+     "6/6mil"
+    ],
+    [
+     "radVias",
+     "0.3"
+    ],
+    [
+     "radSolderColor",
+     "Green"
+    ],
+    [
+     "radFontColor",
+     "White"
+    ],
+    [
+     "radFontColorSide",
+     "0"
+    ],
+    [
+     "radGoldfingers",
+     "No"
+    ],
+    [
+     "hidChamferedborder",
+     "Yes (30°)"
+    ],
+    [
+     "radGoldPlatingType",
+     "Hard Gold"
+    ],
+    [
+     "radGoldFingersThickness",
+     "1"
+    ],
+    [
+     "radAUGoldThickness",
+     "10"
+    ],
+    [
+     "radNiGoldThickness",
+     "120"
+    ],
+    [
+     "radPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radPlatingType",
+     "Immersion gold"
+    ],
+    [
+     "radSendPdAUGoldThickness",
+     "2"
+    ],
+    [
+     "radSendPdNiGoldThickness",
+     "200"
+    ],
+    [
+     "radSendPdPdGoldThickness",
+     "2"
+    ],
+    [
+     "radSendAUGoldThickness",
+     "5"
+    ],
+    [
+     "radSendNiGoldThickness",
+     "120"
+    ],
+    [
+     "radGoldThickness",
+     "1"
+    ],
+    [
+     "radGoldThicknessSelective",
+     "1"
+    ],
+    [
+     "radAuHoldSelective",
+     "10"
+    ],
+    [
+     "radNiHoldSelective",
+     "120"
+    ],
+    [
+     "radGoldHoldSelective",
+     "1"
+    ],
+    [
+     "radAuGoldHoldSelective",
+     "10"
+    ],
+    [
+     "radNiGoldHoldSelective",
+     "120"
+    ],
+    [
+     "radSolderCover",
+     "Tenting vias"
+    ],
+    [
+     "radCopperThickness",
+     "1 oz Cu"
+    ],
+    [
+     "radInsideThickness",
+     "1"
+    ],
+    [
+     "radRemoveProNo",
+     "No"
+    ],
+    [
+     "hidPeelableSoldermask",
+     "None"
+    ],
+    [
+     "hidHoleCopperThickness",
+     "None"
+    ],
+    [
+     "hidULMaker",
+     "None"
+    ],
+    [
+     "hidDataCode",
+     "1"
+    ],
+    [
+     "txtDataCodeDes",
+     ""
+    ],
+    [
+     "hidPackageBox",
+     "No"
+    ],
+    [
+     "hidAddSerialNumbers",
+     "None"
+    ],
+    [
+     "hidSerialNumberPrintingLocation",
+     "0"
+    ],
+    [
+     "txtCusSpecified",
+     ""
+    ],
+    [
+     "txtPCBNote",
+     ""
+    ],
+    [
+     "PONumber",
+     ""
+    ],
+    [
+     "selShipCountry",
+     "231"
+    ],
+    [
+     "selShip",
+     "1"
+    ],
+    [
+     "nowdate",
+     "2026-12-04"
+    ],
+    [
+     "hidStenciltotal",
+     ""
+    ],
+    [
+     "hidSMTtotal",
+     ""
+    ],
+    [
+     "hidDaySMT",
+     ""
+    ],
+    [
+     "hidDeliveryDaysSMT",
+     ""
+    ],
+    [
+     "hidSMTQty",
+     ""
+    ],
+    [
+     "hidMoney",
+     ""
+    ],
+    [
+     "hidTmpNO",
+     ""
+    ],
+    [
+     "hidDay",
+     ""
+    ],
+    [
+     "hidShipMoney",
+     ""
+    ],
+    [
+     "hidShipName",
+     ""
+    ],
+    [
+     "hidCountryId",
+     ""
+    ],
+    [
+     "hidWebSaveMoney",
+     ""
+    ],
+    [
+     "logFlag",
+     "0"
+    ],
+    [
+     "saveact",
+     "save"
+    ],
+    [
+     "hidDeliveryDays",
+     ""
+    ],
+    [
+     "hidisjiaji",
+     ""
+    ],
+    [
+     "VolumeWeight",
+     "Volume"
+    ],
+    [
+     "HopeCashTxt",
+     ""
+    ],
+    [
+     "HopeTimeTxt",
+     ""
+    ],
+    [
+     "imagepath",
+     "/img/images"
+    ],
+    [
+     "pagetype",
+     "3"
+    ],
+    [
+     "seqtype",
+     "0"
+    ],
+    [
+     "hiduserNo",
+     "0"
+    ],
+    [
+     "txtagreexieyi",
+     "0"
+    ],
+    [
+     "txtSpecialNotesTitle",
+     "Special Notes"
+    ],
+    [
+     "tmpShipCountry",
+     "231"
+    ],
+    [
+     "tmpShipCountryPic",
+     "10"
+    ],
+    [
+     "tmpShipCountryName",
+     "UNITED STATES OF AMERICA"
+    ],
+    [
+     "tmpShipCountryCode",
+     "US"
+    ],
+    [
+     "tmpselShip",
+     "1"
+    ],
+    [
+     "tmpselShipName",
+     "DHL"
+    ],
+    [
+     "HopeCash",
+     ""
+    ],
+    [
+     "visitorGuid",
+     ""
+    ],
+    [
+     "activityfrom",
+     ""
+    ],
+    [
+     "pagefrom",
+     "quotesmt"
+    ]
+   ],
+   "http_status": 200,
+   "reply": [
+    {
+     "OrderType": 3,
+     "Data": "5-6 days",
+     "Price": "1403.12",
+     "UnitPrice": null,
+     "Price1": "1726.34",
+     "Price2": "1965.71",
+     "Price3": "3313.38",
+     "PriceOriginal": "1403.12",
+     "PriceOriginal1": "1726.34",
+     "PriceOriginal2": "1965.71",
+     "PriceOriginal3": "3313.38",
+     "ListQty": [
+      100,
+      200,
+      500,
+      1000
+     ],
+     "Discount": 0,
+     "DeliveryDays": "120",
+     "EndDeliveryDays": null,
+     "FactoryId": 0,
+     "DeliveryDaysClient": null,
+     "IsMaxDate": 0,
+     "CurrencyType": 1,
+     "CurrencySymbol": "$",
+     "IsSHTGOk": 0,
+     "SHTGOkUpMoney": 0,
+     "IsSmtTejia": false
+    }
+   ]
+  }
+ ]
+}

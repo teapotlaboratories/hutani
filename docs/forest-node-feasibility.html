@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest Node Feasibility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: an engineering design review shown to collaborators
+   IDEA a forestry field survey sheet: canopy-green bands, chainsaw-orange marks on the problems
+   PICTURE the network drawn as a forest cross-section: sleeping leaves, relays in canopy gaps, gateway
+   COLOUR white ground, forest green #12372a fields, leaf green #2f7d4f for OK, chainsaw orange #e8590c for problems
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT verdict + figures, then the network picture full width; charts in two columns; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#14201a,#e4ece6);--mute:light-dark(#5d6b63,#9db0a4);--line:light-dark(#d9e0db,#25362d);--forest:light-dark(#12372a,#163f30);--leaf:light-dark(#2f7d4f,#5fbf85);--saw:light-dark(#e8590c,#ff7a33);--warn:light-dark(#b7791f,#e0a84a);--grey:light-dark(#b9c2bc,#47554d);--panel:light-dark(#f2f6f3,#122019)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.hero{background:var(--forest);color:#eef5f0}
+.hero p{color:#c9dccf}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;max-width:64ch}
+.date{font-size:14px;color:#a9c4b3}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:2px solid #4f8f6b;padding-top:10px}
+.kpi.hot{border-color:var(--saw)}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi.hot b{color:#ffb38a}
+.kpi span{font-size:14px;color:#c9dccf}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);padding:8px max(5vw,16px);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);outline:2px solid var(--leaf)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.scroll{overflow-x:auto}
+figure{margin:16px 0 0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:84ch}
+.dia svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+.dia text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.alt .dia text{stroke:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);align-items:start}
+.bars{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px}
+.row .nm{font-weight:600}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;height:22px;background:var(--panel);border-radius:3px}
+.alt .track{background:var(--bg)}
+.fill{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--leaf)}
+.fill.bad{background:var(--saw)}
+.fill.mid{background:var(--warn)}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.axis{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 7em;gap:10px;font-size:13px;color:var(--mute)}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.tl{display:flex;height:34px;margin:10px 0 4px;border-radius:4px;overflow:hidden;font-size:13px}
+.tl div{display:flex;align-items:center;justify-content:center;color:#fff;padding:0 8px;white-space:nowrap;overflow:hidden}
+.tlk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.tlk span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.pc{margin-top:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.v{font-weight:800;white-space:nowrap}
+.v.ok{color:var(--leaf)}
+.v.no{color:var(--saw)}
+.v.mid{color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;margin-top:12px}
+.card{background:var(--panel);border-radius:6px;padding:16px 18px}
+.card p{font-size:15px;margin:0}
+ol.recs{padding-left:22px}
+ol.recs li{margin-bottom:10px;max-width:80ch}
+ul{padding-left:20px;margin:6px 0 0}
+li{margin-bottom:6px}
+a{color:var(--leaf)}
+.src li{font-size:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.row,.axis{grid-template-columns:minmax(0,1fr) 6.5em;row-gap:4px}
+.row .nm{grid-column:1/-1}
+.axis div:first-child,.axis div:nth-child(3){display:none}
+table{font-size:13px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:4px 12px 4px calc(7.5em + 12px)}
+.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:calc(-7.5em);color:var(--mute)}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="in">
+<h1>The forest node works as a sleeping sensor, not as a mesh where every node relays</h1>
+<p class="lede">A node built from an ESP32-S3, T5838 wake mic, BME690 and a sleeping HaLow radio idles at about 90 µA, which a palm-sized panel and a supercap can carry under the canopy. Relaying breaks the budget: a listening HaLow radio needs about 2.4–3.3 Wh a day. Split the network into sleeping leaves and a few well-powered relays, as Dryad's Silvanet already does.</p>
+<p class="date">Design review of 7 December 2026. Each claim was checked by three independent reviewers. Energy figures are order-of-magnitude estimates, not measurements.</p>
+<div class="kpis">
+<div class="kpi"><b>≈90 µA</b><span>Leaf node asleep, listening for chainsaws</span></div>
+<div class="kpi"><b>30–60 mWh</b><span>Leaf node per day, before the camera</span></div>
+<div class="kpi hot"><b>2.4–3.3 Wh</b><span>Always-listening HaLow relay per day</span></div>
+<div class="kpi"><b>100–300 m</b><span>HaLow node spacing to plan under canopy</span></div>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#network">Network</a><a href="#energy">Energy</a><a href="#node">Node power path</a><a href="#power">Power control</a><a href="#parts">Part scorecard</a><a href="#dryad">vs Dryad</a><a href="#changes">Changes</a><a href="#conclusion">Conclusion</a><a href="#open">Open questions</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="network">
+<div class="in">
+<h2>Put the relaying on a few big-panel nodes in canopy gaps</h2>
+<p>The recommended network, drawn as a cross-section of the forest. Leaves sleep and send in short bursts; relays stay listening on large panels; one gateway reaches the internet.</p>
+<figure class="dia">
+<div class="scroll">
+<svg viewBox="0 0 1000 360" role="img" aria-label="Forest cross-section: sleeping leaf nodes on tree trunks send short HaLow bursts to relay nodes placed in canopy gaps with large solar panels; relays forward to a border gateway with cellular or satellite backhaul to the cloud.">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="0" y="300" width="1000" height="60" fill="#2f7d4f" opacity=".18"/>
+<defs><g id="tree"><rect x="-6" y="0" width="12" height="120" fill="#6b4f3a"/><ellipse cx="0" cy="-10" rx="48" ry="40" fill="#2f7d4f" opacity=".55"/><ellipse cx="-20" cy="10" rx="34" ry="28" fill="#2f7d4f" opacity=".45"/><ellipse cx="22" cy="6" rx="34" ry="30" fill="#12372a" opacity=".45"/></g></defs>
+<use href="#tree" x="70" y="180"/><use href="#tree" x="200" y="180"/><use href="#tree" x="330" y="180"/><use href="#tree" x="600" y="180"/><use href="#tree" x="730" y="180"/>
+<rect x="430" y="40" width="70" height="20" fill="#f2b84b" opacity=".35"/><text x="465" y="34" text-anchor="middle" font-size="12" fill="currentColor">canopy gap</text>
+<g font-family="Libre Franklin,system-ui,sans-serif" font-size="13" fill="currentColor">
+<g fill="#2f7d4f"><rect x="80" y="245" width="18" height="26" rx="3"/><rect x="210" y="245" width="18" height="26" rx="3"/><rect x="340" y="245" width="18" height="26" rx="3"/><rect x="610" y="245" width="18" height="26" rx="3"/><rect x="740" y="245" width="18" height="26" rx="3"/></g>
+<rect x="455" y="160" width="10" height="140" fill="currentColor" opacity=".6"/>
+<rect x="430" y="96" width="62" height="34" fill="#12372a" stroke="#e8590c" stroke-width="2.5" transform="rotate(-12 461 113)"/>
+<rect x="447" y="140" width="28" height="30" rx="3" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+<rect x="890" y="170" width="10" height="130" fill="currentColor" opacity=".6"/>
+<rect x="868" y="140" width="56" height="34" fill="#12372a" stroke="currentColor" stroke-width="2"/>
+<rect x="880" y="184" width="30" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M98 252 C250 200 380 180 445 160" fill="none" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#a1)"/>
+<path d="M358 252 C400 220 430 190 445 168" fill="none" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#a1)"/>
+<path d="M610 252 C560 220 500 190 477 168" fill="none" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#a1)"/>
+<path d="M740 252 C640 200 520 180 478 160" fill="none" stroke="currentColor" stroke-dasharray="4 4" marker-end="url(#a1)"/>
+<path d="M478 150 C620 120 780 150 876 190" fill="none" stroke="#e8590c" stroke-width="2.5" marker-end="url(#a1)"/>
+<path d="M912 150 L960 70" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#a1)"/>
+<text x="30" y="324" font-weight="600">Leaf nodes (green boxes): asleep ≈90 µA</text>
+<text x="30" y="344" font-size="12">wake on sound or timer, send short HaLow bursts</text>
+<text x="200" y="118" font-size="12" text-anchor="middle">leaves 100–300 m apart</text>
+<text x="420" y="84" font-size="12" text-anchor="end" fill="#e8590c" font-weight="600">Relay: always listening</text>
+<text x="420" y="100" font-size="12" text-anchor="end">large panel, bigger storage</text>
+<text x="680" y="118" font-size="12" fill="#e8590c">relay → gateway</text>
+<text x="880" y="270" font-size="12" text-anchor="end">Border gateway</text>
+<text x="880" y="286" font-size="12" text-anchor="end">PoE or solar</text>
+<text x="968" y="60" font-size="12" text-anchor="end">LTE-M / satellite → cloud</text>
+</g>
+</svg>
+</div>
+<figcaption>Dashed arrows: short, infrequent leaf uploads. Orange: links that must be always on, so only relays carry them. Dryad's Silvanet uses the same split: 8×8 cm panels on sensors, 50×25 cm panels on mesh gateways.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band alt" id="energy">
+<div class="in two">
+<div>
+<h2>A relay needs 50× a leaf's daily energy</h2>
+<p>Daily energy, log scale. Leaf rows are estimates built from datasheet figures; the relay row is the MM6108 listening all day.</p>
+<div class="bars" id="eb"></div>
+<div class="axis" id="ea"><div></div><div></div><div></div></div>
+<p class="note" style="margin-top:10px">Camera not included: its current and night performance were not verified. Each second of HaLow transmit costs about 0.7 J.</p>
+</div>
+<div>
+<h2>The forest floor gets 10–100× less light than a gap</h2>
+<p>Measured irradiance ranges, log scale. Size panels for diffuse light: under dense canopy, 50–100% of the light reaching the floor is diffuse.</p>
+<div class="bars" id="ib"></div>
+<div class="axis" id="ia"><div></div><div></div><div></div></div>
+<p class="note" style="margin-top:10px">One summer site in Beijing; tropical forest and winter will be darker. Below about 35 W/m², poly-Si slightly beat mono-Si; amorphous Si gave about one tenth the power.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="node">
+<div class="in">
+<h2>Give the radio its own power path</h2>
+<p>Inside a leaf node. Small loads run from the harvester's regulated outputs; HaLow transmit peaks of about 209 mA come straight from storage through a separate converter.</p>
+<figure class="dia">
+<div class="scroll">
+<svg viewBox="0 0 1000 300" role="img" aria-label="Leaf node power path: solar panel to AEM10941 harvester to storage; harvester regulated outputs feed the T5838 at 1.8 V and the ESP32-S3 and BME690; a separate buck-boost from storage feeds the HaLow radio and optional BMV080 and camera.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Libre Franklin,system-ui,sans-serif" font-size="13" fill="currentColor">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<rect x="20" y="110" width="120" height="70" rx="6"/><rect x="200" y="110" width="150" height="70" rx="6"/><rect x="200" y="225" width="150" height="56" rx="6"/>
+<rect x="420" y="20" width="160" height="56" rx="6"/><rect x="420" y="96" width="160" height="56" rx="6"/><rect x="420" y="225" width="160" height="56" rx="6" stroke="#e8590c"/>
+<rect x="660" y="20" width="150" height="56" rx="6"/><rect x="660" y="96" width="150" height="56" rx="6"/><rect x="660" y="190" width="150" height="56" rx="6" stroke="#e8590c"/>
+<rect x="840" y="190" width="140" height="56" rx="6" stroke-dasharray="5 4"/><rect x="840" y="96" width="140" height="56" rx="6" stroke-dasharray="5 4"/>
+</g>
+<text x="80" y="141" text-anchor="middle" font-weight="800">Solar panel</text><text x="80" y="160" text-anchor="middle" font-size="12">≈10×10 cm c-Si</text>
+<text x="275" y="141" text-anchor="middle" font-weight="800">AEM10941</text><text x="275" y="160" text-anchor="middle" font-size="12">MPPT harvester</text>
+<text x="275" y="252" text-anchor="middle" font-weight="800">Storage</text><text x="275" y="270" text-anchor="middle" font-size="12">≈75 F supercap or LTO</text>
+<text x="500" y="46" text-anchor="middle" font-weight="800">1.8 V LDO out</text><text x="500" y="64" text-anchor="middle" font-size="12">low current</text>
+<text x="500" y="122" text-anchor="middle" font-weight="800">3.3 V LDO out</text><text x="500" y="140" text-anchor="middle" font-size="12">MCU and sensors</text>
+<text x="500" y="252" text-anchor="middle" font-weight="800" fill="#e8590c">Buck-boost</text><text x="500" y="270" text-anchor="middle" font-size="12">radio path, bulk caps</text>
+<text x="735" y="46" text-anchor="middle" font-weight="800">T5838 mic</text><text x="735" y="64" text-anchor="middle" font-size="12">20 µA, WAKE pin</text>
+<text x="735" y="122" text-anchor="middle" font-weight="800">ESP32-S3 + BME690</text><text x="735" y="140" text-anchor="middle" font-size="12">≈20 + 50 µA</text>
+<text x="735" y="216" text-anchor="middle" font-weight="800">HaLow MM6108</text><text x="735" y="234" text-anchor="middle" font-size="12" fill="#e8590c">≈209 mA TX peak</text>
+<text x="910" y="216" text-anchor="middle" font-weight="800">Camera</text><text x="910" y="234" text-anchor="middle" font-size="12">optional</text>
+<text x="910" y="122" text-anchor="middle" font-weight="800">BMV080</text><text x="910" y="140" text-anchor="middle" font-size="12">optional, hourly</text>
+<g stroke="currentColor" stroke-width="2" fill="none">
+<line x1="140" y1="145" x2="196" y2="145" marker-end="url(#a2)"/><line x1="275" y1="180" x2="275" y2="221" marker-end="url(#a2)"/>
+<path d="M350 130 C380 120 390 60 416 50" marker-end="url(#a2)"/><line x1="350" y1="130" x2="416" y2="125" marker-end="url(#a2)"/>
+<line x1="350" y1="253" x2="416" y2="253" marker-end="url(#a2)" stroke="#e8590c"/>
+<line x1="580" y1="48" x2="656" y2="48" marker-end="url(#a2)"/><line x1="580" y1="124" x2="656" y2="124" marker-end="url(#a2)"/>
+<path d="M580 253 C620 253 630 218 656 218" marker-end="url(#a2)" stroke="#e8590c"/>
+<line x1="810" y1="218" x2="836" y2="218" marker-end="url(#a2)" stroke-dasharray="4 4"/><line x1="810" y1="124" x2="836" y2="124" marker-end="url(#a2)" stroke-dasharray="4 4"/>
+</g>
+<text x="618" y="86" font-size="12" text-anchor="middle">level shift</text>
+<text x="825" y="90" font-size="12" text-anchor="middle">load switch</text>
+</g>
+</svg>
+</div>
+<figcaption>The AEM10941 output ratings were not verified (its datasheet could not be downloaded); check them before relying on its LDOs. The BMV080 also needs a fixed 3.3 V ±5% laser rail. The T5838 runs only at 1.62–1.98 V, so its WAKE, THSEL, CLK and DATA lines need level shifting to the ESP32-S3.</figcaption>
+</figure>
+<div class="two pc" id="power">
+<div>
+<h3>BMV080: cut its power, don't sleep it</h3>
+<p>Its sleep mode still draws under 30 µA, a third of the node's sleep budget, and its duty-cycle mode needs the ESP32-S3 to call <code>bmv080_serve_interrupt()</code> repeatedly. Instead, put it behind a load switch and take one reading an hour while the MCU is awake anyway.</p>
+<div class="tl" role="img" aria-label="One hourly BMV080 reading: switch on, about 2 seconds start-up, about 10 seconds integration, read result, switch off.">
+<div style="flex:0 0 8%;background:var(--grey);color:var(--ink)">on</div>
+<div style="flex:0 0 17%;background:var(--warn)">start 2 s</div>
+<div style="flex:1 1 auto;background:var(--saw)">integrate ≈10 s, ≈68 mA</div>
+<div style="flex:0 0 12%;background:var(--leaf)">read, off</div>
+</div>
+<div class="tlk"><span style="--c:var(--warn)">laser warming up</span><span style="--c:var(--saw)">measuring</span><span style="--c:var(--leaf)">result to MCU, power cut</span></div>
+<ul>
+<li>Roughly 18 mWh a day at one reading an hour, plus the ESP32-S3's awake time (estimate).</li>
+<li>Skip the reading when storage is low or the night is cold or damp (rated +15 to +65 °C, no condensation).</li>
+<li>Check Bosch's SDK for the shortest integration the fast-response algorithm accepts, and its power-down sequence.</li>
+</ul>
+</div>
+<div>
+<h3>T5838: keep it on, but control it</h3>
+<p>The mic is the node's ear, so it can't be switched off while listening. What it needs is control of how often it wakes the MCU, and clean sleep wiring.</p>
+<ul>
+<li><b>Hold PDM CLK low in sleep</b> (ESP32-S3 GPIO hold). A floating clock can pull the mic out of its 20 µA mode.</li>
+<li><b>Low-leakage level shifting</b>: one-direction translators with nA quiescent current; no pull-ups on WAKE or THSEL.</li>
+<li><b>Self-tuning threshold</b>: count wakes per hour; if most are false, raise the threshold a 2.5 dB step; lower it when quiet. Set the 1.1–4.4 kHz low-pass to cut birds and insects.</li>
+<li><b>Cheap first look</b>: after a wake, record ≈200 ms and check energy in the saw band before booting the full model or the radio; go back to sleep early if it fails.</li>
+<li><b>Try the 110 µA digital mode</b> if wind triggers too often: its fixed 165–905 Hz band covers the saw fundamental.</li>
+<li><b>Energy-aware fallback</b>: when storage is nearly empty, put the mic to sleep (0.8 µA) and rely on timed wakes until it recharges.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="parts">
+<div class="in">
+<h2>Four parts fit, one breaks the budget, three need changes</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Part</th><th>Verdict</th><th>Key figures</th><th>Why</th></tr></thead>
+<tbody id="pt"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="dryad">
+<div class="in">
+<h2>Dryad proves the supercap node; your node adds ears and eyes</h2>
+<p>Comparison with Dryad's Silvanet Wildfire Sensor WF-4P Pro (datasheet May 2026). Dryad detects fire by smell over LoRa; this design detects chainsaws by sound and can send evidence over HaLow.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Aspect</th><th>Dryad WF-4P Pro</th><th>Your node</th></tr></thead>
+<tbody id="dt"></tbody>
+</table>
+</div>
+<div class="cards">
+<div class="card"><h3>Copy from Dryad</h3><p>Big panels only on relays; a fully sealed IP67 node rated for condensing humidity; NFC setup in the field; over-the-air updates; a cloud dashboard or API; satellite as a backhaul fallback.</p></div>
+<div class="card"><h3>Your advantage</h3><p>Logging and trespass detection, which Dryad doesn't do. HaLow can carry a JPEG thumbnail or an audio clip as evidence; LoRa can't. The BME690 can add basic fire and gas sensing too.</p></div>
+<div class="card"><h3>Middle ground</h3><p>LoRa for alerts and sensor readings, HaLow only where photos or clips must be sent, or both radios on relays only. That gives LoRa's range and power for routine traffic and keeps evidence uploads.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="changes">
+<div class="in">
+<h2>Five changes to make before the first prototype</h2>
+<ol class="recs">
+<li><b>Two node types.</b> Sleeping leaves store data and send on a schedule; relays and a gateway in canopy gaps or on poles get the large panels and storage. rimba's store-and-forward design fits; with 802.11s, leaves can sleep between scheduled check-ins (TWT) under a powered relay.</li>
+<li><b>Separate radio power path.</b> Feed the HaLow radio from storage through its own converter with bulk capacitors for 209 mA bursts. Keep transmissions short and rare.</li>
+<li><b>Storage that tolerates heat.</b> Supercap leakage rose about 40× from 25 °C to 85 °C in one test. Shade and vent the box, and compare a 75 F bank with an LTO cell or lithium-ion capacitor.</li>
+<li><b>BMV080 optional and power-gated.</b> Behind a load switch, one reading an hour at most, only when storage is full, behind a vented, condensation-protected window. Or leave it out of version one.</li>
+<li><b>Camera on confirmed events only.</b> Trigger photos from the chainsaw classifier, not every wake; send a thumbnail first; decide whether daytime-only is acceptable, since night photos need infrared lighting.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="conclusion">
+<div class="in two">
+<div>
+<h2>Conclusion: build cheap leaves, power a few relays well</h2>
+<p><b>Leaf nodes</b> make up most of the network. ESP32-S3, T5838 wake mic, BME690 and a sleeping HaLow radio idle at about 90 µA and use roughly 30–60 mWh a day, so a panel of about 10×10 cm and a supercap or LTO cell can run them under the canopy. They wake on a chainsaw-like sound or a timer, classify, send a short message and sleep again.</p>
+<p><b>Relay and gateway nodes</b> are few, placed in canopy gaps or on poles. They keep the radio listening, about 2.4–3.3 Wh a day, so they need much larger panels and storage. Dryad's Silvanet works the same way.</p>
+<p><b>Your edge over Dryad</b> is chainsaw detection and photo evidence; Dryad shows a battery-free supercap sensor can survive years in a forest.</p>
+</div>
+<div>
+<h3>Next steps, in order</h3>
+<ol class="recs">
+<li>Confirm the AEM10941's real output limits and storage thresholds.</li>
+<li>Build one leaf node and measure its false-wake rate at the real site.</li>
+<li>Measure Edge Impulse inference energy and energy per camera shot.</li>
+<li>Then design the relay node.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="open">
+<div class="in two">
+<div>
+<h2>Still to verify</h2>
+<ul>
+<li><b>AEM10941:</b> output currents, storage voltage limits, cold start at under 20 W/m².</li>
+<li><b>Camera:</b> current per photo, night and infrared options, energy per HaLow upload.</li>
+<li><b>Edge Impulse on the ESP32-S3:</b> inference time and energy; pins and PSRAM for mic plus camera.</li>
+<li><b>False wakes:</b> how often rain, wind, birds and insects trigger the T5838 in a real forest.</li>
+<li><b>Cost per node</b> and a comparison with Rainforest Connection's Guardian and published chainsaw datasets.</li>
+</ul>
+</div>
+<div>
+<h2>Weak points in the evidence</h2>
+<ul>
+<li><b>HaLow range:</b> one preprint and one student test, neither on Morse Micro chips under canopy at full power.</li>
+<li><b>Light:</b> two temperate sites only.</li>
+<li><b>Datasheet typicals:</b> most currents are typical values at 25 °C. Real boards and hot enclosures draw more.</li>
+<li><b>rimba:</b> changes fast. It is Draft 0.28, has no license yet, and hasn't chosen its link layer.</li>
+<li><b>Dryad:</b> no public price or chip list.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="in">
+<h2>Sources</h2>
+<ol class="src" id="src"></ol>
+</div>
+</section>
+<footer class="band"><div class="in">Full text: docs/research/2026-12-07-forest-node-feasibility.md. Research run wf_610abed8-14a, 7 December 2026.</div></footer>
+
+<script>
+{
+const lg=(v,a,b)=>(Math.log10(v)-a)/(b-a)*100;
+const bars=(id,ax,rows,a,b,ticks,unit)=>{
+document.getElementById(id).innerHTML=rows.map(r=>{const l=r.lo?lg(r.lo,a,b):0,w=lg(r.hi,a,b)-l;return `<div class="row"><div class="nm">${r.n}<small>${r.s}</small></div><div class="track"><div class="fill ${r.k||''}" style="left:${l.toFixed(1)}%;width:${Math.max(w,1.5).toFixed(1)}%"></div></div><div class="val">${r.t}</div></div>`}).join('');
+document.querySelector('#'+ax+' div:nth-child(2)').innerHTML=ticks.map((t,i)=>`<span style="left:${lg(t,a,b)}%;transform:translateX(${i==0?0:lg(t,a,b)>95?-100:-50}%)">${t}${i==ticks.length-1?' '+unit:''}</span>`).join('')};
+bars('eb','ea',[
+{n:'Leaf asleep',s:'MCU, mic, BME690, radio sleep',hi:7,t:'≈7 mWh'},
+{n:'BMV080 hourly',s:'0.6 mW average',hi:14,t:'≈14 mWh',k:'mid'},
+{n:'Leaf total',s:'plus 10–20 events and uploads',lo:30,hi:60,t:'30–60 mWh'},
+{n:'Relay listening',s:'MM6108 RX all day',lo:2400,hi:3300,t:'2.4–3.3 Wh',k:'bad'}],0,4,[1,100,10000],'mWh');
+bars('ib','ia',[
+{n:'Shade, sunny',s:'fully shaded understory',lo:3.7,hi:17.7,t:'3.7–18 W/m²',k:'mid'},
+{n:'Shade, overcast',s:'fully shaded understory',lo:1.8,hi:14.4,t:'1.8–14 W/m²',k:'bad'},
+{n:'Canopy gap',s:'occasional',lo:87,hi:349,t:'87–349 W/m²'}],0,3,[1,10,100],'W/m²');
+
+const P=[
+['ESP32-S3 + Edge Impulse','ok','7 µA deep sleep (chip); 20–25 µA real boards','WAKE pin on an RTC GPIO wakes it without the ULP coprocessor.'],
+['TDK T5838 wake mic','ok','20 µA listening; 1.62–1.98 V supply','Needs a 1.8 V rail and level shifting.'],
+['Bosch BME690','ok','≈50 µA at one reading per 5 min; 0.11 µA sleep','Cheap to run; BSEC library runs on the MCU wake.'],
+['HaLow MM6108, sending only','ok','1 µA deep sleep; ≈209 mA TX at 21 dBm','Fine if bursts are short and rare.'],
+['HaLow mesh, every node relays','no','26–37 mA listening; 2.4–3.3 Wh/day','Shaded floor gives under 20 W/m²; a small panel can\'t supply it.'],
+['rimba protocol','mid','Draft 0.28; no license; link layer undecided','Matches your hardware; treat as a research base.'],
+['Bosch BMV080','mid','182 mW continuous; 0.6 mW hourly; +15 to +65 °C','Sleep still draws under 30 µA, so power-gate it; no condensation allowed.'],
+['Supercap-only storage','mid','≈75 F for 3 days at 60 mWh/day','Leakage rises ≈40× from 25 to 85 °C; consider LTO or a Li-ion capacitor.']];
+document.getElementById('pt').innerHTML=P.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="v ${r[1]}">${{ok:'Fits',no:'Breaks budget',mid:'Change'}[r[1]]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const D=[
+['Purpose','Wildfire detection, microclimate','Chainsaw detection, trespasser photos, environment'],
+['Detection','On-board AI fusing VOC, CO and particle data','Wake-on-sound mic plus Edge Impulse model; camera'],
+['Sensors','Temp, humidity, pressure, VOC, CO 0–10 ppm, PM2.5/PM10','BME690, BMV080, T5838 mic, OmniVision camera'],
+['Power','8×8 cm panel, supercaps, no battery','AEM10941, supercap or LTO, ≈10×10 cm panel'],
+['Environment','−20 to +65 °C, 15–95 % RH condensing, IP67','To be designed; BMV080 rated +15 to +65 °C, no condensation'],
+['Radio','LoRa 22 dBm; satellite 400 MHz, 27 dBm','HaLow 802.11ah'],
+['Network','Sensors send only; mesh gateways relay, 2–10 km apart','Plan: every node relays; recommend leaves plus relays'],
+['Spacing','Up to 300 m; up to 100 sensors per gateway','≈100–300 m'],
+['Relay hardware','50×25 cm panel, 6.8 kg, supercaps','Not yet designed'],
+['Gateway','Border gateway per ≈20 mesh gateways; PoE or solar; cellular','HaLow gateway with LTE-M or satellite'],
+['Lifetime','10 years maintenance-free (some pages: 10–15)','Unknown'],
+['Size','24×10×2 cm, 265 g','–'],
+['Price','Not published','Target: cheap']];
+document.getElementById('dt').innerHTML=D.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const S=[
+['teapotlaboratories/rimba','https://github.com/teapotlaboratories/rimba'],
+['Morse Micro MM6108 datasheet','https://docs.morsemicro.com/datasheets/mm6108-mf08651-us-data-sheet'],
+['MM8108 transmitter efficiency white paper','https://wballiance.com/wp-content/uploads/2025/07/MM8108-Transmitter-Efficiency-Whitepaper.pdf'],
+['HaLow NLoS range preprint','https://arxiv.org/abs/2605.17349'],
+['BFH Wi-Fi HaLow field test','https://zhaw.ch/storage/engineering/institute-zentren/isc/Dateienablage_News/BFH_Pr%C3%A4sentation_WifiHaLow_eng.pdf'],
+['Understory irradiance and PV study','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12694442/'],
+['Subcanopy light, Bode 2014','https://ib.berkeley.edu/labs/power/publications/Bode_2014_RemSensEnvir.pdf'],
+['Bosch BMV080 datasheet','https://www.mouser.com/datasheet/3/1046/1/bst-bmv080-ds000.pdf'],
+['Bosch BME690 datasheet','https://romkey.com/_pages/datasheets/bosch-bme690.pdf'],
+['ESP32-S3 datasheet','https://documentation.espressif.com/esp32-s3_datasheet_en.html'],
+['KEMET supercap leakage note','https://www.mouser.com/pdfDocs/KEMETSupercap_Leakage_Selfdischarge-Q3FY18.pdf'],
+['T5838 datasheet rev 1.2','https://www.farnell.com/datasheets/4761948.pdf'],
+['Dryad WF-4P Pro datasheet','https://www.dryad.net/_files/ugd/072dcb_deecacb08cc04691ac08beeb3ce27c09.pdf'],
+['Dryad wildfire sensor page','https://www.dryad.net/wildfiresensor'],
+['Dryad mesh gateway','https://www.dryad.net/meshgateway'],
+['Dryad border gateway','https://www.dryad.net/bordergateway'],
+['Gen-4-Pro news (WIoT)','https://wiot-group.com/think/en/news/dryad-gen-4-pro-silvanet-wildfire-sensor/']];
+document.getElementById('src').innerHTML=S.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

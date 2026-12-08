@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hutani reference designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering reference study for the owner, read on a phone
+   IDEA a field survey sheet: the three designs measured side by side, every number tagged with its source
+   PICTURE solar panels drawn to true relative scale, with each node's sleep current beside them
+   COLOUR forest green ground on the first band, white body, leaf green support, coral for unverified
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding across the top, scale drawing full width beneath; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1713);--ink:light-dark(#10201a,#e6efe9);--mut:light-dark(#4d5f57,#a5b6ad);--rule:light-dark(#d6e0db,#26372f);--for:#0f3d2e;--leaf:light-dark(#2f8a4c,#8fd16a);--leafbg:light-dark(#e9f6ea,#16281d);--warn:light-dark(#c2401c,#ff8a65);--panel:light-dark(#f4f7f5,#13211b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,48px);text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(22px,3vw,30px);text-wrap:balance}
+h3{font-size:18px}
+a{color:var(--leaf)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--for);color:#eaf4ee}
+.top a{color:#b9eea0}
+.top p{max-width:68ch;color:#cfe2d6}
+.meta{font-size:14px;color:#a9c7b6}
+.fig{position:relative;min-height:330px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:14px Inter,sans-serif;fill:#eaf4ee}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#cfe2d6;margin-top:10px}
+.bars{display:grid;gap:10px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:16px;background:#8fd16a;border-radius:2px}
+.bar i.q{background:repeating-linear-gradient(45deg,#ff8a65 0 6px,transparent 6px 12px);border:1px solid #ff8a65}
+.bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tldr{background:var(--leafbg);border-left:0;padding:18px 20px;border-radius:6px}
+.tldr li{margin:.3em 0}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px}
+.col h3{margin-bottom:.6em}
+.tier{border-left:4px solid var(--leaf);padding:6px 10px;margin:8px 0;font-size:15px}
+.tier.r{border-color:#d9a400}
+.tier.g{border-color:var(--for)}
+.tier small{display:block;color:var(--mut);font-size:13px}
+.arrow{text-align:center;color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{background:var(--panel);font-family:"Inter Tight",sans-serif}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--bg);font-weight:600;width:9em}
+th:first-child{background:var(--panel)}
+sup{font-size:11px;color:var(--leaf)}
+.u{color:var(--warn);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ul.tight{padding-left:1.1em}
+ul.tight li{margin:.35em 0}
+ol.src{font-size:14px;padding-left:1.4em}
+ol.src li{margin:.3em 0;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.split,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar i{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+<p class="meta">Hutani · task U12 · 7 December 2026 · sources read 2026-12-07</p>
+<h1>Dryad shows the split, BWLR1E shows the power circuit</h1>
+<p>The feasibility review's plan holds: cheap sleeping leaf nodes and a few big-panel relays, the same split Dryad Silvanet sells. The owner's own BWLR1E gives the parts to reuse: an AEM10941 harvester that enables an external LDO, a 3.2 µA sleep measured on a real board, and how to measure it. The cost is Hutani's ear and radio: a leaf node sleeps at about 28× BWLR1E's current.</p>
+<div class="fig" id="pf" role="img" aria-label="Solar panel areas to true scale: BWLR1E four cells 7.4 square centimetres, Dryad sensor 64, Hutani leaf as reviewed 100, Dryad mesh gateway 1250."><svg id="ps"></svg></div>
+<div class="legend"><span>Panels drawn to true relative area (one scale). Sources: [B5], [D1], [D2], [R].</span></div>
+<div class="bars" id="bars"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="tldr">
+<h2>TL;DR</h2>
+<ul class="tight">
+<li><b>Network:</b> copy Dryad's split. Its sensors only send, its mesh gateways relay on 50 × 25 cm panels, and border gateways carry the backhaul. That matches the review's leaf + relay verdict.</li>
+<li><b>Power circuit:</b> reuse BWLR1E's AEM10941 wiring, which enables an external LDO from STATUS[0] and leaves the AEM's own LDOs off. The review planned to use those LDOs; the choice goes to U9 with the datasheet.</li>
+<li><b>Environment:</b> Dryad rates its sensor −20 to +65 °C, 15-95 % RH condensing, IP67. Hutani's BMV080 (no condensation, +15 °C minimum) cannot meet that, which strengthens "optional, or leave it off" in U6.</li>
+<li><b>Correction to the review:</b> Dryad's sensor page does not claim OTA updates for the sensor; only its gateways list FUOTA. The border gateway panel is 20 W in the text and 40 W in the table.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Who relays: only the powered tier</h2>
+<div class="split">
+<div class="col"><h3>BWLR1E (owner, 2023)</h3>
+<div class="tier">Sensor node<small>LoRaWAN uplink every 15 min [B8]; LiPo 850 mAh [B1]</small></div>
+<div class="arrow">↓ LoRaWAN</div>
+<div class="tier g">Third-party LoRaWAN gateway<small>a RAK WisGate in the logging tools [B9]</small></div>
+<p class="note">One tier and a star network: nodes never relay.</p></div>
+<div class="col"><h3>Dryad Silvanet</h3>
+<div class="tier">Wildfire sensor, 8 × 8 cm panel<small>sends only; up to 300 m apart; ≤ 100 per gateway [D1]</small></div>
+<div class="arrow">↓ LoRa (or direct-to-satellite 400 MHz)</div>
+<div class="tier r">Mesh gateway, 50 × 25 cm panel<small>multi-hop LoRa mesh, 2-10 km apart, no backhaul, 6.8 kg [D2]</small></div>
+<div class="arrow">↓ ~20 mesh gateways each</div>
+<div class="tier g">Border gateway<small>PoE or 2 solar panels; Ethernet, LTE-M/NB-IoT, 2G [D3]</small></div></div>
+<div class="col"><h3>Hutani (review plan)</h3>
+<div class="tier">Leaf, about 10 × 10 cm panel<small>sleeps about 90 µA; wakes on sound or a timer; short HaLow bursts [R]</small></div>
+<div class="arrow">↓ HaLow 802.11ah, 100-300 m</div>
+<div class="tier r">Relay in a canopy gap<small>listens all day: 2.4-3.3 Wh/day [R]</small></div>
+<div class="arrow">↓</div>
+<div class="tier g">Border gateway<small>LTE-M or satellite [R]</small></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Side by side, every figure sourced</h2>
+<p class="note">The table scrolls sideways on a phone. <span class="u">Coral</span> = unverified or a conflict.</p>
+<div class="scroll"><table>
+<thead><tr><th>Block</th><th>BWLR1E Rev 5</th><th>Dryad WF-4P (PRO)</th><th>Hutani leaf (review)</th></tr></thead>
+<tbody>
+<tr><td>Job</td><td>T, RH, pressure, air quality (BME688) [B1]</td><td>Wildfire by smell: VOC + CO + PM fused by on-board AI; microclimate [D1]</td><td>Chainsaw by sound, environment, optional photo [R]</td></tr>
+<tr><td>MCU + radio</td><td>RAK3172 (STM32WLE5CC), LoRaWAN 1.0.3; 14 dBm 50 mA or 22 dBm 140 mA [B1]</td><td>LoRa 22 dBm; satellite UHF 400 MHz 27 dBm [D1]</td><td>ESP32-S3 + MM6108 HaLow, ≈209 mA TX at 21 dBm [R]</td></tr>
+<tr><td>Harvester</td><td>AEM10941; ENLV/ENHV grounded, STATUS[0] → external XC6215 3.3 V LDO; SELMPP on jumpers [B2]</td><td>Not published</td><td>AEM10941, using its LDO outputs; <span class="u">limits unverified</span> [R]</td></tr>
+<tr><td>Storage</td><td>LiPo 3.7 V 850 mAh; runs only with a battery [B1]</td><td>Supercaps, battery-free [D1]</td><td>≈75 F supercap, or LTO / lithium-ion capacitor [R]</td></tr>
+<tr><td>Panel</td><td>4 × KXOB25-05X3F in parallel, 30.7 mW each, 23 × 8 mm each ≈ 7.4 cm² [B3][B5]</td><td>8 × 8 cm [D1]</td><td>≈10 × 10 cm c-Si [R]</td></tr>
+<tr><td>Sleep</td><td>3.22 µA measured (Rev 3) [B1]</td><td>Not published</td><td>≈90 µA estimate [R]</td></tr>
+<tr><td>One event</td><td>BME688 read + 21-byte uplink: ≈354 ms over 100 µA, ≈6.4 mC, peak 51 mA [B4]</td><td>Not published</td><td>≈0.7 J per second of HaLow TX [R]</td></tr>
+<tr><td>Harvest seen</td><td>9 mA direct sun, 300 µA indirect [B1]</td><td>Not published</td><td>Understory 2-18 W/m² [R]</td></tr>
+<tr><td>Environment</td><td>3D-printed case, magnet mount [B1]; no rating</td><td>−20 to +65 °C; 15-95 % RH condensing; IP67; UV-proof plastic [D1]</td><td>To design; BMV080 +15 to +65 °C, no condensation [R]</td></tr>
+<tr><td>Field setup</td><td>UART2 / SWD, separate programmer [B1]</td><td>NFC configuration; cloud or API [D1]. <span class="u">Sensor OTA not stated</span></td><td>Review suggests NFC + OTA [R]</td></tr>
+<tr><td>Lifetime</td><td>"Multi-year" claim [B1]</td><td><span class="u">10 years (table) vs 10-15 (text)</span> [D1]</td><td>Unknown [R]</td></tr>
+<tr><td>Size</td><td>Board sized to 4 cells; AA for scale in photos [B1]</td><td>24 × 10 × 2 cm, 265 g [D1]</td><td>Not set (U7)</td></tr>
+<tr><td>Price</td><td>No BOM cost given</td><td>Not published</td><td>Target: cheap (U8)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div><h2>Reuse from BWLR1E</h2>
+<ul class="tight">
+<li><b>AEM10941 enabling an external LDO</b> through STATUS[0] → CE, with the internal LDOs off [B2]. Hutani's 1.8 V mic rail and 3.3 V rail could follow the same pattern. Check the LDO quiescent current against the µA budget.</li>
+<li><b>Low-storage flag to the MCU:</b> STATUS[1] → N-FET → GPIO [B2]. Its 1 MΩ pull-up draws about 3.3 µA while the flag is asserted, so budget for it or use a high-Z input.</li>
+<li><b>Storage sense:</b> a 4.7 M + 10 M divider, always on (about 0.25 µA at 3.7 V, my arithmetic) [B2][B6].</li>
+<li><b>Reverse-polarity P-FET</b> on the storage input (AO3407A, gate to GND) [B2].</li>
+<li><b>MPPT ratio on solder jumpers</b>, so it can be tuned per site [B2].</li>
+<li><b>Measurement habit:</b> PPK2 + CurrentRanger captures, kept in the repo as CSV [B1][B4]. That meets the rule "board 1 measures µA per rail".</li>
+<li><b>Lessons from the history:</b> cells moved to parallel (Rev 2); AEM source cap changed (6aadc2a, Rev 5); the radio's RF-switch and TCXO config must match the module variant (7b7ae5e); the BME688 sleep state was never verified and the I2C pins float in sleep [B7]; the 1 km range was never tested [B1].</li>
+</ul></div>
+<div><h2>Take from Dryad, and where the review needs a fix</h2>
+<ul class="tight">
+<li><b>Split</b>, as the review says. Dryad's ratios give a planning anchor: about 100 sensors per mesh gateway and 20 mesh gateways per border gateway [D2].</li>
+<li><b>Environment target:</b> IP67 with condensing humidity sets the enclosure (U7) and rules out an exposed BMV080.</li>
+<li><b>Spacing:</b> Dryad's "up to 300 m" between sensors matches the review's 100-300 m HaLow plan [D1][R].</li>
+<li><b>Panel:</b> Dryad runs a gas sensor on 8 × 8 cm. The review's 10 × 10 cm for Hutani is in the same class.</li>
+<li><b>Fix:</b> the review lists "over-the-air updates" among what to copy from Dryad. The sensor page states only NFC; FUOTA is listed for the gateways [D1][D2].</li>
+<li><b>Fix:</b> the review's datasheet link is an image-only PDF with no extractable text. The sensor page now links a different datasheet [D1].</li>
+<li><b>Conflict:</b> the border gateway is "two 20 W solar panels" in the text and "2 external 40 W, 67 × 36 cm" in the table [D3].</li>
+</ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Still open</h2>
+<ul class="tight">
+<li><span class="u">AEM10941 CFG[2:0] = 111</span> on BWLR1E (all tied to BUCK) [B2]. A search result calls this the Li-ion setting (4.12 V / 3.60 V), but no AEM10941 datasheet is on file yet: task U9. The PDF fetched from RS turned out to be the newer <b>AEM13921</b> (buck 0.6-3.3 V, thermal monitoring), which is kept as a U11 candidate.</li>
+<li>BWLR1E's event charge is in coulombs; the capture does not record the supply voltage.</li>
+<li>Dryad's chip list, sleep current and price are not public.</li>
+</ul>
+<h2 style="margin-top:1em">Sources</h2>
+<ol class="src">
+<li>[B1] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/readme.md">bwlr1e readme.md @ 3ce0b85</a>: lines 4-5, 10, 22-33, 45-48, 68, 76-81, 100</li>
+<li>[B2] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/hardware/main/kicad/bwlr1e.kicad_sch">hardware/main/kicad/bwlr1e.kicad_sch @ 3ce0b85</a>, netlist exported with KiCad 10.0.8 (nets BUCK, LDO_EN, PWR_STATUS, BATT_MEAS, SELMPP0/1)</li>
+<li>[B3] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/hardware/main/bill_of_materials.csv">hardware/main/bill_of_materials.csv @ 3ce0b85</a>: lines 9, 14-15, 21, 24-27</li>
+<li>[B4] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/docs/measurement/lorawan_21bytes.csv">docs/measurement/lorawan_21bytes.csv @ 3ce0b85</a>: 31,705 samples at 1 ms, my analysis</li>
+<li>[B5] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/hardware/main/kicad/library/bwlr1e.pretty/KXOB25-05X3F.kicad_mod">KXOB25-05X3F.kicad_mod @ 3ce0b85</a>: outline −11.525…11.475 × −4…4 mm</li>
+<li>[B6] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/src/arduino/SimpleLoRaWANAirQualityApplication/TeapotlabsBWLR1EConfig.h">TeapotlabsBWLR1EConfig.h @ 3ce0b85</a>: line 5</li>
+<li>[B7] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/src/arduino/PowerSave/PowerSave.ino">src/arduino/PowerSave/PowerSave.ino @ 3ce0b85</a>: lines 80-87; commits 6aadc2a, 7b7ae5e, cabafa4</li>
+<li>[B8] <a href="https://github.com/teapotlaboratories/bwlr1e/blob/3ce0b8563bbacfd46ede4695ad795452677a3b29/src/arduino/RUI3_LoRaWAN_Environmental/RUI3_LoRaWAN_Environmental.ino">RUI3_LoRaWAN_Environmental.ino @ 3ce0b85</a>: line 9 (OTAA_PERIOD 900000 ms)</li>
+<li>[B9] <a href="https://github.com/teapotlaboratories/bwlr1e/tree/3ce0b8563bbacfd46ede4695ad795452677a3b29/src/arduino/SimpleLoRaWANAirQualityApplication/tools">SimpleLoRaWANAirQualityApplication/tools @ 3ce0b85</a>: WisGate parser and logger file names</li>
+<li>[D1] <a href="https://www.dryad.net/wildfiresensor">dryad.net/wildfiresensor</a>, read 2026-12-07</li>
+<li>[D2] <a href="https://www.dryad.net/meshgateway">dryad.net/meshgateway</a>, read 2026-12-07</li>
+<li>[D3] <a href="https://www.dryad.net/bordergateway">dryad.net/bordergateway</a>, read 2026-12-07</li>
+<li>[R] Hutani feasibility review, docs/forest-node-feasibility.md (2026-12-07): its estimates are not measurements</li>
+</ol>
+</div></section>
+
+<script>
+{
+const panels=[
+ {n:"BWLR1E",d:"4 cells, ≈7.4 cm²",w:4.6,h:1.6,c:"#8fd16a"},
+ {n:"Dryad sensor",d:"8 × 8 cm",w:8,h:8,c:"#8fd16a"},
+ {n:"Hutani leaf (review)",d:"≈10 × 10 cm",w:10,h:10,c:"#b9eea0"},
+ {n:"Dryad mesh gateway",d:"50 × 25 cm",w:50,h:25,c:"#d9a400"}];
+const sleep=[
+ {n:"BWLR1E, measured",v:3.22,t:"3.22 µA"},
+ {n:"Hutani leaf, estimate",v:90,t:"≈90 µA",q:1},
+ {n:"Dryad sensor",v:0,t:"not published"}];
+const lg=x=>Math.log10(x);
+document.getElementById("bars").innerHTML='<div class="meta">Sleep current (log scale, 1-100 µA)</div>'+sleep.map(s=>`<div class="bar"><span>${s.n}</span><i class="${s.q?'q':''}" style="width:${s.v?Math.max(4,lg(s.v)/2*100):0}%"></i><b>${s.t}</b></div>`).join('');
+const s=document.getElementById("ps");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,pad=16;
+ const narrow=W<900;
+ const big=panels[3],small=panels.slice(0,3);
+ const sc=narrow?Math.min((W-2*pad)/big.w,(H-92)/35):Math.min((W-2*pad-3*162)/big.w,(H-60)/big.h);
+ let out="";
+ const gx=narrow?pad:W-pad-big.w*sc, gy=pad;
+ out+=`<rect x="${gx}" y="${gy}" width="${big.w*sc}" height="${big.h*sc}" fill="${big.c}" opacity=".9" rx="2"/>`;
+ out+=`<text x="${gx}" y="${gy+big.h*sc+20}">${big.n}, ${big.d}</text>`;
+ let x=pad;const base=narrow?gy+big.h*sc+30+10*sc+8:gy+big.h*sc;
+ const step=narrow?(W-2*pad)/3:162;
+ small.forEach(p=>{const w=p.w*sc,h=p.h*sc;out+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="${p.c}" rx="1"/>`;out+=`<text x="${x}" y="${base+20}">${narrow?p.n.replace(" (review)",""):p.n}</text><text x="${x}" y="${base+38}" style="fill:#a9c7b6">${narrow?p.d.replace("4 cells, ",""):p.d}</text>`;x+=step;});
+ s.innerHTML=out;
+ s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

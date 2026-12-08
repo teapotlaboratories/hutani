@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hutani leaf parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a part shortlist for the owner, read on a phone; every number carries its source
+   IDEA a BOM review sheet: the power tree, then each open choice with its sleep-current cost
+   PICTURE the power tree from panel to every load, sleep current written on each branch
+   COLOUR forest green top band (same family as the U12 page), white body, leaf green, coral for unverified
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding and tree first; choices as numbered-by-ID blocks; prices in a scrolling table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1713);--ink:light-dark(#10201a,#e6efe9);--mut:light-dark(#4d5f57,#a5b6ad);--rule:light-dark(#d6e0db,#26372f);--for:#0f3d2e;--leaf:light-dark(#2f8a4c,#8fd16a);--coral:light-dark(#c4472a,#ff8a65);--card:light-dark(#f3f7f4,#13211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px);text-wrap:balance;max-width:24ch}
+h2{font-size:clamp(22px,3vw,30px);text-wrap:balance}
+h3{font-size:18px;margin-top:1.2em}
+a{color:var(--leaf)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--for);color:#eaf4ee}.top a{color:#b9eea0}
+.top p,.top li{color:#cfe2d6;max-width:70ch}
+.meta{font-size:14px;color:#a9c7b6}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tree{background:#0b3125;border:1px solid #2c5e49;border-radius:6px;padding:16px;font-size:15px}
+.tree .n{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 10px;border-radius:4px;background:#124636;margin:6px 0}
+.tree .n b{color:#fff}.tree .n span{color:#b9eea0;white-space:nowrap}
+.tree .n.q span{color:#ffb39b}
+.tree .k{margin-left:18px;padding-left:14px;border-left:2px solid #3d7a5f}
+.tree small{display:block;color:#a9c7b6;font-size:13px;margin:2px 0 0 4px}
+.bars{display:grid;gap:9px;margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(8em,16em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:15px;background:var(--leaf);border-radius:2px}
+.bar i.q{background:repeating-linear-gradient(45deg,var(--coral) 0 6px,transparent 6px 12px);border:1px solid var(--coral)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 5em}.bar i{grid-column:1/-1;order:3}}
+.choice{border-top:1px solid var(--rule);padding-top:22px;margin-top:30px}
+.choice .q{font-weight:600;font-size:17px}
+.choice ul{padding-left:1.2em}.choice li{margin:.35em 0}
+.pick{background:var(--card);border-left:4px solid var(--leaf);padding:10px 14px;margin:12px 0}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{color:var(--coral);font-weight:600}
+.box{border:2px dashed var(--leaf);border-radius:6px;padding:14px 16px;margin-top:18px}
+.src{font-size:14px;color:var(--mut)}.src li{margin:.3em 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap grid">
+<div>
+<p class="meta">Hutani leaf node · TODO U11 · 2026-12-08 · LCSC and DigiKey prices read 2026-12-08</p>
+<h1>Every power block has a sub-µA part; the particle sensor is half the parts bill</h1>
+<ul>
+<li><b>Power tree:</b> TPS63900 buck-boost for 3.3 V (75 nA quiescent), the AEM10941's own 1.8 V output for the mic, TPS61023 for the 5 V radio amplifier, TPS22917 switches for the BMV080 and camera.</li>
+<li><b>Idle drops</b> by about 25 µA against the alternatives, mostly from the level shifters and the 3.3 V converter.</li>
+<li><b>Priced parts total about $71 per leaf</b> (LCSC where stocked, else DigiKey). The BMV080 alone is about $38. LCSC is 3-4× cheaper than DigiKey for the TI parts.</li>
+<li><b>Four choices for you</b>, below: D1 3.3 V converter, D2 mic supply, D3 mic level shifting, D4 MCU module or chip. <b>Sourcing risk:</b> the RV-3028-C7 clock is out of stock at both LCSC and DigiKey.</li>
+</ul>
+</div>
+<div class="tree" aria-label="Power tree">
+<div class="n"><b>Solar panel 10×10 cm</b><span>E-6</span></div>
+<div class="k">
+ <div class="n"><b>AEM10941 harvester (MPPT)</b><span>0.6 µA</span></div>
+ <div class="k">
+  <div class="n"><b>LIC 250 F, 3.8 → 2.5 V</b><span>5 µA leak</span></div>
+  <div class="k">
+   <div class="n"><b>3.3 V: TPS63900</b><span>0.075 µA</span></div>
+   <div class="k">
+    <div class="n"><b>ESP32-S3 deep sleep</b><span>8 µA</span></div>
+    <div class="n"><b>BME690 · RV-3028 · HaLow off</b><span>0.2 µA</span></div>
+    <div class="n"><b>TPS22917 → BMV080</b><span>0.01 µA off</span></div>
+    <div class="n"><b>TPS22917 → camera</b><span>0.01 µA off</span></div>
+   </div>
+   <div class="n"><b>1.8 V: AEM LVOUT</b><span>+0.2 µA</span></div>
+   <div class="k"><div class="n"><b>T5838 mic, wake detector</b><span>20 µA</span></div>
+    <div class="n q"><b>Level shifting (D3)</b><span>≤3 or ≤21 µA</span></div></div>
+   <div class="n"><b>5 V: TPS61023, on only to send</b><span>0.1 µA off</span></div>
+   <div class="k"><div class="n"><b>HT-HC01 amplifier (VFEM)</b><span>0</span></div></div>
+  </div>
+ </div>
+</div>
+<small>Quiescent and sleep currents, typical, from each datasheet (sources below). Coral = maximum only, typical not published.</small>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What each choice adds to idle current</h2>
+<p>Extra sleep current from storage, in µA, for the option in each choice. Idle today is about 38 µA (<code>docs/power-budget.md</code>), so a few µA matter.</p>
+<div class="bars" id="bars"></div>
+<p class="src">Mic supply converted to storage current at 3.15 V. Level-shift bars are datasheet maximums at 25 °C (LV1T34) or −40 to 85 °C (AXC4T774); TI does not publish a typical figure for either.</p>
+
+<div class="choice" id="d1">
+<h3>D1 · 3.3 V converter from the capacitor</h3>
+<p class="q">Which buck-boost makes the 3.3 V rail (the capacitor swings 3.8 → 2.5 V, so it must step up and down)?</p>
+<ul>
+<li><b>TPS63900:</b> 75 nA quiescent, &gt; 90 % efficient at 10 µA, &gt; 400 mA out at ≥ 2.0 V in. $0.66 at 100 (LCSC C1518762, 13,707 in stock). Risk: 400 mA is enough for our worst awake case (MCU + radio + camera, about 210 mA), but Espressif's module guideline asks for more headroom; check that before the schematic.</li>
+<li><b>TPS63802:</b> 2 A out, but 11 µA quiescent: about +3 J a day, a third more idle energy. $0.62 at 100 (LCSC C2845237).</li>
+</ul>
+<div class="pick"><b>My pick: TPS63900.</b> 4 cents more, about 11 µA less idle. Power first (G-1).</div>
+</div>
+
+<div class="choice" id="d2">
+<h3>D2 · 1.8 V supply for the mic</h3>
+<p class="q">Should the always-on 1.8 V mic rail come from the harvester's built-in output or a separate LDO?</p>
+<ul>
+<li><b>AEM10941 LVOUT</b> (already on the board): 63-68 % from storage at 100 µA (DS Fig. 10); turning it on adds about 0.2 µA (400 → 600 nA). No extra part. About 19 µA from storage.</li>
+<li><b>TPS7A02 from 3.3 V:</b> 25 nA quiescent, but 1.8/3.3 = 55 % times the buck-boost: about 49 %. About 23 µA from storage. $0.51 at 100 (LCSC C5144851, TPS7A0218DBVR).</li>
+</ul>
+<div class="pick"><b>My pick: AEM LVOUT.</b> About 4 µA less and one part fewer. The efficiency at exactly 20 µA isn't plotted; measure on board 1.</div>
+</div>
+
+<div class="choice" id="d3">
+<h3>D3 · Level shifting between the 1.8 V mic and the 3.3 V MCU</h3>
+<p class="q">How should WAKE, CLK, DATA and the two-way THSEL line cross between 1.8 V and 3.3 V?</p>
+<ul>
+<li><b>A, one SN74AXC4T774, always on:</b> one part, direction pin per line. Standby only given as ≤ 21 µA max (typical not published). $0.76 at 100 (LCSC C1849454).</li>
+<li><b>B, three SN74LV1T34 + one SN74AXC1T45:</b> the LV1T34s (WAKE and DATA up, CLK down) are ≤ 1 µA each at 25 °C. The AXC1T45 handles THSEL and is powered only while the MCU is awake; its outputs go high-impedance when unpowered, so THSEL gets a pull-down. About $1.04 for the four at LCSC (C100024 ×3, C2677376).</li>
+<li><b>Ruled out, TXS0104E:</b> 10 kΩ pull-ups inside (DS p.20), so every line held low draws about 330 µA.</li>
+</ul>
+<div class="pick"><b>My pick: B.</b> At most 3 µA instead of up to 21 µA, for about $0.28 more.</div>
+</div>
+
+<div class="choice" id="d4">
+<h3>D4 · ESP32-S3 as a module or a bare chip</h3>
+<p class="q">Module (flash, PSRAM, crystal and antenna built in) or the chip with its flash and PSRAM in the package?</p>
+<ul>
+<li><b>ESP32-S3-WROOM-1-N8R2:</b> 8 MB flash, 2 MB PSRAM, proven layout. $3.27 at 100 (LCSC C2913204, 210 in stock). Its Wi-Fi antenna is unused but needs a keep-out at the board edge.</li>
+<li><b>ESP32-S3FH4R2:</b> 4 MB flash, 2 MB PSRAM inside the chip; needs our own 40 MHz crystal, decoupling and RF termination. Not stocked by LCSC (only the MINI-1U module built on it); $4.26 at DigiKey. More layout risk and no saving.</li>
+<li>Deep sleep is the same chip either way (8 µA); flash and PSRAM are unpowered in deep sleep.</li>
+</ul>
+<div class="pick"><b>My pick: the module</b> for board 1. Revisit the chip for the pilot if the saving matters.</div>
+</div>
+
+<h3>Settled by elimination</h3>
+<ul>
+<li><b>5 V amplifier rail: TPS61023.</b> 3.7 A switch limit, 0.1 µA shutdown, true disconnect. TPS61099 was checked and fails: its 0.8 A switch limit can't give about 400 mA at 5 V from 2.5 V.</li>
+<li><b>Power switches: TPS22917</b> for the BMV080 and the camera (already checked on LinkNode). 10 nA off, reverse-current blocking.</li>
+<li><b>Fixed by earlier choices:</b> T5838, BME690, BMV080, RV-3028-C7, AEM10941, LIC1335Q3R8257, HT-HC01 V2, OV2640 module.</li>
+</ul>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>Prices and stock, read 2026-12-08</h2>
+<p>LCSC read in a real Chrome window on 2026-12-08 (stock and tier as shown; LCSC's tiers for some parts are 50/150, not 10/100). DigiKey US cut tape; <span class="warn">DigiKey figures came through a page summary: re-check before ordering.</span></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>Block</th><th>LCSC</th><th class="r">LCSC stock</th><th class="r">LCSC price</th><th class="r">DigiKey stock</th><th class="r">DigiKey price</th></tr></thead>
+<tbody id="prices"></tbody>
+</table></div>
+<p><b>Priced subtotal: about $71 per leaf</b> with the D1-D4 picks (LCSC where stocked, else DigiKey or the maker), before the camera module, the AEM10941, passives and the PCB. The BMV080 is about half of it.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Checks and open points</h2>
+<ul>
+<li class="warn">Not at LCSC (M-2 reasons needed): T5838, BMV080, AEM10941, LIC1335Q3R8257, HT-HC01, camera module. RV-3028-C7 is listed (C3019759) but out of stock.</li>
+<li><b>T5838 and RV-3028-C7 show 0 stock at DigiKey;</b> T5838 has 10,000 due 2027-02-02. Board-1 timing depends on both. An RTC alternative may be needed.</li>
+<li><b>AEM10941 is not listed at DigiKey;</b> e-peas sells through its distributors (e-peas.com/distributors). Price unknown.</li>
+<li>TPS63900 400 mA vs Espressif's module supply guideline: read the guideline before D1 is final.</li>
+<li>Camera module pinout and on-module regulators still unverified (H-9). If it needs host 2.8 V and 1.3 V, two TPS7A02s with their enable pins can replace the camera's power switch.</li>
+<li>Fixed choice to measure on board 1: AEM LVOUT efficiency at 20 µA; level-shifter standby current.</li>
+</ul>
+<div class="box"><b>Approved 2026-12-08:</b> D1 TPS63900 · D2 AEM LVOUT · D3 option B (3× LV1T34 + AXC1T45) · D4 WROOM-1-N8R2 module. Recorded as H-10…H-14 in <code>docs/requirements.md</code>. Sourcing risks follow up as U15.</div>
+<h3>Sources</h3>
+<ul class="src">
+<li>Datasheets in <code>hardware/datasheets/</code> (TI_*.pdf, ePeas_AEM10941_DS_v2.4.pdf): TPS63900 SLVSET3D p.1, p.5; TPS63802 SLVSEU9D p.1; TPS7A02 p.1, p.6; TPS61023 SLVSF14B p.1; TPS61099 SLVSD88M p.1; TPS22917 SLVSDW8B p.1; SN74AXC4T774 p.6; SN74AXC1T45 p.1, p.6; SN74LV1T34 SCLS743E p.6; TXS0104E p.20; AEM10941 DS v2.4 p.17, p.19 Fig. 10.</li>
+<li>LCSC product pages read 2026-12-08: https://www.lcsc.com/product-detail/&lt;Cxxxx&gt;.html (numbers in the table). DigiKey search pages read 2026-12-08: https://www.digikey.com/en/products/result?keywords=&lt;part&gt;; ESP32-S3-WROOM-1-N8R2: https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-WROOM-1-N8R2/15200058</li>
+<li>LIC: DigiKey 4688-LIC1335Q3R8257-ND, read 2026-12-07. HT-HC01 V2: heltec.org, $11.90 (2026-11-20, LinkNode record). OV2640: aliexpress.us/item/1005012253252558.html, 857 JPY (2026-12-07).</li>
+<li>Energy figures: <code>docs/power-budget.md</code>, <code>docs/calc/energy_model.py</code>.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const bars=[
+ ['D1 TPS63900 quiescent',0.075,0],['D1 TPS63802 quiescent',11,0],
+ ['D2 AEM LVOUT (mic)',19.2,0],['D2 TPS7A02 from 3.3 V (mic)',23.3,0],
+ ['D3-B LV1T34 ×3, max',3,1],['D3-A AXC4T774, max',21,1]];
+const mx=24;
+document.getElementById('bars').innerHTML=bars.map(([n,v,q])=>`<div class="bar"><span>${n}</span><i class="${q?'q':''}" style="width:${Math.max(0.6,v/mx*100)}%"></i><em>${v<1?v.toFixed(3):v.toFixed(1)} µA</em></div>`).join('');
+const P=[
+ ['TPS63900DSKR','3.3 V (D1)','C1518762','13,707','$0.66 @100','6,423','$2.03 @100'],
+ ['TPS63802DLAR','3.3 V alt.','C2845237','32,330','$0.62 @100','12,821','$2.10 @100'],
+ ['TPS7A0218DBVR','1.8 V alt. (D2)','C5144851','3,073','$0.51 @100','22,775','$0.54 @100'],
+ ['TPS61023DRLR','5 V amplifier','C919459','20,005','$0.19 @150','4,127','$0.80 @100'],
+ ['TPS22917DBVR','switch ×2','C2681320','23,030','$0.23 @150','118,701','$0.32 @100'],
+ ['SN74LV1T34DBVR','level shift ×3 (D3-B)','C100024','11,655','$0.26 @150','not shown','$0.39'],
+ ['SN74AXC1T45DBVR','THSEL (D3-B)','C2677376','5,702','$0.27 @100','30,682','$0.32 @100'],
+ ['SN74AXC4T774RSVR','level shift (D3-A)','C1849454','1,391','$0.76 @100','47,039','$0.92 @100'],
+ ['ESP32-S3-WROOM-1-N8R2','MCU (D4)','C2913204','210','$3.27 @100','5,988','$4.44 @100'],
+ ['ESP32-S3FH4R2','MCU alt.','not listed','','','not shown','$4.26'],
+ ['MMICT5838-00-012','wake mic','not listed','','','0 (10,000 due 2027-02-02)','$1.57 @100'],
+ ['BME690','environment','C42431867','1,448','$7.10 @100','not shown','$10.01'],
+ ['BMV080','particles','not listed','','','not shown','$37.87 @10'],
+ ['RV-3028-C7 1PPM-TA-QC','clock','C3019759','out of stock','','0','$1.46 @100'],
+ ['AEM10941','harvester','not listed','','','not listed','e-peas distributors'],
+ ['LIC1335Q3R8257','storage','not listed','','','601 (2026-12-07)','$5.84 @50'],
+ ['HT-HC01 V2','HaLow','not listed','','','heltec.org','$11.90 (2026-11-20)'],
+ ['OV2640 module','camera','not listed','','','AliExpress','857 JPY (2026-12-07)']];
+document.getElementById('prices').innerHTML=P.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td><td class="r">${r[5]}</td><td class="r">${r[6]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

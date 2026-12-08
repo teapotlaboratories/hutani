@@ -1,0 +1,103 @@
+# Hutani product requirements
+
+Owner: Teapot Laboratories. Status: draft, started 2026-12-07. Each requirement has an ID so that design notes,
+TODOs and reviews can refer to it. **Source** says where it came from.
+- Q-1…Q-8 record the owner's answers to the open questions U1…U8 (`docs/todo.md`). Each settled answer becomes a
+  requirement with its own ID that points back to its Q-.
+- LinkNode's requirement IDs are background only.
+- The starting record is `docs/forest-node-feasibility.md` (2026-12-07).
+
+## 1. Product goals
+
+| ID | Requirement | Source |
+|---|---|---|
+| G-1 | **As low-power as possible first, then as cheap as possible per node.** Judge each part by power first, then by unit cost. (This reverses LinkNode's order of cost first.) | Owner, 2026-12-07 (Q-1) |
+
+| G-2 | Quantities: **10 leaf boards** for board 1 and **100** for a pilot. The price target per leaf (and per relay) is set after U11 shows live LCSC prices. | Owner, 2026-12-07 (Q-8), accepting the proposed figures |
+
+## 2. Network
+
+| ID | Requirement | Source |
+|---|---|---|
+| N-1 | The leaf node is designed first. Relays and the gateway come after the leaf is measured. | Owner, 2026-12-07 (Q-4) |
+| N-2 | Network: rimba (github.com/teapotlaboratories/rimba), store-carry-forward BPv7 bundles over 802.11ah. The leaf only sends and stores data until a relay takes it; relaying runs on powered relays only. rimba is a draft with no licence, so treat it as a research base. | Owner, 2026-12-07 (Q-4) |
+
+## 3. Manufacturing and project defaults
+
+| ID | Requirement | Source |
+|---|---|---|
+| M-1 | Fab: PCBWay, default stack-up, no impedance control, cheapest standard process (`docs/pcbway.md`). | Owner, 2026-12-07 (Q-1) |
+| M-2 | Parts from LCSC: every BOM line carries an LCSC part number (`LCSC` field). A non-LCSC part needs a stated reason. | Owner, 2026-12-07 (Q-1) |
+| M-3 | No via-in-pad filling. Use standard tented vias, and list any in-pad vias in the fab README. | Owner, 2026-12-07 (Q-1) |
+| M-4 | Title blocks: company "Teapot Laboratories", rev "1". | Owner, 2026-12-07 (Q-1) |
+| M-5 | KiCad 10 project `hardware/kicad/hutani.kicad_pro`; project library nickname `hutani` in `hardware/kicad/library/`. | Owner, 2026-12-07 (Q-1) |
+
+## 4. Hardware
+
+| ID | Requirement | Source |
+|---|---|---|
+| H-1 | HaLow radio on the leaf node: Heltec HT-HC01 V2 (MM6108 + FEM), the part LinkNode already checked, run at **reduced TX power** (below LinkNode's 27 dBm). The exact power level is still open. The 5 V VFEM rail stays (`hardware/datasheets/Heltec_HT-HC01_V2.pdf` Tables 3.2.4.1/3.2.4.2 p.12-13). Use board config `bcf_mf08551.bin`. It is not an LCSC part: it is consigned, as on LinkNode (M-2 reason). | Owner, 2026-12-07 (Q-3) |
+| H-2 | HaLow host bus: SPI from the ESP32-S3 to the HT-HC01 V2 (`Heltec_HT-HC01_V2.pdf` §4.1, §4.3.2 p.17). **Confirmed 2026-12-07:** Morse Micro's ESP-IDF port github.com/MorseMicro/mm-iot-esp32, tag 2.10.4 (96d9bf43616347e39789081e877ba5224f6bff8d), drives the chip over SPI only (`framework/mm_shims/mmhal_wlan.c:79-93`, `spi_bus_initialize(SPI2_HOST…)`); its porting tool log shows "Put MM chip into SPI mode" (README.md); the examples ship `sdkconfig.defaults.esp32s3`. Caveats: it is an "alpha port" (README.md:6-14) and the repo has no licence; BCF and firmware selection are in Kconfig (README.md:52-78). | Owner, 2026-12-07 (Q-3); vendor repo |
+| H-3 | Energy storage: a lithium-ion capacitor, **CDA LIC1335Q3R8257**: 250 F, 3.8 V rated, 2.5 V minimum, 13 × 36.5 mm radial, 50 mΩ, 72 h leakage 0.005 mA, -20 to +65 °C at 3.8 V and +85 °C at 3.5 V (`hardware/datasheets/CDA_LIC_3R8_series_2022.pdf` p.1-2). About 1,020 J in the 3.8-2.5 V window (estimate). Sourced from DigiKey (4688-LIC1335Q3R8257-ND; 601 in stock, $5.84 each at 50, read 2026-12-07 through a page summary, so re-check before ordering). Non-LCSC reason (M-2): LCSC search does not list it. The size is checked against U10. Set the AEM10941 thresholds to keep the capacitor inside 3.8-2.5 V (custom mode, DS p.28). | Owner, 2026-12-07 (Q-5, U14) |
+| H-4 | Board 1 carries every block. **Core:** ESP32-S3, TDK T5838 wake mic (1.8 V, level-shifted), Bosch BME690. **Options, all fitted:** an RV-3028-C7 real-time clock (rimba reference); a camera connector (daylight photos); and a Bosch BMV080. | Owner, 2026-12-07 (Q-6) |
+| H-8 | The **BMV080 and the camera each sit behind their own power switch**. Each is fully off by default and powered only to capture when needed (a reading or a photo on demand). They have no sleep mode in the budget. Off parts must not be back-powered through their I/O. | Owner, 2026-12-07 (follow-up to Q-6) |
+| H-5 | BMV080 limits, **checked 2026-12-08** against `hardware/datasheets/Bosch_BMV080_DS000_v1.4.pdf`: rated +15 to +65 °C and 0-95 % RH, no condensation on the lens or cover (p.11 Table 4, p.20). Rails: VDDL 3.3 V ±5 %, VDDA/VDDD 2.5-3.3 V, VDDIO 1.2-3.3 V (p.28 Table 12). About 68 mA while measuring, start-up 1.9 s, 0.6 mW average at 1 reading/h (p.10, p.13). Firmware skips a reading when storage is low or the night is cold or damp. Power is cut between captures (H-8; Bosch suggests the same, p.29). | Feasibility review 2026-12-07, applied by owner's Q-6; datasheet check 2026-12-08 |
+| H-6 | **Product target:** IP67 enclosure, rated −20 to +65 °C with condensing humidity (Dryad WF-4P level, dryad.net/wildfiresensor, read 2026-12-07); tree or pole mount. The BMV080 gets a membrane-vented window protected from condensation. | Owner, 2026-12-07 (Q-7) |
+| H-7 | **Initial work:** a 3D-printed resin enclosure for board 1. The board outline, connector positions, panel and antenna mounting must still suit the IP67 target in H-6. | Owner, 2026-12-07 (Q-7) |
+| H-9 | Camera: **OmniVision OV2640** 2 MP DVP module, 24-pin 0.5 mm FPC, fixed focus, daylight lens (not the 850 nm night-vision variants). Supply AVDD 2.8 V, DVDD 1.3 V, DOVDD 3.3 V (`hardware/datasheets/OmniVision_OV2640_DS_v2.2.pdf` p.1, p.10). Use on-chip JPEG. Power down by cutting the supply (H-8), never by PWDN, which draws 900 µA typical (`OmniVision_OV2640_HW_AN.pdf` §3.1 p.6). Follow the power-off sequence on p.11. Sourced from AliExpress (e.g. aliexpress.us/item/1005012253252558.html, read 2026-12-07); non-LCSC reason (M-2): an off-board FPC module chosen by the owner. **To verify:** the module's 24-pin pinout, whether it has on-module regulators, and IR-cut. | Owner, 2026-12-07 (U13) |
+| H-10 | 3.3 V rail: **TI TPS63900** buck-boost from the LIC: 75 nA Iq, > 90 % at 10 µA, > 400 mA out at VI ≥ 2.0 V (`hardware/datasheets/TI_TPS63900.pdf` p.1, p.5). LCSC C1518762 (13,707 in stock, $0.6635 at 100, read 2026-12-08). Check the 400 mA limit against Espressif's ESP32-S3 module supply guideline before the schematic. | Owner, 2026-12-08 (U11 D1) |
+| H-11 | Mic 1.8 V rail: the **AEM10941 LVOUT** (1.8 V), always on. About 63-68 % from storage at 100 µA (`ePeas_AEM10941_DS_v2.4.pdf` p.19 Fig. 10); turning the LDOs on raises AEM Iq from 400 to 600 nA (p.17). Measure the efficiency at 20 µA on board 1. | Owner, 2026-12-08 (U11 D2) |
+| H-12 | Mic level shifting: **3× SN74LV1T34** (WAKE and DATA up at VCC 3.3 V, CLK down at VCC 1.8 V; ICC ≤ 1 µA at 25 °C, `TI_SN74LV1T34.pdf` p.6) plus **1× SN74AXC1T45** for THSEL, powered only while the MCU is awake (outputs Hi-Z when unpowered, `TI_SN74AXC1T45.pdf` p.1), with a pull-down on THSEL. LCSC C100024, C2677376. TXS0104E is excluded (10 kΩ internal pull-ups, `TI_TXS0104E.pdf` p.20). | Owner, 2026-12-08 (U11 D3) |
+| H-13 | MCU: **ESP32-S3-WROOM-1-N8R2** module (LCSC C2913204, 210 in stock, $3.2699 at 100, read 2026-12-08). Wi-Fi is unused; keep the antenna keep-out at the board edge. | Owner, 2026-12-08 (U11 D4) |
+| H-14 | Settled by elimination (U11): the 5 V FEM rail is a **TPS61023** boost, enabled only while sending (3.7 A limit, 0.1 µA shutdown, `TI_TPS61023.pdf` p.1; LCSC C919459). The TPS61099 is too weak (0.8 A switch limit). The BMV080 and camera power switches are **TPS22917** (`TI_TPS22917.pdf` p.1; LCSC C2681320). | U11 report 2026-12-08, owner approved D1-D4 |
+| H-15 | Wake mic: **TDK T5848** (MMICT5848-00-012), I2S output, replacing the T5838 in H-4. Same 1.62-1.98 V supply, 20 µA AAD-A wake and THSEL/WAKE scheme (`hardware/datasheets/TDK_T5848_DS-000479_v1.0.pdf` p.5-6, p.14). Pins: WS, LR (tie to GND), SCK, SD (100 kΩ pull-down), WAKE, THSEL (p.10). H-12 gains a fourth SN74LV1T34 for WS (1.8 V side). Source: DigiKey 1428-MMICT5848-00-012CT-ND (13,073 in stock, $1.60 at 100, read 2026-12-08). Non-LCSC reason (M-2): LCSC C20344623 is listed but shows no stock. The datasheet is labelled preproduction (rev 1.0); DigiKey lists the part as Active. | Owner, 2026-12-08 (U15) |
+| H-16 | Real-time clock: **Abracon AB1805-T3**, replacing the RV-3028-C7 in H-4 (out of stock at LCSC and DigiKey, 2026-12-08). Timekeeping 55 nA typ with an external 32.768 kHz crystal, 22 nA on the auto-calibrated RC (`hardware/datasheets/Abracon_AB18X5_UserGuide.pdf` p.23). Powered straight from the LIC so it keeps time when the 3.3 V rail drops (2.5-3.8 V; check its VCC range in the guide before the schematic). Needs a 32.768 kHz crystal (load capacitance to be chosen from the guide). Source: LCSC C2649355 (25 in stock + 3,000 from another LCSC supplier) or DigiKey 535-11932-1-ND (14,934 in stock, $2.11 at 100). rimba's reference firmware targets the RV-3028, so the driver must change. | Owner, 2026-12-08 (U15) |
+
+## 5. Regulatory
+
+| ID | Requirement | Source |
+|---|---|---|
+| R-1 | First deployment: United States, HaLow in 902-928 MHz under **47 CFR §15.247** (eCFR, issue 2026-12-03, fetched 2026-12-07, https://www.ecfr.gov/current/title-47/part-15/section-15.247). The rules: (a)(2) digital modulation, 6 dB bandwidth ≥ 500 kHz; (b)(3) maximum conducted output 1 W (30 dBm); (b)(4) reduce it dB-for-dB above 6 dBi antenna gain; (d) out-of-band emissions ≥ 20 dB below in-band per 100 kHz; (e) PSD ≤ 8 dBm per 3 kHz. LinkNode's 27 dBm and H-1's reduced power are both inside (b)(3). **Open:** the reduced TX level for H-1 (from U10); whether the HT-HC01 V2 carries an FCC modular grant (otherwise the node needs its own certification). | Owner, 2026-12-07 (Q-2); rule text from eCFR |
+
+## 6. Energy-model inputs
+
+| ID | Requirement | Source |
+|---|---|---|
+| E-1 | Chainsaw wakes: budget 20 a day (false wakes included); 2 confirmed alerts a day. | Owner accepted proposal, 2026-12-08 (Q-11) |
+| E-2 | Photos: up to 5 a day, daylight only, confirmed events only. A thumbnail first; full JPEG only when storage is high. | Owner accepted proposal, 2026-12-08 (Q-11); review rec. 5 |
+| E-3 | BMV080: up to 8 readings a day (one per 3 h), only when ≥ 15 °C, no condensation risk and storage near full. | Owner accepted proposal, 2026-12-08 (Q-11) |
+| E-4 | BME690: p/h/T every 15 min, stored; one gas scan an hour. 6 batch uploads a day; alerts sent at once. | Owner accepted proposal, 2026-12-08 (Q-11) |
+| E-5 | Radio budgeted at 21-27 dBm until TX current is measured at lower levels on board 1; final level stays open (R-1). | Owner accepted proposal, 2026-12-08 (Q-11) |
+| E-6 | Panel about 10 × 10 cm poly-Si. Design light: typical day 100 Wh/m², worst day 15 Wh/m² (estimates). | Owner accepted proposal, 2026-12-08 (Q-11); review lines 56-66 |
+| E-7 | Autonomy: 3 days without sun, checked at 25 °C and −20 °C. Result: 250 F gives 7.5 d nominal and 3.8 d cold at full activity (`docs/power-budget.md`). | Owner accepted proposal, 2026-12-08 (Q-11); review line 67 |
+
+## Questions and answers
+
+| ID | Question (todo) | Answer | Date |
+|---|---|---|---|
+| Q-1 | U1: keep LinkNode's defaults (PCBWay default stack-up, LCSC, cheapest process, no via-in-pad, title blocks, name), and the goal order? | Keep all the defaults and the name `hutani`. Goal: **lowest power first, cheapest per node second**. → G-1, M-1…M-5 | 2026-12-07 |
+| Q-2 | U2: which country is the first forest in? | United States, 902-928 MHz. → R-1 | 2026-12-07 |
+| Q-3a | U3: which HaLow radio for the leaf node? | HT-HC01 V2 at low TX power. → H-1 | 2026-12-07 |
+| Q-3b | U3: which host bus? | SPI. → H-2 | 2026-12-07 |
+| Q-4 | U4: which node first, which network? | Leaf first; rimba store-carry-forward. → N-1, N-2 | 2026-12-07 |
+| Q-5 | U5: which storage? | Lithium-ion capacitor. → H-3 | 2026-12-07 |
+| Q-6 | U6: which optional parts on board 1? | Everything: RTC, camera connector and BMV080. Follow-up: the BMV080 and the camera each get a power switch and capture as needed. → H-4, H-5, H-8 | 2026-12-07 |
+| Q-7 | U7: enclosure and environment? | Target IP67 with a BMV080 vent; initial work in a 3D-printed resin case. → H-6, H-7 | 2026-12-07 |
+| Q-8 | U8: cost target and quantities? | Quantities now: 10 (board 1), 100 (pilot). Price target after U11. → G-2 | 2026-12-07 |
+| Q-9 | U13: which DVP camera? | OV2640. → H-9 | 2026-12-07 |
+| Q-10 | U14: which lithium-ion capacitor? | CDA LIC1335Q3R8257 (250 F) from DigiKey. → H-3 | 2026-12-07 |
+| Q-11 | U10: energy-model inputs (events, photos, BMV080, uploads, TX power, panel, light, autonomy)? | Accepted the proposed numbers ("ok looks good"). → E-1…E-7 | 2026-12-08 |
+| Q-12 | U11 D1: which 3.3 V converter? | TPS63900. → H-10 | 2026-12-08 |
+| Q-13 | U11 D2: where does the mic's 1.8 V come from? | AEM10941 LVOUT. → H-11 | 2026-12-08 |
+| Q-14 | U11 D3: which mic level shifting? | Option B: 3× SN74LV1T34 + SN74AXC1T45. → H-12 | 2026-12-08 |
+| Q-15 | U11 D4: module or bare chip? | ESP32-S3-WROOM-1-N8R2 module. → H-13 | 2026-12-08 |
+| Q-16 | U15: which wake mic, since the T5838 is unavailable? | T5848 (I2S). → H-15 | 2026-12-08 |
+| Q-17 | U15: which RTC, since the RV-3028-C7 is out of stock? | AB1805-T3. → H-16 | 2026-12-08 |
+
+## Still open from these answers
+
+- R-1: FCC §15.247 cited (2026-12-07). Still to do: pick the reduced TX level for H-1, and check the HT-HC01 V2 FCC modular grant.
+- H-2: SPI confirmed in mm-iot-esp32 2.10.4 (an alpha port, no licence); check that the HT-HC01 V2 BCF works with it.
+- H-3: part chosen (LIC1335Q3R8257); size confirmed by U10 (2026-12-08). Still to do: set the AEM10941 custom thresholds for 3.8-2.5 V.
+- G-2: set the price target after U11.
+- Sourcing (U15): mic → T5848 (H-15), RTC → AB1805-T3 (H-16). Still open: AEM10941 stock and price (Mouser or an e-peas rep; owner to check by hand). Not at LCSC: T5848 (no stock), BMV080, AEM10941, LIC; each needs its M-2 reason in the BOM.
