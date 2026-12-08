@@ -14,6 +14,7 @@ ETA_5V = 0.85                # boost LIC -> 5.0 V VFEM at 0.4 A, on only while s
 I_AEM = 0.6e-6               # AEM10941 quiescent, LDOs on (DS p.17; 400/600 nA)
 I_LIC_LEAK = 5e-6            # LIC1335Q3R8257 72 h leakage (CDA DS 2022 p.2)
 I_MISC = 2e-6                # pull-ups, load-switch leakage (EST)
+I_AEMDIV = 77e-9             # AEM R1-R4 divider, RT 48.2 MOhm at 3.7 V; H-18
 I_LVL = 4e-6                 # 4x SN74LV1T34 max at 25 C, 1 uA each (TI DS p.6); H-12/H-15
 
 def J3(i_a, t_s, v=3.3, eta=ETA_3V3): return v * i_a * t_s / eta
@@ -52,7 +53,7 @@ def link(nbytes, t_link=T_LINK):
 def day(full_photos=True, t_link=T_LINK):
     sleep_3v3 = 3.3 * (S3_DEEP + BME_SLEEP + RTC + HL_HIB) / ETA_3V3_SLEEP * DAY
     sleep_1v8 = 1.8 * MIC_AAD / ETA_1V8 * DAY
-    fixed = V_LIC * (I_AEM + I_LIC_LEAK + I_MISC + IQ_3V3 + I_LVL) * DAY
+    fixed = V_LIC * (I_AEM + I_LIC_LEAK + I_MISC + IQ_3V3 + I_LVL + I_AEMDIV) * DAY
     e = {
         'sleep (MCU, mic AAD, sensors, radio off)': sleep_3v3 + sleep_1v8,
         'quiescent + LIC leakage + misc': fixed,
@@ -70,7 +71,7 @@ def harvest(wh_m2, area=0.01, eta_pv=0.15, derate=0.80, eta_boost=0.85):
     """J/day into the LIC. eta_boost: AEM10941 DS p.14 Fig.3 (85-90 % at 0.1-1 mA, 1.5-3 V SRC)."""
     return wh_m2 * area * eta_pv * derate * eta_boost * 3600
 
-def usable(c_f, vmax=3.8, vmin=2.5): return 0.5 * c_f * (vmax ** 2 - vmin ** 2)
+def usable(c_f, vmax=3.70, vmin=2.65): return 0.5 * c_f * (vmax ** 2 - vmin ** 2)   # AEM VOVCH / VOVDIS, H-18
 
 if __name__ == '__main__':
     mwh = lambda j: j / 3.6
@@ -86,7 +87,7 @@ if __name__ == '__main__':
     print('== Harvest (10x10 cm poly-Si, 15 % x 0.8 low-light x 0.85 boost)')
     for name, h in (('typical 100 Wh/m2', 100), ('worst 15 Wh/m2', 15)):
         print('   %-18s %6.0f J/day = %5.1f mWh' % (name, harvest(h), mwh(harvest(h))))
-    print('== Storage 3.8 -> 2.5 V')
+    print('== Storage 3.70 -> 2.65 V (H-18)')
     full_day = sum(day(True).values()); thumb_day = sum(day(False).values())
     for name, c in (('250 F nominal', 250), ('200 F (-20 % tol.)', 200), ('125 F (-20 C, -50 %)', 125)):
         print('   %-22s %6.0f J  autonomy %.1f d (full) / %.1f d (thumbs) / %.1f d (idle only)'

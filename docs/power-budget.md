@@ -99,3 +99,12 @@ Model: `docs/calc/energy_model.py` (run `python3 docs/calc/energy_model.py`). St
   - idle 11.5 J/day, **about 42 µA**;
   - full-photo day 137 J (38.1 mWh);
   - autonomy 7.5 days nominal, **3.7 days at −20 °C**, so the 3-day target still holds.
+
+## Revision 2026-12-08 (U16)
+
+- **Storage window** is now 3.70 → 2.65 V (H-18), no longer 3.8 → 2.5 V. The AEM divider adds 77 nA.
+- **Result:**
+  - usable 833 J;
+  - autonomy 6.1 days nominal, **3.0 days at −20 °C** (full photos), 5.1 days at −20 °C with thumbnails only;
+  - idle about 42.5 µA.
+- **E-7 (3 days) is just met in the cold case.** Firmware should drop to thumbnails when storage is low.
