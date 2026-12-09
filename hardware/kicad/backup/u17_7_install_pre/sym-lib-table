@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "hutani")(type "KiCad")(uri "${KIPRJMOD}/library/hutani.kicad_sym")(options "")(descr ""))
+)

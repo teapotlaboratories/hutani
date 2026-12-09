@@ -65,6 +65,7 @@ figcaption{font-size:13px;color:var(--mut);margin-top:5px}
 .box{border:2px dashed var(--leaf);border-radius:6px;padding:14px 16px;margin-top:18px}
 .src{font-size:14px;color:var(--mut)}.src li{margin:.3em 0;overflow-wrap:anywhere}
 code{overflow-wrap:anywhere;font-size:.92em}
+pre.code{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace;margin:12px 0}
 html{scroll-padding-top:68px}
 .tabs{position:sticky;top:0;z-index:5;background:var(--for);border-bottom:1px solid #2c5e49}
 .tabs .in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}
@@ -87,40 +88,40 @@ html{scroll-padding-top:68px}
 </head>
 <body>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs">
-<a href="#summary">Summary</a><a href="#check">Checks</a><a href="#s1">1 Root</a><a href="#s2">2 Harvester</a><a href="#s3">3 Power</a><a href="#s4">4 MCU</a><a href="#s5">5 Expander</a><a href="#s6">6 HaLow</a><a href="#s7">7 Mic</a><a href="#s8">8 RTC</a><a href="#s9">9 Sensors</a><a href="#s10">10 Camera</a><a class="ap" href="#review">U17.6 review</a><a href="#layout">Before layout</a><a class="ap" href="#approve">Approval</a>
+<a href="#summary">Summary</a><a href="#check">Checks</a><a href="#s1">1 Root</a><a href="#s2">2 Harvester</a><a href="#s3">3 Power</a><a href="#s4">4 MCU</a><a href="#s5">5 Expander</a><a href="#s6">6 HaLow</a><a href="#s7">7 Mic</a><a href="#s8">8 RTC</a><a href="#s9">9 Sensors</a><a href="#s10">10 Camera</a><a href="#review">U17.6 review</a><a class="ap" href="#fp">U17.7 footprints</a><a href="#layout">Before layout</a><a class="ap" href="#approve">Approval</a>
 </div></nav>
 <section class="band top" id="summary"><div class="wrap grid">
 <div>
-<p class="meta">Hutani leaf node · U17 · version 10, 2026-12-09 · sheets 1-10 installed (d7a30c4, pushed) · U17.6 review fixes for approval</p>
-<h1>The full review found no wiring errors; its fixes are built and ready to install</h1>
+<p class="meta">Hutani leaf node · U17 · version 11, 2026-12-09 · sheets 1-10 installed; U17.6 review fixes in 1b17acf (local) · U17.7 footprints for approval</p>
+<h1>The last three footprints are drawn from the vendor drawings, and the HaLow driver confirms R612</h1>
 <ul>
-<li><b>Review:</b> five independent checks covered power paths, sleep current, MCU pins and buses, and part facts on every sheet. None found a wiring or pinout error. Every finding that held up against the datasheets is fixed or decided; six were rejected.</li>
-<li><b>Your five answers are in:</b> panel spec and protection at J201 (H-29); VOVCH stays 3.70 V (H-30); STATUS[1] stays with a firmware backup (H-31); a TPS22917 switch on the HaLow module (H-32); the mic shifters stay, measured on board 1 (H-33).</li>
-<li><b>Datasheet fixes (H-34):</b> VLIC_SENSE divider, an 0805 link in the LIC path, 100k enable pull-downs, 3.3k I2C pull-ups, 16 V AEM capacitors, an SCK pull-down, C0G on the RTC. Checks: 174 parts, 142/142 nets, 0 ERC errors, 0 clearance hits; the netlist diff shows only these changes.</li>
-<li><b>Ask:</b> reply "approve U17.6". I back up, install sheets 1-10, re-run the checks and make one local commit. Nothing is pushed.</li>
+<li><b>Footprints:</b> U701 T5848 mic, J901 BMV080 connector and D202 TVS now have land patterns taken from TDK, KYOCERA and TI drawings. Every pad dimension is checked against the drawing; the ERC footprint warnings are gone (0 errors, 0 warnings).</li>
+<li><b>BMV080 pin order:</b> J901's pads carry the sensor's own pin numbers. The flex goes in contact side down, so Bosch's top view (Fig. 11) turns 180&deg;: sensor pin 1 sits at the right end of the front row.</li>
+<li><b>R612 is right:</b> Morse Micro's ESP32 driver runs the HaLow SPI bus in mode 0, so the clock idles low and the 100k pull-down matches it. No schematic change.</li>
+<li><b>Ask:</b> reply "approve U17.7". I back up, install, re-run the checks and make one local commit. Nothing is pushed.</li>
 </ul>
 </div>
 <div>
 <div class="map" aria-label="Board map: sheets by column">
 <div class="col"><p class="ch">Energy</p>
-<a class="t" href="#s2"><b>2 Harvester</b>AEM10941, LIC<br><span>28 parts · D201/D202, values</span></a>
-<a class="t" href="#s3"><b>3 Power</b>3.3 V, 5 V, 3 switches<br><span>34 parts · U305 HaLow switch</span></a>
+<a class="t" href="#s2"><b>2 Harvester</b>AEM10941, LIC<br><span>28 parts · D202 land pattern</span></a>
+<a class="t" href="#s3"><b>3 Power</b>3.3 V, 5 V, 3 switches<br><span>34 parts · unchanged</span></a>
 </div>
 <div class="col"><p class="ch">Control</p>
 <a class="t" href="#s4"><b>4 MCU</b>ESP32-S3 module<br><span>20 parts · unchanged</span></a>
-<a class="t" href="#s5"><b>5 Expander</b>TCA9534<br><span>9 parts · P3 = HL_EN</span></a>
-<a class="t" href="#s8"><b>8 RTC</b>AB1805 + crystal<br><span>6 parts · C802 C0G</span></a>
+<a class="t" href="#s5"><b>5 Expander</b>TCA9534<br><span>9 parts · unchanged</span></a>
+<a class="t" href="#s8"><b>8 RTC</b>AB1805 + crystal<br><span>6 parts · unchanged</span></a>
 </div>
 <div class="col c3"><p class="ch">Senses and radio</p>
-<a class="t" href="#s6"><b>6 HaLow</b>HT-HC01 V2, antenna<br><span>30 parts · R612, switched rail</span></a>
-<a class="t" href="#s7"><b>7 Microphone</b>T5848, 5 shifters<br><span>17 parts · 100k pull-downs</span></a>
-<a class="t" href="#s9"><b>9 Sensors</b>BME690, BMV080<br><span>8 parts · unchanged</span></a>
+<a class="t" href="#s6"><b>6 HaLow</b>HT-HC01 V2, antenna<br><span>30 parts · R612 confirmed</span></a>
+<a class="t" href="#s7"><b>7 Microphone</b>T5848, 5 shifters<br><span>17 parts · T5848 footprint</span></a>
+<a class="t" href="#s9"><b>9 Sensors</b>BME690, BMV080<br><span>8 parts · J901 footprint</span></a>
 <a class="t" href="#s10"><b>10 Camera</b>OV2640 FPC, 2 LDOs<br><span>22 parts · unchanged</span></a>
 </div>
 </div>
 <div class="figs">
 <div><b>142 / 142</b><span>nets as intended</span></div>
-<div><b>0</b><span>ERC errors</span></div>
+<div><b>0</b><span>ERC errors or warnings</span></div>
 <div><b>0</b><span>clearance hits</span></div>
 </div>
 </div>
@@ -132,8 +133,8 @@ html{scroll-padding-top:68px}
 <thead><tr><th>Sheet</th><th class="r">Parts</th><th>Nets, shorts, clearance</th><th>ERC</th></tr></thead>
 <tbody id="checks"></tbody>
 </table></div>
-<p class="src">kicad-cli 10.0.8 runs ERC and exports the netlist; <code>clear.py</code> checks clearance on the SVG plot, now with pin numbers, multi-unit references and every note line included. Wire lint (wires through a symbol body or across a frame border): 0. The 2 warnings are the T5848 and BMV080 ZIF footprints, still to draw. Netlist comparison (<code>netcmp.py</code>) in two steps:</p>
-<ul class="src"><li><b>Against the installed project (d7a30c4):</b> 140 → 142 nets, 167 → 174 parts. New nets HL_EN (U501 P3, U305 ON, R311) and VCC3V3_HL (U305 out, TP305, the module's VBAT and VDD_IO, C601-C604, R602-R606); D201/D202 on VSRC; R612 on the SPI clock; R503 removed. Every other difference is a value or an LCSC code listed in the review block. Nothing else changed.</li></ul>
+<p class="src">kicad-cli 10.0.8 runs ERC and exports the netlist; <code>clear.py</code> checks clearance on the SVG plot, now with pin numbers, multi-unit references and every note line included. Wire lint (wires through a symbol body or across a frame border): 0. ERC now shows no warnings: the T5848 and BMV080 ZIF footprints exist. Netlist comparison (<code>netcmp.py</code>):</p>
+<ul class="src"><li><b>Against the installed project (1b17acf):</b> 142 nets and 174 parts on both sides; the only difference is D202&rsquo;s footprint. Every pin of every part has a pad of the same number.</li><li><b>U17.6, installed in 1b17acf, against d7a30c4:</b> 140 → 142 nets, 167 → 174 parts. New nets HL_EN (U501 P3, U305 ON, R311) and VCC3V3_HL (U305 out, TP305, the module's VBAT and VDD_IO, C601-C604, R602-R606); D201/D202 on VSRC; R612 on the SPI clock; R503 removed. Every other difference is a value or an LCSC code listed in the review block. Nothing else changed.</li></ul>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap" id="sheets"></div></section>
@@ -174,7 +175,7 @@ html{scroll-padding-top:68px}
 <li><b>Scope:</b> five independent checks of the installed sheets. Each got the plots, the netlist, the part and net tables, and only its own scope: power paths; sleep current and back-powering; MCU pins, buses and RF feed; part facts on sheets 2, 3, 6 and 10; part facts on sheets 4, 5, 7, 8 and 9.</li>
 <li><b>Result:</b> no wiring or pinout error. I checked every finding against its datasheet page before acting; the table lists what held up.</li>
 <li><b>Changed:</b> 8 parts added (D201, D202, U305, C311, C312, R311, TP305, R612) and 1 removed (R503); 18 values corrected and 4 datasheet links fixed. Red outlines mark the installed drawing and green the new one.</li>
-<li><b>Ask:</b> reply "approve U17.6".</li>
+<li><b>Installed</b> in 1b17acf after your yes, with one catch at install: a power symbol off the 1.27 mm grid on sheet 3, fixed and re-checked.</li>
 </ul>
 <div class="tablewrap"><table>
 <thead><tr><th>Finding</th><th>Source</th><th>Now</th></tr></thead>
@@ -234,8 +235,73 @@ html{scroll-padding-top:68px}
 </tbody></table></div>
 <p class="src">Autonomy with no sun is unchanged: 6.0 days nominal and 3.0 days at -20 &deg;C with full photos (<code>docs/power-budget.md</code>). Firmware rules the schematic now relies on are collected in <code>docs/firmware-rules.md</code>: TCA9534 init order on every boot, the AB1805 pulsed alarm, S3 pulls off on the mic pins, camera and HaLow lines low or high-Z before their rail goes off, the FEM on while listening, mic re-arm after a power cycle, and the VLIC thresholds.</p>
 <ul class="src">
-<li><b>Open:</b> R612 assumes the HaLow SPI clock idles low (mode 0); Heltec's SDIO reference pulls SDIO_CLK up instead. If the Morse driver uses an idle-high mode, the pull-down costs about 33 &micro;A only while the radio is on. Check the driver before layout.</li>
+<li><b>Closed in U17.7:</b> R612 assumed the HaLow SPI clock idles low; the Morse driver uses mode 0, so it does.</li>
 <li><b>Board 1:</b> the mic high level at U705/U706; VLIC sag during a cold TX; I2C rise time at 400 kHz; HaLow current off vs in reset; R207 lifted to store and ship the board without a load on the LIC.</li>
+</ul>
+</div>
+
+<div class="sheet" id="fp">
+<h3>U17.7: footprints for U701, J901 and D202, and the HaLow SPI mode</h3>
+<ul>
+<li><b>Source:</b> each footprint is drawn by a script from the vendor drawing, then checked dimension by dimension against it (every check passes). They were placed on a test board: DRC 0 violations.</li>
+<li><b>BMV080 pin order:</b> J901 pads carry the sensor&rsquo;s own pin numbers. The connector contacts the flex from below, so the flex lies contact side down with its tail pointing in. Bosch&rsquo;s top view (Fig. 11, tail down: 01 left &hellip; 13 right) turns 180&deg;. Sensor pin 1 ends up at the right of the front row; odd pins sit on the 7-contact front row and even pins on the rear row.</li>
+<li><b>R612 confirmed:</b> the Morse ESP32 driver uses SPI mode 0 (below), so the clock idles low. The driver sets no level on SCK when the radio is shut down, so R612 is what holds it low.</li>
+<li><b>Ask:</b> reply "approve U17.7".</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>Footprint</th><th>From</th><th>Choices</th></tr></thead>
+<tbody>
+<tr><td>U701 T5848</td><td><code>hutani:TDK_T5848_LGA-8_3.5x2.65mm</code></td><td>TDK DS p.37 Fig. 33/34 (land, stencil), p.39 Fig. 35 (package), p.10 Fig. 3 (pins)</td><td>Pads 1:1 with the package; paste per Fig. 34; sound hole 0.6 mm unplated (TDK: 0.5-1.0 mm), 0.21 mm from the ring copper</td></tr>
+<tr><td>J901 KYOCERA 6844, 13 pos</td><td><code>hutani:KYOCERA_AVX_046844713002846</code></td><td>KYOCERA drawing BJS6844006 sheet 1, mounting layout; Bosch BMV080 DS p.16-17</td><td>7 front pads 0.3 &times; 0.8, 6 rear 0.3 &times; 0.6, 0.6 pitch; anchors 0.4 &times; 0.95; KYOCERA&rsquo;s own 3D model</td></tr>
+<tr><td>D202 TPD1E10B06</td><td><code>hutani:TI_X1SON-2_DPY_1.0x0.6mm</code></td><td>TI DS p.17 (land 4215270/B), p.16 (package)</td><td>0.60 &times; 0.50 pads on 1.00 mm, as TI shows. KiCad&rsquo;s DPY part uses smaller pads from another TI document, so not used</td></tr>
+</tbody></table></div>
+
+<h3>U701 T5848: TDK land pattern and the footprint</h3>
+<div class="ba"><figure><img src="img/u177/ref_t5848_land.png" alt="TDK T5848 datasheet p.37 Figure 33: recommended land pattern" loading="lazy"><figcaption>TDK p.37 Fig. 33: land pattern (bottom view)</figcaption></figure><figure><img src="img/u177/fp_t5848.png" alt="KiCad footprint for U701 T5848 with pad numbers and nets" loading="lazy"><figcaption>Footprint, top view: Fig. 3 turned so pin 1 is top-left; nets from the schematic</figcaption></figure></div>
+<div class="refs">
+<figure><img src="img/u177/ref_t5848_bottom.png" alt="TDK T5848 p.39 Figure 35: package bottom view with pad dimensions" loading="lazy"><figcaption>TDK p.39 Fig. 35: package, bottom view</figcaption></figure>
+<figure><img src="img/u177/ref_t5848_top.png" alt="TDK T5848 p.10 Figure 3: pin configuration, top view" loading="lazy"><figcaption>TDK p.10 Fig. 3: pins, top view</figcaption></figure>
+</div>
+
+<h3>J901 BMV080 connector: KYOCERA layout, Bosch pin map and the footprint</h3>
+<div class="ba"><figure><img src="img/u177/ref_kyocera_mount.png" alt="KYOCERA 6844 drawing sheet 1: mounting layout with pad dimensions" loading="lazy"><figcaption>KYOCERA BJS6844006 sheet 1: mounting layout (A = 3.6 for 13 positions)</figcaption></figure><figure><img src="img/u177/fp_kyocera.png" alt="KiCad footprint for J901 with BMV080 pin numbers and nets" loading="lazy"><figcaption>Footprint: pad numbers are BMV080 pins; the FPC enters from the bottom</figcaption></figure></div>
+<div class="refs">
+<figure><img src="img/ref_bmv080_fig11.png" alt="Bosch BMV080 p.17 Figure 11: sensor and connector pin numbering" loading="lazy"><figcaption>Bosch p.17 Fig. 11: sensor numbering (top view: 01 left, 13 right)</figcaption></figure>
+<figure><img src="img/u177/ref_kyocera_side.png" alt="KYOCERA 6844 drawing: section and side view, actuator on the anchor-plate side" loading="lazy"><figcaption>KYOCERA side view: the actuator (FPC side) is on the anchor-plate side</figcaption></figure>
+<figure><img src="img/u177/r3d_j901_side.png" alt="KiCad 3D side view of J901 with the KYOCERA model: actuator over the front pads" loading="lazy"><figcaption>KiCad 3D, side: the vendor model agrees (actuator left, over the front pads)</figcaption></figure>
+</div>
+
+<h3>D202 TPD1E10B06: TI land pattern and the footprint</h3>
+<div class="ba"><figure><img src="img/u177/ref_dpy_land.png" alt="TI TPD1E10B06 p.17: DPY example board layout and stencil" loading="lazy"><figcaption>TI p.17: DPY land and stencil</figcaption></figure><figure><img src="img/u177/fp_dpy.png" alt="KiCad footprint for D202, two 0.6 by 0.5 mm pads" loading="lazy"><figcaption>Footprint: pin 1 on VSRC, pin 2 on GND (p.3)</figcaption></figure></div>
+
+<h3>HaLow SPI mode, from the driver source</h3>
+<pre class="code">// mm-iot-esp32 2.10.4, framework/mm_shims/mmhal_wlan.c
+ 88        .clock_speed_hz = SPI_MASTER_FREQ_40M,
+ 89        .mode = 0,
+ 90        .spics_io_num = -1,</pre>
+<p class="src">Mode 0: clock polarity 0, so SCK rests low between transfers. Chip select is a plain GPIO (lines 172 and 177). At shutdown <code>mmhal_wlan_deinit</code> drives RESET_N low and frees the bus without setting SCK. Source: github.com/MorseMicro/mm-iot-esp32, tag 2.10.4.</p>
+
+<h3>3D: the three parts on a test board</h3>
+<div class="refs">
+<figure><img src="img/u177/r3d_iso.png" alt="KiCad 3D render: T5848, KYOCERA connector and D202 on a test board" loading="lazy"><figcaption>U701, J901 and D202 (D202 uses an 0402 body as a stand-in; KiCad ships no DPY model)</figcaption></figure>
+<figure><img src="img/u177/r3d_top.png" alt="KiCad 3D render from the top" loading="lazy"><figcaption>Top</figcaption></figure>
+<figure><img src="img/u177/r3d_bottom.png" alt="KiCad 3D render from the bottom: the T5848 sound hole goes through the board" loading="lazy"><figcaption>Bottom: the mic&rsquo;s sound hole goes through the board</figcaption></figure>
+</div>
+
+<h3>Checks</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Every pad dimension against the vendor drawing (<code>checkdims.py</code>, 33 values)</td><td class="ok">all match</td></tr>
+<tr><td>DRC on a test board with the three footprints</td><td class="ok">0 violations</td></tr>
+<tr><td>ERC on the whole project</td><td class="ok">0 errors, 0 warnings (was 2 footprint warnings)</td></tr>
+<tr><td>Nets as intended; every pin of the 174 parts has a pad</td><td class="ok">142 / 142; no missing pad</td></tr>
+<tr><td>Netlist vs installed 1b17acf</td><td class="ok">only D202&rsquo;s footprint differs</td></tr>
+<tr><td>Text clearance and wire lint, all sheets</td><td class="ok">0 / 0</td></tr>
+</tbody></table></div>
+<ul class="src">
+<li class="open"><b>Check on board 1:</b> continuity from each BMV080 flex pin to its J901 pad before fitting the sensor; the mic sound hole is clear of solder; the BMV080 flex goes in with its contacts facing down.</li>
+<li><b>For layout:</b> keep the area under the T5848 sound hole clear on the bottom side and in the enclosure; J901 needs room in front for the flex.</li>
 </ul>
 </div>
 
@@ -244,10 +310,6 @@ html{scroll-padding-top:68px}
 <thead><tr><th>Item</th><th>Why</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td>OV2640 module meter check</td><td>Confirm the pin-1 end, the contact side and any regulators on the flex before ordering</td><td>H-22; <code>JUSHUO_AFC07-S24ECC-00</code> p.1 (top contact)</td></tr>
-<tr><td>T5848 footprint</td><td>LGA-8 with a sound hole; no KiCad stock part</td><td><code>TDK_T5848</code> p.37, p.39</td></tr>
-<tr><td>BMV080 ZIF footprint</td><td>The connector's pin order may differ from the sensor's</td><td><code>Bosch_BMV080</code> p.16-17</td></tr>
-<tr><td>D202 land pattern</td><td>TPD1E10B06 is X1SON-2 (0.6 &times; 1.0 mm) on a generic 0402 pattern for now</td><td><code>TI_TPD1E10B06</code> (DPY package)</td></tr>
-<tr><td>HaLow SPI mode</td><td>Confirm SCK idles low, which R612 assumes</td><td>Morse SPI driver</td></tr>
 <tr><td>Solar panel</td><td>Choose one with about 6 cells and &le; 5.0 V open-circuit at -20 &deg;C</td><td>H-29; AEM DS p.10 T6</td></tr>
 <tr><td>L301, L302 pads</td><td>On a generic 1008 land pattern for now</td><td><code>Murata_DFE252012F</code> p.1</td></tr>
 <tr><td>TPS63900 pads</td><td>Compare with TI's DSK0010A land pattern</td><td><code>TI_TPS63900</code> p.38</td></tr>
@@ -255,9 +317,9 @@ html{scroll-padding-top:68px}
 
 <div class="box" id="approve">
 <h3 style="margin-top:0">Approval</h3>
-<p><b>Now:</b> reply "approve U17.6". I back up <code>hardware/kicad/</code> to <code>backup/u17_6_install_pre/</code>, install all ten sheets together (the generator gives every sheet a new ID on each build), re-run ERC, the net check, the clearance check and the netlist diff, and make one local commit with the docs (H-29 to H-34, firmware rules, power budget). Nothing is pushed.</p>
+<p><b>Now:</b> reply "approve U17.7". I back up <code>hardware/kicad/</code> to <code>backup/u17_7_install_pre/</code>, install the three footprints, the KYOCERA 3D model and all ten sheets, file the KYOCERA drawing in <code>hardware/datasheets/</code>, re-run ERC, the net check, the clearance check and the netlist diff, and make one local commit. Nothing is pushed.</p>
 <ul>
-<li><b>Next after that:</b> the T5848 and BMV080 connector footprints, the D202 land pattern, and the HaLow SPI mode check, then layout.</li>
+<li><b>Next after that:</b> the remaining pad checks before layout (L301/L302, TPS63900), the OV2640 module meter check and the solar panel choice.</li>
 </ul>
 </div>
 <p class="src">The sheets come from a Python generator in <code>scratch/u17-schematic/gen/</code>. Details and every citation are in <code>docs/worklog/2026-12-08-u17-schematic.md</code> and <code>2026-12-09-u17-schematic.md</code>; earlier versions of this page are in <code>docs/reports/u17-schematic/archive/</code>.</p>
@@ -305,7 +367,7 @@ const S=[
      'Pull-ups are 100k (Heltec allows 10k-100k, p.9), so a line held low costs 33 µA instead of 330 µA. The antenna filter is copied from LinkNode, which uses the same 902-928 MHz band.',
      'New: the module, its decoupling and the pull-ups run from VCC3V3_HL (U305, sheet 3). R612 100k holds SCK low so it never floats (Heltec p.18 §4.3.4).'],
   refs:[['ref_htc01_notes.png','Heltec p.9: pull-up and pull-down notes'],['u176/ref_heltec_434.png','Heltec p.18 §4.3.4: unused IO must not float']]},
- {n:7,id:'mic',t:'Microphone: T5848 always on at 1.8 V, five one-way shifters',p:17,erc:'1 footprint (expected)',
+ {n:7,id:'mic',t:'Microphone: T5848 always on at 1.8 V, five one-way shifters',p:17,erc:'clean',
   b:['Diagrams: acoustic wake flow; sleep current.',
      'T5848 runs from VCC1V8 (H-11), with the parts TDK lists on p.10.',
      'Five SN74LV1T34: WS, SCK and THSEL go down to 1.8 V, SD and WAKE come up to 3.3 V. 100k pull-downs keep the mic inputs low while the S3 sleeps (TDK p.29); 100k, not 1M, because a shifter input may leak 1 µA (TI p.6).',
@@ -316,15 +378,15 @@ const S=[
      'The ABS07 crystal sits beside the RTC. There is no backup cell (H-16). Unused inputs are tied, as Abracon requires (p.14).',
      'The alarm goes to IO2 with a 100k pull-up. Firmware uses the pulsed alarm output (OUT1S) and ignores any wake that has no alarm flag. Address 0x69 (p.38). C802 is now a C0G part with an LCSC code.'],
   refs:[['ref_ab1805_app.png','Abracon AB18X5 p.4: typical application']]},
- {n:9,id:'sensors',t:'Sensors: BME690 always on, BMV080 on its own switched rail',p:8,erc:'1 footprint (expected)',
+ {n:9,id:'sensors',t:'Sensors: BME690 always on, BMV080 on its own switched rail',p:8,erc:'clean',
   b:['Diagrams: I2C isolator with the rail off and on; reading schedule.',
      'BME690 on I2C at 0x76 (p.46-47).',
-     'The BMV080 sits behind a BSS138DW isolator, so the live bus cannot back-power it when its rail is off (H-8, H-20). J901 pad order is still to check (Fig. 11).'],
+     'The BMV080 sits behind a BSS138DW isolator, so the live bus cannot back-power it when its rail is off (H-8, H-20). J901 pads carry the BMV080 pin numbers, mapped through Fig. 11 (U17.7 block).'],
   refs:[['ref_bmv080_fig11.png','Bosch BMV080 p.17: sensor vs connector numbering'],['ref_bss138dw_pins.png','BSS138DW p.1: internal schematic']]},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('checks').innerHTML=S.map(s=>`<tr><td><a href="#s${s.n}">${s.n} ${esc(s.id[0].toUpperCase()+s.id.slice(1))}</a></td><td class="r">${s.p}</td><td class="ok">all clean</td><td>${esc(s.erc)}</td></tr>`).join('')+`<tr><td><a href="#s10">10 Camera</a></td><td class="r">22</td><td class="ok">all clean</td><td>clean</td></tr><tr><td><b>Project</b></td><td class="r"><b>174</b></td><td class="ok">142 / 142 nets, clean</td><td>0 errors, 2 warnings</td></tr>`;
-document.getElementById('sheets').innerHTML='<h2>All ten sheets</h2><p>Installed in b4f62ef, 6a44661 and d7a30c4. These plots are the U17.6 build waiting for approval; the review block below marks what changed. Tap any image to zoom in.</p>'+`<div class="sheet" id="s1"><h3>1. Root sheet: joins the sheets</h3><figure><img src="img/s1_root.png" alt="KiCad root sheet" loading="lazy"><figcaption>Root sheet, KiCad plot (now with the Camera sheet)</figcaption></figure></div>`+S.map(s=>`<div class="sheet" id="s${s.n}"><h3>${s.n}. ${esc(s.t)}</h3><div class="two"><div><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><figure><img src="img/s${s.n}_${s.id}.png" alt="KiCad sheet ${s.n}, ${esc(s.id)}" loading="lazy"><figcaption>Sheet ${s.n}, KiCad plot</figcaption></figure></div>${s.refs.length?`<div class="refs">${s.refs.map(r=>`<figure><img src="img/${r[0]}" alt="${esc(r[1])}" loading="lazy"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
+document.getElementById('checks').innerHTML=S.map(s=>`<tr><td><a href="#s${s.n}">${s.n} ${esc(s.id[0].toUpperCase()+s.id.slice(1))}</a></td><td class="r">${s.p}</td><td class="ok">all clean</td><td>${esc(s.erc)}</td></tr>`).join('')+`<tr><td><a href="#s10">10 Camera</a></td><td class="r">22</td><td class="ok">all clean</td><td>clean</td></tr><tr><td><b>Project</b></td><td class="r"><b>174</b></td><td class="ok">142 / 142 nets, clean</td><td>0 errors, 0 warnings</td></tr>`;
+document.getElementById('sheets').innerHTML='<h2>All ten sheets</h2><p>Installed in b4f62ef, 6a44661, d7a30c4 and 1b17acf. The U17.7 build changes no drawing, only footprints, so these plots stand. Tap any image to zoom in.</p>'+`<div class="sheet" id="s1"><h3>1. Root sheet: joins the sheets</h3><figure><img src="img/s1_root.png" alt="KiCad root sheet" loading="lazy"><figcaption>Root sheet, KiCad plot (now with the Camera sheet)</figcaption></figure></div>`+S.map(s=>`<div class="sheet" id="s${s.n}"><h3>${s.n}. ${esc(s.t)}</h3><div class="two"><div><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><figure><img src="img/s${s.n}_${s.id}.png" alt="KiCad sheet ${s.n}, ${esc(s.id)}" loading="lazy"><figcaption>Sheet ${s.n}, KiCad plot</figcaption></figure></div>${s.refs.length?`<div class="refs">${s.refs.map(r=>`<figure><img src="img/${r[0]}" alt="${esc(r[1])}" loading="lazy"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
 const zv=document.getElementById('zv'),zt=document.getElementById('zt'),zs=document.getElementById('zs'),zi=document.createElement('img');zs.appendChild(zi);
 const scale=k=>{zi.style.width=(k*100)+'%'};
 document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(!im)return;zi.src=im.src;zi.alt=im.alt;zt.textContent=im.alt;scale(1);zv.classList.add('on');zs.scrollTo(0,0);document.getElementById('zc').focus()});
