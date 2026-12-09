@@ -189,7 +189,7 @@ throwaway venv with PyMuPDF in the scratch folder (never under `~`).
 | `hardware/tools/schgen/wires.py` | (no docstring: read the file head) |
 | `hardware/tools/placement/build_R1.py` | (no docstring: read the file head) |
 | `hardware/tools/placement/pcbcrop.sh` | usage: pcbcrop.sh out.png x1 y1 x2 y2 [layers] |
-| `hardware/tools/schematic/clear.py` | T121b text-clearance check from KiCad's own SVG plot (exact glyph strokes). usage: python3 clear.py <svgdir> <projdir> [gap_mm=0.5] [sheet-substring] Subjects: Reference/Value field text (matched to the .kicad_sch fields), local/h |
+| `hardware/tools/schematic/clear.py` | T121b text-clearance check from KiCad's own SVG plot (exact glyph strokes). usage: `PROJ=hutani python3 clear.py <svgdir> <projdir> [gap_mm=0.5] [sheet-substring] [-v]` (PROJ defaults to linknode). Subjects: Reference/Value field text (multi-unit references included), local/hier labels, notes and frame titles (every line), pin numbers. U17.5: pin numbers and multi-unit references added, note-block exemption removed. |
 | `hardware/tools/schematic/declutter.py` | T121b: move Reference/Value fields (as a pair) until every text clears every stroke and text by GAP. usage: python3 declutter.py <projdir> <sheet.kicad_sch> [gap=0.6] [rounds=4] Geometry comes from KiCad's own SVG plot (clear.py); |
 | `hardware/tools/schematic/dump.py` | (no docstring: read the file head) |
 | `hardware/tools/schematic/f3lib.py` | F3 helpers for the T121 redraw scripts (halow, gps, esp32c5, antenna). |

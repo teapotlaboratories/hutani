@@ -768,39 +768,39 @@
   },
   "sheets": [
     [
-      "0d8478fa-ead9-4914-a120-29c97169ff0e",
+      "9b7cd1a4-e9b9-4d1c-bc92-6082d7970cc5",
       "Root"
     ],
     [
-      "f8d1a391-7b65-4ef9-802b-1c6c50c83a92",
+      "65f936a2-d71f-4067-963d-70fa14001872",
       "Harvester"
     ],
     [
-      "3a235a70-c5fd-4d4c-a33d-cea9cb768594",
+      "282139ef-3887-4a9c-9a54-138fde402f8d",
       "Power"
     ],
     [
-      "d308a666-41da-4ede-8f31-7020bfc303ed",
+      "f56dbd23-0d00-4fcd-856f-67f62a210e72",
       "MCU"
     ],
     [
-      "8a24bbea-37fb-439b-a005-5142da1513f7",
+      "1e83d064-5b0e-4f7b-9355-87f4f3df6c77",
       "Expander"
     ],
     [
-      "591bf68b-a222-4151-b09b-e7486b9ab110",
+      "1b75e6fc-453a-4ec9-aaea-9986f3b120e7",
       "HaLow"
     ],
     [
-      "a0fcb511-b43b-44c2-931d-d5fdd8bbde88",
+      "e94ac399-c8a0-451d-a3ca-29b8ec6d1662",
       "Microphone"
     ],
     [
-      "67bddc61-6d0a-4167-a350-e70ba2e8eefd",
+      "1ed2e19a-665e-45ff-b5a2-5347dfae373d",
       "RTC"
     ],
     [
-      "5d955130-2193-4dc5-a588-1d973ee8f970",
+      "8ef60511-8295-41ab-80c2-d371a8ccad84",
       "Sensors"
     ]
   ],

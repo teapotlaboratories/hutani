@@ -59,6 +59,7 @@ TODOs and reviews can refer to it. **Source** says where it came from.
 | H-22 | Camera pinout source: draw the 24-pin OV2640 sheet from a **published reference schematic** for this module type (cited in the sheet notes), then **confirm on a real module with a meter** before ordering: pin-1 end and pin order, and whether AVDD 2.8 V / DVDD 1.3 V regulators are on the flex. Closes the H-9 "To verify" points once measured. | Owner, 2026-12-08 (Q-23) |
 | H-23 | MCU reset: keep the 10k/1 µF RC on CHIP_PU (`Espressif_ESP32-S3_HW_Design_Guidelines_2026-12-04.pdf` p.11) and add an **unfitted footprint for an open-drain voltage supervisor** (about 3.0 V, as the guidelines advise for solar designs, p.11-12) in parallel. Fit a sub-µA part from LCSC stock only if board 1 locks up after brown-outs. | Owner, 2026-12-08 (Q-24) |
 | H-18 | AEM10941 **custom mode** (CFG[2:0] = LLL) for the LIC: **VOVCH 3.70 V, VCHRDY 3.0 V, VOVDIS 2.65 V.** R1 13 MΩ, R2 3.0 MΩ, R3 2.2 MΩ, R4 30 MΩ, 1 % (RT 48.2 MΩ, 77 nA). Gives 3.708 / 3.013 / 2.648 V; 1 % worst case VOVCH ≤ 3.762 V, VOVDIS ≥ 2.616 V. Equations and limits: `ePeas_AEM10941_EVK_UG.pdf` p.6 (the DS v2.4 copy of that section carries AEM30940 headers; identical). LIC limits 3.8 V rated, 2.5 V minimum, never below (`CDA_LIC_3R8_series_2022.pdf` p.1, p.4). VLV 1.8 V; ENHV = L, R5/R6 not fitted, FB_HV floating. Usable energy 833 J nominal, 417 J at −20 °C = 3.0 days of full-photo use (E-7 just met). The AEM's own threshold accuracy is not stated; check on board 1. | Owner, 2026-12-08 (Q-19) |
+| H-28 | **Drawing fixes on sheets 2-9 found by the U17.4r review are made now, as their own commit**, separate from the camera install; netlist must stay identical. The clearance checker is fixed to catch them. | Owner, 2026-12-09 (Q-29) |
 
 ## 5. Regulatory
 
@@ -107,6 +108,7 @@ TODOs and reviews can refer to it. **Source** says where it came from.
 | Q-23 | U17: where do the 24-pin OV2640 pinout and supply arrangement come from? | Published reference schematic, then a meter check on a real module. → H-22 | 2026-12-08 |
 | Q-24 | U17: add a spare supervisor footprint on CHIP_PU? | Yes, unfitted. → H-23 | 2026-12-08 |
 | Q-19 | U16: AEM10941 thresholds for the LIC? | 3.70 / 3.0 / 2.65 V. → H-18 | 2026-12-08 |
+| Q-29 | U17.4r: drawing clashes on approved sheets 2-9: fix now as own commit, with the camera install, or later? | Fix now, own commit. → H-28 | 2026-12-09 |
 
 ## Still open from these answers
 

@@ -1,0 +1,4 @@
+(version 1)
+
+# Hutani board rules. Board-wide limits come from the project file (started from LinkNode Rev 1, PCBWay
+# default process, docs/pcbway.md). Net-specific rules are added when the routing sections need them.

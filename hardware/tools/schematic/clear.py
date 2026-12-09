@@ -1,14 +1,17 @@
 """T121b text-clearance check from KiCad's own SVG plot (exact glyph strokes).
-usage: python3 clear.py <svgdir> <projdir> [gap_mm=0.5] [sheet-substring]
-Subjects: Reference/Value field text (matched to the .kicad_sch fields), local/hier labels, frame notes and titles.
+usage: python3 clear.py <svgdir> <projdir> [gap_mm=0.5] [sheet-substring] [-v]
+Subjects: Reference/Value field text (matched to the .kicad_sch fields, multi-unit "Q1001A" included), local/hier
+labels, notes and frame titles (every line, also against the other lines of its own block), pin numbers.
 Obstacles: every non-text stroke (part bodies, pins, wires, junctions, no-connects, frames), other texts.
-Exempt: a power symbol's value vs its own graphic; a label vs wires and its own shape; pin names/numbers are not subjects.
+Exempt: a power symbol's value vs its own graphic; a label vs wires and its own shape; a pin number vs symbol
+graphics, other pin numbers, pin names and a wire running parallel under it (KiCad's own pin-number offset).
 Reports each subject closer than gap to any obstacle (stroke widths included)."""
 import re, sys, glob, math, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sed import items
-GAP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
-ONLY = sys.argv[4] if len(sys.argv) > 4 else None
+ARGS = [a for a in sys.argv[1:] if not a.startswith('-')]          # flags (-v) never count as positional arguments
+GAP = float(ARGS[2]) if len(ARGS) > 2 else 0.5
+ONLY = ARGS[3] if len(ARGS) > 3 and ARGS[3] else None
 
 def parse_svg(p):
     s = open(p).read()
@@ -107,17 +110,25 @@ def check(svg, sch):
         if t['col'] in ('#006464', '#939390'):
             best = None
             for f in F:
-                if f['s'] != t['s']: continue
+                multi = f['f'] == 'Reference' and t['s'][:-1] == f['s'] and t['s'][-1:].isalpha()   # unit letter
+                if f['s'] != t['s'] and not multi: continue
                 d = box_box(t['bb'], (f['at'][0] - 0.1, f['at'][1] - 0.1, f['at'][0] + 0.1, f['at'][1] + 0.1))
                 if d < 1.6 and (best is None or d < best[0]): best = (d, f)
             if best: t['kind'] = 'pwr' if best[1]['pw'] else 'field'; t['own'] = best[1]; subj.append(t)
         elif t['col'] in ('#0F0F0F', '#725600'): t['kind'] = 'label'; subj.append(t)
         elif t['col'] == '#0000C2': t['kind'] = 'note'; subj.append(t)
+        elif t['col'] == '#A90000': t['kind'] = 'pinnum'; subj.append(t)
     out = []
     for t in subj:
         bb = t['bb']; worst = (99, None)
         for g in geo:
             if t['kind'] == 'label' and g[3] in ('#009600', '#725600', '#0F0F0F', None): continue
+            if t['kind'] == 'pinnum':
+                if g[3] in ('#840000', None) or g[0] == 'box': continue     # its own symbol body, body fill and pin line
+                if g[0] == 'seg' and g[3] == '#009600':
+                    wide = bb[2] - bb[0] >= bb[3] - bb[1] or len(t['s']) == 1
+                    if (wide and abs(g[1][1] - g[2][1]) < 0.01) or (not wide and abs(g[1][0] - g[2][0]) < 0.01):
+                        if seg_box(g[1], g[2], bb) - g[4] / 2 >= 0.3: continue   # wire on the pin line, under the number
             if t['kind'] == 'pwr':
                 sx, sy = t['own']['sym']
                 pts = [g[1], g[2]] if g[0] in ('seg', 'box') else [g[1]]
@@ -128,7 +139,7 @@ def check(svg, sch):
             if d < worst[0]: worst = (d, g)
         for u in texts:
             if u is t: continue
-            if t['kind'] == 'note' and u.get('col') == '#0000C2' and max(bb[3] - bb[1], u['bb'][3] - u['bb'][1]) < 2.2: continue  # lines of one note block; frame titles (3 mm) still count
+            if t['kind'] == 'pinnum' and (u.get('col') == '#A90000' or (u.get('col') == '#006464' and u not in subj)): continue
             d = box_box(bb, u['bb'])
             if d < worst[0]: worst = (d, ('text', u['s']))
         if worst[0] < GAP:
@@ -140,12 +151,12 @@ if __name__ == '__main__':
     sd, pd = sys.argv[1], sys.argv[2]
     name = {}
     import json
-    root = open(pd + '/linknode.kicad_sch').read()
+    root = open(pd + '/' + os.environ.get('PROJ', 'linknode') + '.kicad_sch').read()
     for m in re.finditer(r'\(property "Sheetname" "([^"]+)".*?\(property "Sheetfile" "([^"]+)"', root, re.S): name[m.group(1)] = m.group(2)
     tot = 0
     for svg in sorted(glob.glob(sd + '/*.svg')):
-        base = os.path.basename(svg)[len('linknode'):-4].lstrip('-')
-        sch = pd + '/' + (name[base] if base else 'linknode.kicad_sch')
+        base = os.path.basename(svg)[len(os.environ.get('PROJ', 'linknode')):-4].lstrip('-')
+        sch = pd + '/' + (name[base] if base else os.environ.get('PROJ', 'linknode') + '.kicad_sch')
         if ONLY and ONLY not in sch: continue
         r = check(svg, sch); tot += len(r)
         print('%-28s %3d' % (os.path.basename(sch), len(r)))
