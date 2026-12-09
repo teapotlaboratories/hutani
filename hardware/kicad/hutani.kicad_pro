@@ -630,7 +630,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "VCC1V2_*"
+        "pattern": "VCC1V3_*"
       }
     ]
   },
@@ -768,40 +768,44 @@
   },
   "sheets": [
     [
-      "9b7cd1a4-e9b9-4d1c-bc92-6082d7970cc5",
+      "c77720ca-8eec-4135-a2aa-46b01dc47e9f",
       "Root"
     ],
     [
-      "65f936a2-d71f-4067-963d-70fa14001872",
+      "c0e84eaa-7087-491e-a906-d8bae692028f",
       "Harvester"
     ],
     [
-      "282139ef-3887-4a9c-9a54-138fde402f8d",
+      "c9167897-d030-4926-8c5e-98ebb381c38d",
       "Power"
     ],
     [
-      "f56dbd23-0d00-4fcd-856f-67f62a210e72",
+      "ae5427e2-6a4e-49ba-9969-2b40ef5ca84a",
       "MCU"
     ],
     [
-      "1e83d064-5b0e-4f7b-9355-87f4f3df6c77",
+      "40407daf-db57-4198-89c1-7f97e93048b7",
       "Expander"
     ],
     [
-      "1b75e6fc-453a-4ec9-aaea-9986f3b120e7",
+      "c7303b47-2e1e-4eee-8cfc-6fba3ea89004",
       "HaLow"
     ],
     [
-      "e94ac399-c8a0-451d-a3ca-29b8ec6d1662",
+      "0e1e7163-cfd1-4a73-9c56-cd9c714e1a7c",
       "Microphone"
     ],
     [
-      "1ed2e19a-665e-45ff-b5a2-5347dfae373d",
+      "a8300357-916d-4da7-985a-fbeb1269f9c4",
       "RTC"
     ],
     [
-      "8ef60511-8295-41ab-80c2-d371a8ccad84",
+      "547cfcb8-7c01-4029-baab-6980353de56b",
       "Sensors"
+    ],
+    [
+      "da2f97fd-e88b-42d6-b381-d18ac41b38e8",
+      "Camera"
     ]
   ],
   "text_variables": {},
