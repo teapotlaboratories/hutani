@@ -13,9 +13,11 @@ ETA_1V8 = 0.60               # AEM10941 LVOUT 1.8 V (buck + LDO) at 20 uA (EST, 
 ETA_5V = 0.85                # boost LIC -> 5.0 V VFEM at 0.4 A, on only while sending (EST)
 I_AEM = 0.6e-6               # AEM10941 quiescent, LDOs on (DS p.17; 400/600 nA)
 I_LIC_LEAK = 5e-6            # LIC1335Q3R8257 72 h leakage (CDA DS 2022 p.2)
-I_MISC = 2e-6                # pull-ups, load-switch leakage (EST)
+I_MISC = 0.5e-6              # board and capacitor leakage not listed below (EST); U17.6
+I_DIV = V_LIC / 15.1e6 + V_LIC / 10e6   # VLIC_SENSE R208+R209 10M+5.1M; R303 10M on STATUS[0] (high = BATT); U17.6
+I_SW_OFF = 0.1e-6            # TPS61023 shutdown 0.1 uA (TI_TPS61023 p.1), from storage
 I_AEMDIV = 77e-9             # AEM R1-R4 divider, RT 48.2 MOhm at 3.7 V; H-18
-I_LVL = 4e-6                 # 4x SN74LV1T34 max at 25 C, 1 uA each (TI DS p.6); H-12/H-15
+I_LVL = 5e-6                 # 5x SN74LV1T34 max at 25 C, 1 uA each (TI DS p.6; 10 uA each at 125 C); H-21
 
 def J3(i_a, t_s, v=3.3, eta=ETA_3V3): return v * i_a * t_s / eta
 def J5(i_a, t_s): return 5.0 * i_a * t_s / ETA_5V
@@ -29,7 +31,8 @@ MIC_LPM = 120e-6             # T5838 low-power mode (DS p.6 T3)
 BME_SLEEP = 0.11e-6          # BME690 sleep (DS p.3)
 BME_SCAN_J = 3.3 * 3.1e-3 * 10.8   # one standard gas scan: 3.1 mA, 10.8 s (DS p.3)
 RTC = 0.055e-6               # AB1805 timekeeping, XT mode (AB18X5 user guide p.23); H-16
-HL_HIB = 0.05e-6             # HT-HC01 hibernate, VBAT (DS p.14 T3.2.4.3)
+HL_OFF = 3 * 10e-9           # HaLow rail switched off (H-32): 3x TPS22917 ISD 10 nA typ, 100 nA max (TI_TPS22917 p.6)
+EXP = 0.9e-6                 # TCA9534 standby, outputs low: 0.9 uA typ, 4 uA max (TI_TCA9534 p.7)
 HL_LISTEN = (26e-3, 17e-3)   # (VBAT 3.3 V, VFEM 5 V LNA) 1 MHz listen (DS p.13 T3.2.4.2)
 HL_TX27 = (45e-3, 390e-3)    # MCS0 27 dBm 1 MHz (DS p.12 T3.2.4.1); no table below 23 dBm
 CAM_W = 0.140                # OV2640 UXGA compressed, 15 fps (DS v2.2 p.1)
@@ -51,9 +54,9 @@ def link(nbytes, t_link=T_LINK):
     return radio + J3(S3_80, t_link + t_tx)
 
 def day(full_photos=True, t_link=T_LINK):
-    sleep_3v3 = 3.3 * (S3_DEEP + BME_SLEEP + RTC + HL_HIB) / ETA_3V3_SLEEP * DAY
+    sleep_3v3 = 3.3 * (S3_DEEP + BME_SLEEP + RTC + HL_OFF + EXP + I_LVL) / ETA_3V3_SLEEP * DAY
     sleep_1v8 = 1.8 * MIC_AAD / ETA_1V8 * DAY
-    fixed = V_LIC * (I_AEM + I_LIC_LEAK + I_MISC + IQ_3V3 + I_LVL + I_AEMDIV) * DAY
+    fixed = V_LIC * (I_AEM + I_LIC_LEAK + I_MISC + IQ_3V3 + I_AEMDIV + I_DIV + I_SW_OFF) * DAY
     e = {
         'sleep (MCU, mic AAD, sensors, radio off)': sleep_3v3 + sleep_1v8,
         'quiescent + LIC leakage + misc': fixed,

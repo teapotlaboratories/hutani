@@ -87,40 +87,39 @@ html{scroll-padding-top:68px}
 </head>
 <body>
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs">
-<a href="#summary">Summary</a><a href="#check">Checks</a><a href="#s1">1 Root</a><a href="#s2">2 Harvester</a><a href="#s3">3 Power</a><a href="#s4">4 MCU</a><a href="#s5">5 Expander</a><a href="#s6">6 HaLow</a><a href="#s7">7 Mic</a><a href="#s8">8 RTC</a><a href="#s9">9 Sensors</a><a class="ap" href="#fixes">Review fixes</a><a class="ap" href="#s10">10 Camera</a><a href="#layout">Before layout</a><a class="ap" href="#approve">Approval</a>
+<a href="#summary">Summary</a><a href="#check">Checks</a><a href="#s1">1 Root</a><a href="#s2">2 Harvester</a><a href="#s3">3 Power</a><a href="#s4">4 MCU</a><a href="#s5">5 Expander</a><a href="#s6">6 HaLow</a><a href="#s7">7 Mic</a><a href="#s8">8 RTC</a><a href="#s9">9 Sensors</a><a href="#s10">10 Camera</a><a class="ap" href="#review">U17.6 review</a><a href="#layout">Before layout</a><a class="ap" href="#approve">Approval</a>
 </div></nav>
 <section class="band top" id="summary"><div class="wrap grid">
 <div>
-<p class="meta">Hutani leaf node · U17 · version 9, 2026-12-09 · sheets 2-9 installed (b4f62ef) · review fixes and sheet 10 for approval</p>
-<h1>The review's fixes are in; approve them and the camera sheet, as two commits</h1>
+<p class="meta">Hutani leaf node · U17 · version 10, 2026-12-09 · sheets 1-10 installed (d7a30c4, pushed) · U17.6 review fixes for approval</p>
+<h1>The full review found no wiring errors; its fixes are built and ready to install</h1>
 <ul>
-<li><b>Review:</b> it found no wiring errors, but it found three design gaps and some text clashes. Your four answers are applied:
-<ul><li>I2C_SDA moves to IO39 and CAM_D4 to IO16 (H-25).</li><li>A 2.2 Ω R/C filter feeds AVDD (H-26).</li><li>XCLK gets 33 Ω and PCLK a 0R (H-27).</li><li>Sheets 2-9 are fixed now (H-28).</li></ul></li>
-<li><b>Sheets 2-9 (drawing only):</b> the drawing is tidied and no net changes. The netlist is identical to the installed one, and the fixed clearance checker now catches these clashes.</li>
-<li><b>Sheet 10:</b> 22 camera parts. Also new: C1007 100 nF on DVDD, 2.2 µF regulator inputs, and 100k pull-downs on CAM_EN and PM_EN. Checks: 167 parts, 140/140 nets, 0 ERC errors, 0 clearance hits.</li>
-<li><b>Ask:</b> reply "approve U17.5 and U17.4". I install each with a backup and make two local commits, drawing first, then the camera. Nothing is pushed.</li>
+<li><b>Review:</b> five independent checks covered power paths, sleep current, MCU pins and buses, and part facts on every sheet. None found a wiring or pinout error. Every finding that held up against the datasheets is fixed or decided; six were rejected.</li>
+<li><b>Your five answers are in:</b> panel spec and protection at J201 (H-29); VOVCH stays 3.70 V (H-30); STATUS[1] stays with a firmware backup (H-31); a TPS22917 switch on the HaLow module (H-32); the mic shifters stay, measured on board 1 (H-33).</li>
+<li><b>Datasheet fixes (H-34):</b> VLIC_SENSE divider, an 0805 link in the LIC path, 100k enable pull-downs, 3.3k I2C pull-ups, 16 V AEM capacitors, an SCK pull-down, C0G on the RTC. Checks: 174 parts, 142/142 nets, 0 ERC errors, 0 clearance hits; the netlist diff shows only these changes.</li>
+<li><b>Ask:</b> reply "approve U17.6". I back up, install sheets 1-10, re-run the checks and make one local commit. Nothing is pushed.</li>
 </ul>
 </div>
 <div>
 <div class="map" aria-label="Board map: sheets by column">
 <div class="col"><p class="ch">Energy</p>
-<a class="t" href="#s2"><b>2 Harvester</b>AEM10941, LIC<br><span>26 parts · drawing fix</span></a>
-<a class="t" href="#s3"><b>3 Power</b>3.3 V, 5 V, 2 switches<br><span>29 parts · fix + R309/R310</span></a>
+<a class="t" href="#s2"><b>2 Harvester</b>AEM10941, LIC<br><span>28 parts · D201/D202, values</span></a>
+<a class="t" href="#s3"><b>3 Power</b>3.3 V, 5 V, 3 switches<br><span>34 parts · U305 HaLow switch</span></a>
 </div>
 <div class="col"><p class="ch">Control</p>
-<a class="t" href="#s4"><b>4 MCU</b>ESP32-S3 module<br><span>20 parts · fix + pin swap</span></a>
-<a class="t" href="#s5"><b>5 Expander</b>TCA9534<br><span>10 parts · drawing fix</span></a>
-<a class="t" href="#s8"><b>8 RTC</b>AB1805 + crystal<br><span>6 parts · drawing fix</span></a>
+<a class="t" href="#s4"><b>4 MCU</b>ESP32-S3 module<br><span>20 parts · unchanged</span></a>
+<a class="t" href="#s5"><b>5 Expander</b>TCA9534<br><span>9 parts · P3 = HL_EN</span></a>
+<a class="t" href="#s8"><b>8 RTC</b>AB1805 + crystal<br><span>6 parts · C802 C0G</span></a>
 </div>
 <div class="col c3"><p class="ch">Senses and radio</p>
-<a class="t" href="#s6"><b>6 HaLow</b>HT-HC01 V2, antenna<br><span>29 parts · drawing fix</span></a>
-<a class="t" href="#s7"><b>7 Microphone</b>T5848, 5 shifters<br><span>17 parts · drawing fix</span></a>
-<a class="t" href="#s9"><b>9 Sensors</b>BME690, BMV080<br><span>8 parts · drawing fix</span></a>
-<a class="t w" href="#s10"><b>10 Camera</b>OV2640 FPC, 2 LDOs<br><span>22 parts · for approval</span></a>
+<a class="t" href="#s6"><b>6 HaLow</b>HT-HC01 V2, antenna<br><span>30 parts · R612, switched rail</span></a>
+<a class="t" href="#s7"><b>7 Microphone</b>T5848, 5 shifters<br><span>17 parts · 100k pull-downs</span></a>
+<a class="t" href="#s9"><b>9 Sensors</b>BME690, BMV080<br><span>8 parts · unchanged</span></a>
+<a class="t" href="#s10"><b>10 Camera</b>OV2640 FPC, 2 LDOs<br><span>22 parts · unchanged</span></a>
 </div>
 </div>
 <div class="figs">
-<div><b>140 / 140</b><span>nets as intended</span></div>
+<div><b>142 / 142</b><span>nets as intended</span></div>
 <div><b>0</b><span>ERC errors</span></div>
 <div><b>0</b><span>clearance hits</span></div>
 </div>
@@ -134,55 +133,12 @@ html{scroll-padding-top:68px}
 <tbody id="checks"></tbody>
 </table></div>
 <p class="src">kicad-cli 10.0.8 runs ERC and exports the netlist; <code>clear.py</code> checks clearance on the SVG plot, now with pin numbers, multi-unit references and every note line included. Wire lint (wires through a symbol body or across a frame border): 0. The 2 warnings are the T5848 and BMV080 ZIF footprints, still to draw. Netlist comparison (<code>netcmp.py</code>) in two steps:</p>
-<ul class="src"><li><b>Drawing fixes alone</b> (sheets 2-9, built without the camera): 126 nets and 143 parts, MATCH with the installed project. ERC unchanged.</li>
-<li><b>Camera on top:</b> 140 nets, 167 parts. The differences are the 10xx parts and camera nets, R309/R310 on CAM_EN/PM_EN, and U401 pins 9 and 32 trading CAM_D4 and I2C_SDA. Nothing else changed.</li></ul>
+<ul class="src"><li><b>Against the installed project (d7a30c4):</b> 140 → 142 nets, 167 → 174 parts. New nets HL_EN (U501 P3, U305 ON, R311) and VCC3V3_HL (U305 out, TP305, the module's VBAT and VDD_IO, C601-C604, R602-R606); D201/D202 on VSRC; R612 on the SPI clock; R503 removed. Every other difference is a value or an LCSC code listed in the review block. Nothing else changed.</li></ul>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap" id="sheets"></div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-<div class="sheet" id="fixes">
-<h3>Review fixes: what the three checks found and what changed (U17.4r, U17.5)</h3>
-<p>Three independent checks covered three areas: electrical facts against the datasheets; connectivity and power states; drawing and clearance. They found no wiring error. Each finding below was checked against its source, with your answer where you chose. Red outlines mark the old drawing and green the new.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>Finding</th><th>Source</th><th>Now</th></tr></thead>
-<tbody>
-<tr><td>IO39 (CAM_D4) has a weak pull-up after reset, which feeds the unpowered camera</td><td>S3 DS p.17 T2-1, p.18 note 7</td><td class="ok">Swapped with I2C_SDA (H-25)</td></tr>
-<tr><td>AVDD and DOVDD on one net; the AN separates them with an R/C</td><td>OV2640 AN p.5</td><td class="ok">R1007 2.2 &Omega; + C1003 4.7 &micro;F (H-26)</td></tr>
-<tr><td>XCLK and PCLK should each have their own R/C, so the timing can be adjusted later</td><td>OV2640 AN p.14 &sect;5.3</td><td class="ok">R1008 33 &Omega;, R1009 0R (H-27)</td></tr>
-<tr><td>CAM_EN and PM_EN are held low only by the switch's 750k pull-down, while the expander can leak 1 &micro;A</td><td>TPS22917 p.5-6; TCA9534 p.6</td><td class="ok">R309, R310 100k</td></tr>
-<tr><td>No 100 nF on DVDD; the 1 &micro;F 0402 inputs lose capacitance under DC bias</td><td>TLV758P p.21</td><td class="ok">C1007 100 nF; C1001/C1002 2.2 &micro;F</td></tr>
-<tr><td>Start-up note counted from the rails, not from CAM_EN; the 3.8 V mark was not called an absolute maximum</td><td>AN p.10; TPS22917 p.7</td><td class="ok">Notes corrected</td></tr>
-<tr><td>TLV758P can overshoot when it leaves dropout on a slow input ramp</td><td>TLV758P p.17 &sect;7.1.4</td><td class="open">Check on board 1 (on the sheet)</td></tr>
-<tr><td>Drawing: FET reference text on the circle, pin numbers under the NC crosses, J601 mirrored, note lines closer than 0.6 mm, wires across frame borders</td><td>300 dpi plots; the reviewer's own checker</td><td class="ok">Fixed on all sheets (H-28)</td></tr>
-<tr><td>clear.py missed those clashes</td><td><code>tools/sch/clear.py</code></td><td class="ok">Fixed; it now flags all of them on the old build</td></tr>
-</tbody></table></div>
-<h3>Pin swap (sheet 4)</h3>
-<div class="ba"><figure><img src="img/fix/swap_before.png" alt="U401 pins 9 and 32, before" loading="lazy"><figcaption>Before: IO16 = I2C_SDA, IO39 = CAM_D4</figcaption></figure><figure><img src="img/fix/swap_after.png" alt="U401 pins 9 and 32, after" loading="lazy"><figcaption>After: IO16 = CAM_D4, IO39 = I2C_SDA</figcaption></figure></div>
-<h3>Camera supplies and clocks (sheet 10)</h3>
-<div class="ba"><figure><img src="img/fix/supplies_before.png" alt="Camera supplies, before" loading="lazy"><figcaption>Before: AVDD on the 2.8 V rail; 1 &micro;F inputs; one cap on DVDD</figcaption></figure><figure><img src="img/fix/supplies_after.png" alt="Camera supplies, after" loading="lazy"><figcaption>After: R1007 + C1003 make the AVDD filter; 2.2 &micro;F inputs; C1007 added</figcaption></figure></div>
-<div class="ba"><figure><img src="img/fix/clocks_before.png" alt="Clock lines, before" loading="lazy"><figcaption>Before: XCLK and PCLK straight to J1001</figcaption></figure><figure><img src="img/fix/clocks_after.png" alt="Clock lines, after" loading="lazy"><figcaption>After: R1008 33 &Omega; and R1009 0R in series</figcaption></figure></div>
-<h3>Enable pull-downs (sheet 3)</h3>
-<div class="ba"><figure><img src="img/fix/pulldown_before.png" alt="U303 ON pin, before" loading="lazy"><figcaption>Before: ON held only by the 750k switch pull-down</figcaption></figure><figure><img src="img/fix/pulldown_after.png" alt="U303 ON pin, after" loading="lazy"><figcaption>After: R309 100k to GND (R310 the same on PM_EN)</figcaption></figure></div>
-<h3>Drawing fixes on sheets 2-9 (no net changes)</h3>
-<div class="ba"><figure><img src="img/fix/q901_before.png" alt="Q901 reference, before" loading="lazy"><figcaption>Before: Q901A text on the FET circle</figcaption></figure><figure><img src="img/fix/q901_after.png" alt="Q901 reference, after" loading="lazy"><figcaption>After: moved 1 mm down (Q1001 the same)</figcaption></figure></div>
-<div class="ba"><figure><img src="img/fix/nc_before.png" alt="J1001 pins 23, 24, before" loading="lazy"><figcaption>Before: NC crosses on the pin numbers</figcaption></figure><figure><img src="img/fix/nc_after.png" alt="J1001 pins 23, 24, after" loading="lazy"><figcaption>After: NC flags on a 2.54 mm stub (all sheets)</figcaption></figure></div>
-<div class="ba"><figure><img src="img/fix/j601_before.png" alt="HaLow antenna, before" loading="lazy"><figcaption>Before: wire through the frame border; J601 mirrored, feed through its body</figcaption></figure><figure><img src="img/fix/j601_after.png" alt="HaLow antenna, after" loading="lazy"><figcaption>After: HALOW_ANT named on both sides; J601 unmirrored</figcaption></figure></div>
-<div class="ba"><figure><img src="img/fix/vlic_before.png" alt="VLIC on sheet 2, before" loading="lazy"><figcaption>Before: wire across the frame border</figcaption></figure><figure><img src="img/fix/vlic_after.png" alt="VLIC on sheet 2, after" loading="lazy"><figcaption>After: VLIC power symbol on both sides</figcaption></figure></div>
-<div class="ba"><figure><img src="img/fix/tree_before.png" alt="Power tree boxes, before" loading="lazy"><figcaption>Before: lines at 2.03 mm, 0.12 mm apart</figcaption></figure><figure><img src="img/fix/tree_after.png" alt="Power tree boxes, after" loading="lazy"><figcaption>After: 12.7 mm rows, lines at 2.79 mm</figcaption></figure></div>
-<div class="refs">
-<figure><img src="img/ref_ov2640_avdd_rc.png" alt="OV2640 application note p.5: R/C filter separates AVDD from DOVDD" loading="lazy"><figcaption>OV2640 AN p.5: an R/C separates AVDD from DOVDD (their R1 is 5 &Omega;)</figcaption></figure>
-<figure><img src="img/ref_ov2640_clk_rc.png" alt="OV2640 application note p.14 section 5.3: dedicated R/C on XCLK and PCLK" loading="lazy"><figcaption>OV2640 AN p.14 &sect;5.3: separate R/C on XCLK and PCLK</figcaption></figure>
-<figure><img src="img/ref_s3_io_pulls.png" alt="ESP32-S3 datasheet table 2-1: XTAL_32K_N without pull, MTCK with note 7" loading="lazy"><figcaption>ESP32-S3 DS p.17 T2-1: IO16 has no pull at reset; IO39 has note 7</figcaption></figure>
-<figure><img src="img/ref_s3_jtag_note.png" alt="ESP32-S3 datasheet note 7: weak pull-up enabled while EFUSE_DIS_PAD_JTAG is 0" loading="lazy"><figcaption>ESP32-S3 DS p.18 note 7</figcaption></figure>
-</div>
-<ul class="src">
-<li><b>Checks, drawing fixes alone:</b> 126/126 nets; the netlist matches the installed one exactly; ERC unchanged (24 camera labels waiting, 2 footprints); clearance 0.</li>
-<li><b>The fixed checker:</b> on the old drawing it reports Q1001A/B and Q901A/B on their circles, pin numbers under the NC crosses on sheets 2, 4, 5, 6, 8, 9 and 10, and the tight note lines. On the new drawing it reports 0.</li>
-<li><b>Left as is:</b> pin numbers sit 0.4 mm above their own pin line, and pin names sit inside the ESP32 and TCA9534 bodies. Both are how KiCad draws its stock symbols.</li>
-</ul>
-</div>
-
 <div class="sheet" id="s10">
 <h3>10. Camera: OV2640 module on a 24-pin FPC, switched rail, isolated SCCB</h3>
 <div class="two"><div><ul>
@@ -202,7 +158,7 @@ html{scroll-padding-top:68px}
 <li>Measure the DVP high level at the S3: 2.8 V against a VIH of 2.48 V leaves about 0.3 V of margin (S3 DS p.65 T5-4).</li>
 <li>Watch DVDD at turn-on for overshoot (TLV758P p.17).</li></ul></li>
 </ul></div>
-<figure><img src="img/s10_camera.png" alt="KiCad sheet 10, camera: supplies, SCCB isolator and straps, J1001, photo sequence and logic levels" loading="lazy"><figcaption>Sheet 10, KiCad plot (all new; review fixes in)</figcaption></figure></div>
+<figure><img src="img/s10_camera.png" alt="KiCad sheet 10, camera: supplies, SCCB isolator and straps, J1001, photo sequence and logic levels" loading="lazy"><figcaption>Sheet 10, KiCad plot</figcaption></figure></div>
 <div class="refs">
 <figure><img src="img/ref_eye_j4.png" alt="Espressif ESP32-S3-EYE schematic p.4: camera connector J4 with pin names" loading="lazy"><figcaption>ESP32-S3-EYE V2.2 p.4: J4 pinout, pull-ups and decoupling</figcaption></figure>
 <figure><img src="img/ref_eye_supplies.png" alt="Espressif ESP32-S3-EYE schematic p.2: ME6211 camera supplies" loading="lazy"><figcaption>ESP32-S3-EYE V2.2 p.2: ME6211 camera supplies (theirs make 1.5 V for DVDD)</figcaption></figure>
@@ -212,6 +168,77 @@ html{scroll-padding-top:68px}
 </div>
 </div>
 
+<div class="sheet" id="review">
+<h3>U17.6 full review: findings, your answers and the fixes</h3>
+<ul>
+<li><b>Scope:</b> five independent checks of the installed sheets. Each got the plots, the netlist, the part and net tables, and only its own scope: power paths; sleep current and back-powering; MCU pins, buses and RF feed; part facts on sheets 2, 3, 6 and 10; part facts on sheets 4, 5, 7, 8 and 9.</li>
+<li><b>Result:</b> no wiring or pinout error. I checked every finding against its datasheet page before acting; the table lists what held up.</li>
+<li><b>Changed:</b> 8 parts added (D201, D202, U305, C311, C312, R311, TP305, R612) and 1 removed (R503); 18 values corrected and 4 datasheet links fixed. Red outlines mark the installed drawing and green the new one.</li>
+<li><b>Ask:</b> reply "approve U17.6".</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th>Finding</th><th>Source</th><th>Now</th></tr></thead>
+<tbody>
+<tr><td>VLIC_SENSE (IO1) sat at 1.31-1.88 V at boot. An ADC pin must be &le; 1.4 V or &gt; 2.0 V for 5 ms after CHIP_PU, on every start</td><td>ESP32-S3 HWG p.21</td><td class="ok">R209 5.1M: ratio 0.338, &le; 1.29 V at 3.76 V (H-34)</td></tr>
+<tr><td>R207, the 0402 link in the LIC path, is rated 1 A; a 27 dBm TX pulls about 1 A from VLIC</td><td>UNI-ROYAL C17168 p.5 &sect;7; Heltec p.12</td><td class="ok">0805 0R, rated 2 A (H-34)</td></tr>
+<tr><td>R306 1M on FEM_EN: 1 &micro;A expander leakage &times; 1M = 1 V, between VEN_L 0.35 V and VEN_H 1.2 V</td><td>TCA9534 p.6; TPS61023 p.5</td><td class="ok">100k; R504-R506 and R701-R703 too (H-34)</td></tr>
+<tr><td>The HaLow module only hibernates; its current in reset is not specified</td><td>Heltec p.14 T3.2.4.3</td><td class="ok">U305 TPS22917 cuts its supply (H-32)</td></tr>
+<tr><td>HaLow SCK floats while the S3 sleeps; unused IO must not float</td><td>Heltec p.18 &sect;4.3.4</td><td class="ok">R612 100k pull-down (H-34)</td></tr>
+<tr><td>No limit set on the panel; SRC is 5 V max, 5.5 V absolute; no reverse or ESD protection at J201</td><td>AEM DS p.9 T3, p.10 T6</td><td class="ok">Panel &le; 5.0 V Voc at -20 &deg;C; D201 + D202 (H-29)</td></tr>
+<tr><td>AEM capacitors rated 10 V and 6.3 V; the e-peas BOM uses 16 V and 10 V</td><td>AEM DS p.44 T11</td><td class="ok">C201/C203/C204 10 &micro;F 16 V, C202 22 &micro;F 10 V</td></tr>
+<tr><td>10k I2C pull-ups with two BSS138DW (25 pF Coss each) on the bus: 100 kHz only</td><td>C154900 p.2; BME690 DS p.53</td><td class="ok">3.3k for 400 kHz</td></tr>
+<tr><td>VOVCH 3.70 V (3.76 V worst) is close to the LIC's 3.8 V rating</td><td>CDA LIC 2022 p.1</td><td class="ok">Kept: 3.8 V holds to +65 &deg;C, the product limit (H-30)</td></tr>
+<tr><td>STATUS[1] high is BATT, about 0.15 V above the S3 VIH at shutdown</td><td>AEM DS p.8 T2; S3 DS p.65</td><td class="ok">Kept; firmware also reads VLIC (H-31)</td></tr>
+<tr><td>Mic up-shift: T5848 VOH 0.7 &times; VDD at 0.5 mA vs LV1T34 VIH 1.39 V</td><td>TDK p.7 T6; TI p.6</td><td class="open">Kept; measure on board 1 (H-33)</td></tr>
+<tr><td>The AB1805 level alarm holds nIRQ low until cleared: 33 &micro;A through R801</td><td>AB18X5 UG p.73 T58</td><td class="ok">Firmware rule: pulsed mode</td></tr>
+<tr><td>C802 47 pF had no LCSC code and no dielectric</td><td>AB18X5 p.14</td><td class="ok">47 pF C0G, C1567</td></tr>
+<tr><td>H-14 said the FEM rail is on only while sending; the LNA also runs from it</td><td>Heltec p.13 T3.2.4.2</td><td class="ok">H-14 corrected; firmware rule</td></tr>
+</tbody></table></div>
+<p class="src">Rejected after checking: mixed wake polarity (RTC_IRQ low on ext0, mic and STATUS[1] high on ext1 is valid); R309/R310 current while their rail is on (short, by design); S3 power-up glitches on the enables (the pull-downs hold them); L302 saturation (only at the fault limit); a GPIO45 VDD_SPI risk (it depends on an eFuse, WROOM p.15); removing the TRST_N pull-down (Heltec p.9 asks for 10k to GND).</p>
+
+<h3>Sheet 2: panel protection, capacitor ratings, LIC link, VLIC_SENSE</h3>
+<div class="ba"><figure><img src="img/u176/s2_before_crop.png" alt="Sheet 2 before: J201 straight to SRC, 10 V capacitors, 0402 R207, 10M R209" loading="lazy"><figcaption>Before: no protection at J201; 10 &micro;F 10 V and 22 &micro;F 6.3 V; R207 0402; R209 10M</figcaption></figure><figure><img src="img/u176/s2_after_crop.png" alt="Sheet 2 after: D201 and D202 at J201, 16 V capacitors, 0805 R207, 5.1M R209" loading="lazy"><figcaption>After: D201 reverse shunt, D202 ESD; 16 V / 10 V parts; R207 0805; R209 5.1M</figcaption></figure></div>
+<h3>Sheet 3: FEM enable, FEM output capacitors, HaLow switch</h3>
+<div class="ba"><figure><img src="img/u176/s3_before_crop.png" alt="Sheet 3 before: R306 1M, two switches" loading="lazy"><figcaption>Before: R306 1M; camera and BMV080 switches only</figcaption></figure><figure><img src="img/u176/s3_after_crop.png" alt="Sheet 3 after: R306 100k, 10 V output capacitors, U305 switch for VCC3V3_HL" loading="lazy"><figcaption>After: R306 100k; C305/C306 22 &micro;F 10 V; U305 makes VCC3V3_HL from HL_EN</figcaption></figure></div>
+<h3>Sheet 5: expander pull-ups and the new HL_EN output</h3>
+<div class="ba"><figure><img src="img/u176/s5_before_crop.png" alt="Sheet 5 before: 10k I2C pull-ups, 1M pull-downs on P3, P4, P6, P7" loading="lazy"><figcaption>Before: 10k pull-ups; P3 spare with R503 1M</figcaption></figure><figure><img src="img/u176/s5_after_crop.png" alt="Sheet 5 after: 3.3k pull-ups, P3 is HL_EN, 100k pull-downs" loading="lazy"><figcaption>After: 3.3k pull-ups; P3 = HL_EN (its pull-down is R311 on sheet 3); spares 100k</figcaption></figure></div>
+<h3>Sheet 6: HaLow supply and the SCK pull-down</h3>
+<div class="ba"><figure><img src="img/u176/s6_before_crop.png" alt="Sheet 6 before: module and pull-ups on VCC3V3" loading="lazy"><figcaption>Before: module, decoupling and pull-ups on VCC3V3; SCK floats</figcaption></figure><figure><img src="img/u176/s6_after_crop.png" alt="Sheet 6 after: module and pull-ups on VCC3V3_HL, R612 on SCK" loading="lazy"><figcaption>After: all on VCC3V3_HL; R612 100k holds SCK low</figcaption></figure></div>
+<h3>Sheets 7 and 8: mic pull-downs and the RTC capacitor</h3>
+<div class="ba"><figure><img src="img/u176/s7_before_crop.png" alt="Sheet 7 before: R701-R703 1M" loading="lazy"><figcaption>Sheet 7 before: R701-R703 1M</figcaption></figure><figure><img src="img/u176/s7_after_crop.png" alt="Sheet 7 after: R701-R703 100k" loading="lazy"><figcaption>Sheet 7 after: 100k</figcaption></figure></div>
+<div class="ba"><figure><img src="img/u176/s8_before_crop.png" alt="Sheet 8 before: C802 47pF" loading="lazy"><figcaption>Sheet 8 before: C802 47 pF, no code</figcaption></figure><figure><img src="img/u176/s8_after_crop.png" alt="Sheet 8 after: C802 47pF C0G" loading="lazy"><figcaption>Sheet 8 after: 47 pF C0G, C1567</figcaption></figure></div>
+
+<h3>Reference figures</h3>
+<div class="refs">
+<figure><img src="img/u176/ref_hwg_adc.png" alt="ESP32-S3 hardware design guidelines p.21: ADC pin at or below 1.4 V or above 2.0 V for 5 ms after CHIP_PU" loading="lazy"><figcaption>ESP32-S3 HWG p.21: the ADC boot rule</figcaption></figure>
+<figure><img src="img/u176/ref_c17168_jumper.png" alt="UNI-ROYAL resistor datasheet p.5: jumper rated current 1 A for 0402, 2 A for 0805" loading="lazy"><figcaption>UNI-ROYAL C17168 p.5 &sect;7: jumper ratings</figcaption></figure>
+<figure><img src="img/u176/ref_tca_iih.png" alt="TCA9534 p.6: P-port input current 1 microamp" loading="lazy"><figcaption>TCA9534 p.6: P-port leakage &plusmn;1 &micro;A</figcaption></figure>
+<figure><img src="img/u176/ref_tps61023_en.png" alt="TPS61023 p.5: EN thresholds VEN_H 1.2 V, VEN_L 0.35 V" loading="lazy"><figcaption>TPS61023 p.5: EN thresholds</figcaption></figure>
+<figure><img src="img/u176/ref_aem_src.png" alt="AEM10941 p.10 table 6: VSRC 5 V max, ISRC 50 mA with 22 uH" loading="lazy"><figcaption>AEM10941 DS p.10 T6: SRC limits</figcaption></figure>
+<figure><img src="img/u176/ref_aem_bom.png" alt="AEM10941 p.44 table 11: BOM with 16 V and 10 V capacitors" loading="lazy"><figcaption>AEM10941 DS p.44 T11: e-peas BOM</figcaption></figure>
+<figure><img src="img/u176/ref_lic_ratings.png" alt="CDA LIC datasheet p.1: 3.8 V from -20 to +65 C, 3.5 V to +85 C" loading="lazy"><figcaption>CDA LIC 2022 p.1: voltage vs temperature</figcaption></figure>
+<figure><img src="img/u176/ref_tps22917_isd.png" alt="TPS22917 p.6: shutdown current 10 nA typical, 100 nA max" loading="lazy"><figcaption>TPS22917 p.6: 10 nA off</figcaption></figure>
+<figure><img src="img/u176/ref_heltec_r14.png" alt="Heltec SDIO reference schematic: R14 10k from SDIO_CLK to VDD_IO" loading="lazy"><figcaption>Heltec reference: R14 pulls SDIO_CLK <i>up</i>; here a pull-down</figcaption></figure>
+</div>
+
+<h3>Sleep budget after the fixes</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Item</th><th class="r">Sleep current</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>TCA9534, pins low</td><td class="r">0.9 &micro;A typ (4 max)</td><td>TCA9534 p.7</td></tr>
+<tr><td>5 &times; SN74LV1T34</td><td class="r">5 &micro;A max at 25 &deg;C</td><td>LV1T34 p.6</td></tr>
+<tr><td>HaLow module, switched off</td><td class="r">10 nA per switch</td><td>TPS22917 p.6</td></tr>
+<tr><td>VLIC_SENSE divider + R303</td><td class="r">0.53 &micro;A</td><td>Ohm's law at 3.15 V</td></tr>
+<tr><td>New 100k pull-downs, 3.3k pull-ups</td><td class="r">0</td><td>their pins sit at the pulled level</td></tr>
+<tr><td><b>Node idle, from storage</b></td><td class="r"><b>45.3 &micro;A</b> (was 42.5)</td><td><code>docs/calc/energy_model.py</code></td></tr>
+</tbody></table></div>
+<p class="src">Autonomy with no sun is unchanged: 6.0 days nominal and 3.0 days at -20 &deg;C with full photos (<code>docs/power-budget.md</code>). Firmware rules the schematic now relies on are collected in <code>docs/firmware-rules.md</code>: TCA9534 init order on every boot, the AB1805 pulsed alarm, S3 pulls off on the mic pins, camera and HaLow lines low or high-Z before their rail goes off, the FEM on while listening, mic re-arm after a power cycle, and the VLIC thresholds.</p>
+<ul class="src">
+<li><b>Open:</b> R612 assumes the HaLow SPI clock idles low (mode 0); Heltec's SDIO reference pulls SDIO_CLK up instead. If the Morse driver uses an idle-high mode, the pull-down costs about 33 &micro;A only while the radio is on. Check the driver before layout.</li>
+<li><b>Board 1:</b> the mic high level at U705/U706; VLIC sag during a cold TX; I2C rise time at 400 kHz; HaLow current off vs in reset; R207 lifted to store and ship the board without a load on the LIC.</li>
+</ul>
+</div>
+
 <h2 id="layout" style="margin-top:40px">To do before layout</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Item</th><th>Why</th><th>Source</th></tr></thead>
@@ -219,17 +246,18 @@ html{scroll-padding-top:68px}
 <tr><td>OV2640 module meter check</td><td>Confirm the pin-1 end, the contact side and any regulators on the flex before ordering</td><td>H-22; <code>JUSHUO_AFC07-S24ECC-00</code> p.1 (top contact)</td></tr>
 <tr><td>T5848 footprint</td><td>LGA-8 with a sound hole; no KiCad stock part</td><td><code>TDK_T5848</code> p.37, p.39</td></tr>
 <tr><td>BMV080 ZIF footprint</td><td>The connector's pin order may differ from the sensor's</td><td><code>Bosch_BMV080</code> p.16-17</td></tr>
-<tr><td>C802 47 pF</td><td>Needs an LCSC code; it is the only BOM line without one</td><td><code>Abracon_AB18X5</code> p.14</td></tr>
+<tr><td>D202 land pattern</td><td>TPD1E10B06 is X1SON-2 (0.6 &times; 1.0 mm) on a generic 0402 pattern for now</td><td><code>TI_TPD1E10B06</code> (DPY package)</td></tr>
+<tr><td>HaLow SPI mode</td><td>Confirm SCK idles low, which R612 assumes</td><td>Morse SPI driver</td></tr>
+<tr><td>Solar panel</td><td>Choose one with about 6 cells and &le; 5.0 V open-circuit at -20 &deg;C</td><td>H-29; AEM DS p.10 T6</td></tr>
 <tr><td>L301, L302 pads</td><td>On a generic 1008 land pattern for now</td><td><code>Murata_DFE252012F</code> p.1</td></tr>
 <tr><td>TPS63900 pads</td><td>Compare with TI's DSK0010A land pattern</td><td><code>TI_TPS63900</code> p.38</td></tr>
 </tbody></table></div>
 
 <div class="box" id="approve">
 <h3 style="margin-top:0">Approval</h3>
-<p><b>Now:</b> reply "approve U17.5 and U17.4", or approve only one of them. For each I back up <code>hardware/kicad/</code> to <code>backup/&lt;task&gt;_install_pre/</code>, install it, re-run every check and make a local commit. Nothing is pushed.</p>
+<p><b>Now:</b> reply "approve U17.6". I back up <code>hardware/kicad/</code> to <code>backup/u17_6_install_pre/</code>, install all ten sheets together (the generator gives every sheet a new ID on each build), re-run ERC, the net check, the clearance check and the netlist diff, and make one local commit with the docs (H-29 to H-34, firmware rules, power budget). Nothing is pushed.</p>
 <ul>
-<li><b>Step 1: U17.5 drawing fixes.</b> Sheets 2-9 and the fixed <code>clear.py</code>. The netlist must match the installed one.</li>
-<li><b>Step 2: U17.4 camera.</b> Sheet 10, the root sheet, the pin swap on sheet 4, R309/R310 on sheet 3 and the project file. Only the nets listed above change.</li>
+<li><b>Next after that:</b> the T5848 and BMV080 connector footprints, the D202 land pattern, and the HaLow SPI mode check, then layout.</li>
 </ul>
 </div>
 <p class="src">The sheets come from a Python generator in <code>scratch/u17-schematic/gen/</code>. Details and every citation are in <code>docs/worklog/2026-12-08-u17-schematic.md</code> and <code>2026-12-09-u17-schematic.md</code>; earlier versions of this page are in <code>docs/reports/u17-schematic/archive/</code>.</p>
@@ -246,14 +274,17 @@ const S=[
  {n:2,id:'harvester',t:'Harvester: AEM10941 charges the LIC between 2.65 and 3.70 V',p:26,erc:'clean',
   b:['Diagrams: LIC voltage over a day with STATUS[0] and STATUS[1]; energy path.',
      'R201-R204 set the LIC thresholds: 3.70 V full, 3.0 V ready, 2.65 V cut-off (H-18, EVK UG p.6). L201 is the inductor from the e-peas BOM.',
-     'The 1.8 V output feeds VCC1V8. STATUS0 turns on the 3.3 V rail. 0R links R205 and R207 let you measure current.'],
+     'The 1.8 V output feeds VCC1V8. STATUS0 turns on the 3.3 V rail. 0R links R205 and R207 let you measure current; R207 is now 0805, since TX draws about 1 A and an 0402 link is rated 1 A.',
+     'New (H-29): D201 PMEG4010CEH shunts a reversed panel, and D202 TPD1E10B06 clamps ESD at J201. The panel must stay at or below 5.0 V open-circuit at -20 C (AEM DS p.9-10).',
+     'New (H-34): VLIC_SENSE is VLIC x 0.338 (R209 5.1M), so IO1 stays under the 1.4 V boot limit (HWG p.21). The AEM capacitors are 16 V and 10 V parts, as in the e-peas BOM (DS p.44).'],
   refs:[]},
  {n:3,id:'power',t:'Power: 3.3 V, 5 V and two load switches',p:29,erc:'clean',
   b:['Diagrams: power tree with dashed off-in-sleep rails; rail states.',
      'U301 TPS63900 makes 3.3 V with no input current limit (TI p.14-16). R301 0R lets you measure it.',
      'U302 TPS61023 makes 4.95 V for the HaLow amplifier. L302 is rated 4.7 A; the radio needs 2.5 A (Murata p.1).',
      'U303 and U304 TPS22917 switch the camera and BMV080 rails, ramping at 1.9 mV/µs (TI p.18).',
-     'New: R309, R310 100k hold CAM_EN and PM_EN low until the expander drives them. The switch pull-down is 750k, and the expander may leak up to 1 µA, so the ON pin could reach 0.75 V, above its 0.35 V VIL max (TI_TPS22917 p.5-6; TI_TCA9534 p.6).'],
+     'R309, R310 100k hold CAM_EN and PM_EN low until the expander drives them (TI_TPS22917 p.5-6; TI_TCA9534 p.6). R306 on FEM_EN is now 100k for the same reason (TPS61023 VEN_L 0.35 V, p.5).',
+     'New (H-32): U305 TPS22917 switches VCC3V3_HL for the HaLow module from HL_EN (expander P3). In sleep the module has no supply at all.'],
   refs:[]},
  {n:4,id:'mcu',t:'MCU: ESP32-S3 module',p:20,erc:'clean',
   b:['Diagrams: GPIO block diagram; strapping-pin table.',
@@ -264,24 +295,26 @@ const S=[
   refs:[['ref_s3_io_pulls.png','ESP32-S3 DS p.17 T2-1: XTAL_32K_N (IO16) has no pull; MTCK (IO39) has note 7'],['ref_s3_jtag_note.png','ESP32-S3 DS p.18 note 7: WPU enabled while EFUSE_DIS_PAD_JTAG = 0']]},
  {n:5,id:'expander',t:'Expander: TCA9534 holds the slow enables',p:10,erc:'clean',
   b:['Diagrams: output map; I2C bus map with addresses; start-up writes.',
-     'Address 0x20, 0.9 µA standby (TI p.7, p.19). It drives the FEM, BMV080 and camera enables and the HaLow reset. P3, P4, P6 and P7 are spare, each held low by 1M.',
+     'Address 0x20, 0.9 µA typ / 4 µA max standby with the pins low (TI p.7, p.19). It drives the FEM, BMV080, camera and HaLow-rail enables and the HaLow reset. P4, P6 and P7 are spare, each held low by 100k.',
+     'I2C pull-ups R501/R502 are now 3.3k, for 400 kHz with the BSS138DW isolators on the bus (C154900 p.2).',
      'Firmware: the output register powers up as 0xFF, so write 0x00 to it before setting any pin as an output (p.19-20).'],
   refs:[]},
  {n:6,id:'halow',t:'HaLow: same module and antenna filter as LinkNode',p:29,erc:'clean',
   b:['Diagrams: radio states; radio power with datasheet currents.',
      'HT-HC01 V2 runs SPI over its SDIO pads (Heltec p.8). R601 22R sits in SCK.',
-     'Pull-ups are 100k (Heltec allows 10k-100k, p.9), so a line held low costs 33 µA instead of 330 µA. The antenna filter is copied from LinkNode, which uses the same 902-928 MHz band.'],
-  refs:[['ref_htc01_notes.png','Heltec p.9: pull-up and pull-down notes']]},
+     'Pull-ups are 100k (Heltec allows 10k-100k, p.9), so a line held low costs 33 µA instead of 330 µA. The antenna filter is copied from LinkNode, which uses the same 902-928 MHz band.',
+     'New: the module, its decoupling and the pull-ups run from VCC3V3_HL (U305, sheet 3). R612 100k holds SCK low so it never floats (Heltec p.18 §4.3.4).'],
+  refs:[['ref_htc01_notes.png','Heltec p.9: pull-up and pull-down notes'],['u176/ref_heltec_434.png','Heltec p.18 §4.3.4: unused IO must not float']]},
  {n:7,id:'mic',t:'Microphone: T5848 always on at 1.8 V, five one-way shifters',p:17,erc:'1 footprint (expected)',
   b:['Diagrams: acoustic wake flow; sleep current.',
      'T5848 runs from VCC1V8 (H-11), with the parts TDK lists on p.10.',
-     'Five SN74LV1T34: WS, SCK and THSEL go down to 1.8 V, SD and WAKE come up to 3.3 V. 1M pull-downs keep the mic inputs low while the S3 sleeps (TDK p.29).',
+     'Five SN74LV1T34: WS, SCK and THSEL go down to 1.8 V, SD and WAKE come up to 3.3 V. 100k pull-downs keep the mic inputs low while the S3 sleeps (TDK p.29); 100k, not 1M, because a shifter input may leak 1 µA (TI p.6).',
      'Measure on board 1: the SD and WAKE high level into the 3.3 V shifters (VIH up to 1.39 V, TI p.6).'],
   refs:[['ref_t5848_pins.png','TDK T5848 p.10: pins and the 100 nF / 100k notes']]},
  {n:8,id:'rtc',t:'RTC: AB1805 on 3.3 V, alarm to IO2',p:6,erc:'clean',
   b:['Diagrams: RTC current by clock source; alarm-wake timing; unused pins.',
      'The ABS07 crystal sits beside the RTC. There is no backup cell (H-16). Unused inputs are tied, as Abracon requires (p.14).',
-     'The alarm goes to IO2 with a 100k pull-up. Firmware ignores any wake that has no alarm flag. Address 0x69 (p.38).'],
+     'The alarm goes to IO2 with a 100k pull-up. Firmware uses the pulsed alarm output (OUT1S) and ignores any wake that has no alarm flag. Address 0x69 (p.38). C802 is now a C0G part with an LCSC code.'],
   refs:[['ref_ab1805_app.png','Abracon AB18X5 p.4: typical application']]},
  {n:9,id:'sensors',t:'Sensors: BME690 always on, BMV080 on its own switched rail',p:8,erc:'1 footprint (expected)',
   b:['Diagrams: I2C isolator with the rail off and on; reading schedule.',
@@ -290,8 +323,8 @@ const S=[
   refs:[['ref_bmv080_fig11.png','Bosch BMV080 p.17: sensor vs connector numbering'],['ref_bss138dw_pins.png','BSS138DW p.1: internal schematic']]},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('checks').innerHTML=S.map(s=>`<tr><td><a href="#s${s.n}">${s.n} ${esc(s.id[0].toUpperCase()+s.id.slice(1))}</a></td><td class="r">${s.p}</td><td class="ok">all clean</td><td>${esc(s.erc)}</td></tr>`).join('')+`<tr><td><a href="#s10">10 Camera</a></td><td class="r">22</td><td class="ok">all clean</td><td>clean</td></tr><tr><td><b>Project</b></td><td class="r"><b>167</b></td><td class="ok">140 / 140 nets, clean</td><td>0 errors, 2 warnings</td></tr>`;
-document.getElementById('sheets').innerHTML='<h2>Installed sheets, with the fixes</h2><p>Approved and installed in b4f62ef. These plots show the fixed drawing; sheets 3 and 4 also show the camera changes (R309/R310, the pin swap). Tap any image to zoom in.</p>'+`<div class="sheet" id="s1"><h3>1. Root sheet: joins the sheets</h3><figure><img src="img/s1_root.png" alt="KiCad root sheet" loading="lazy"><figcaption>Root sheet, KiCad plot (now with the Camera sheet)</figcaption></figure></div>`+S.map(s=>`<div class="sheet" id="s${s.n}"><h3>${s.n}. ${esc(s.t)}</h3><div class="two"><div><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><figure><img src="img/s${s.n}_${s.id}.png" alt="KiCad sheet ${s.n}, ${esc(s.id)}" loading="lazy"><figcaption>Sheet ${s.n}, KiCad plot</figcaption></figure></div>${s.refs.length?`<div class="refs">${s.refs.map(r=>`<figure><img src="img/${r[0]}" alt="${esc(r[1])}" loading="lazy"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
+document.getElementById('checks').innerHTML=S.map(s=>`<tr><td><a href="#s${s.n}">${s.n} ${esc(s.id[0].toUpperCase()+s.id.slice(1))}</a></td><td class="r">${s.p}</td><td class="ok">all clean</td><td>${esc(s.erc)}</td></tr>`).join('')+`<tr><td><a href="#s10">10 Camera</a></td><td class="r">22</td><td class="ok">all clean</td><td>clean</td></tr><tr><td><b>Project</b></td><td class="r"><b>174</b></td><td class="ok">142 / 142 nets, clean</td><td>0 errors, 2 warnings</td></tr>`;
+document.getElementById('sheets').innerHTML='<h2>All ten sheets</h2><p>Installed in b4f62ef, 6a44661 and d7a30c4. These plots are the U17.6 build waiting for approval; the review block below marks what changed. Tap any image to zoom in.</p>'+`<div class="sheet" id="s1"><h3>1. Root sheet: joins the sheets</h3><figure><img src="img/s1_root.png" alt="KiCad root sheet" loading="lazy"><figcaption>Root sheet, KiCad plot (now with the Camera sheet)</figcaption></figure></div>`+S.map(s=>`<div class="sheet" id="s${s.n}"><h3>${s.n}. ${esc(s.t)}</h3><div class="two"><div><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><figure><img src="img/s${s.n}_${s.id}.png" alt="KiCad sheet ${s.n}, ${esc(s.id)}" loading="lazy"><figcaption>Sheet ${s.n}, KiCad plot</figcaption></figure></div>${s.refs.length?`<div class="refs">${s.refs.map(r=>`<figure><img src="img/${r[0]}" alt="${esc(r[1])}" loading="lazy"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
 const zv=document.getElementById('zv'),zt=document.getElementById('zt'),zs=document.getElementById('zs'),zi=document.createElement('img');zs.appendChild(zi);
 const scale=k=>{zi.style.width=(k*100)+'%'};
 document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(!im)return;zi.src=im.src;zi.alt=im.alt;zt.textContent=im.alt;scale(1);zv.classList.add('on');zs.scrollTo(0,0);document.getElementById('zc').focus()});

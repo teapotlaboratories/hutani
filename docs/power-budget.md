@@ -108,3 +108,28 @@ Model: `docs/calc/energy_model.py` (run `python3 docs/calc/energy_model.py`). St
   - autonomy 6.1 days nominal, **3.0 days at −20 °C** (full photos), 5.1 days at −20 °C with thumbnails only;
   - idle about 42.5 µA.
 - **E-7 (3 days) is just met in the cold case.** Firmware should drop to thumbnails when storage is low.
+
+## Revision 2026-12-09 (U17.6 schematic review)
+
+The review listed sleep consumers that the model had lumped into a 2 µA "misc" estimate or left out. Each is now its
+own line:
+
+| Item | Value | Source |
+|---|---|---|
+| TCA9534 standby, outputs low | 0.9 µA typ, 4 µA max | `TI_TCA9534.pdf` p.7 |
+| 5× SN74LV1T34 (H-21 added the fifth) | 1 µA max each at 25 °C; 10 µA each over −40 to 125 °C | `TI_SN74LV1T34.pdf` p.6 |
+| HaLow module | off via the U305 switch (H-32), no longer 0.05 µA hibernate | `TI_TPS22917.pdf` p.6: ISD 10 nA typ, 100 nA max per switch |
+| VLIC_SENSE divider R208 + R209 (10M + 5.1M) | 0.21 µA at 3.15 V | Ohm's law |
+| R303 10M on STATUS[0] (high = BATT) | 0.32 µA at 3.15 V | `ePeas_AEM10941_DS_v2.4.pdf` p.8 T2 |
+| TPS61023 shutdown | 0.1 µA | `TI_TPS61023.pdf` p.1 |
+| Remaining board and capacitor leakage | 0.5 µA | EST (was 2 µA "misc") |
+
+- The new 100k pull-downs (R306, R309-R312, R504-R506, R701-R703) carry no current in sleep, because the pins they
+  hold are low. The 3.3k I2C pull-ups idle high and carry none either.
+- **Result:**
+  - idle 12.3 J/day, **about 45 µA** (was 42.5 µA);
+  - full-photo day 138 J (38.3 mWh);
+  - autonomy 6.0 days nominal, **3.0 days at −20 °C** (full photos), 5.0 days at −20 °C with thumbnails only.
+- **Worst case, not modelled:** the TCA9534 at 4 µA and the shifters at their −40 to 125 °C limit would add about
+  48 µA at 3.3 V. The node is rated to +65 °C (H-6), so the shifter line is pessimistic. Board 1 measures the 3.3 V
+  and 1.8 V sleep currents through R301 and R205 and settles it.
